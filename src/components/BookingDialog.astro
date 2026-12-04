@@ -13,11 +13,21 @@ import { site } from '../data/site';
   <p>Tell us what is going on and when suits you, and we will confirm your appointment by email.</p>
 
   <div class="form-slot">
-    <!-- BOOKING FORM: replace the paragraph below with your form or its embed code. -->
-    <p>Online booking is coming soon. Please email us and we will set up a time with you.</p>
-    <a class="btn btn--ink" href={`mailto:${site.email}?subject=Appointment%20request`}>
+    <iframe
+      src={`${site.bookingFormUrl}?embedded=true`}
+      title="Appointment request form"
+      loading="lazy"
+    >Loading the form…</iframe>
+  </div>
+
+  <div class="alt">
+    <a class="btn btn--ghost-ink" href={site.bookingFormUrl} target="_blank" rel="noopener">
+      Open the form in a new tab
+      <span class="sr-only">(opens in a new tab)</span>
+    </a>
+    <a class="text-link" href={`mailto:${site.email}?subject=Appointment%20request`}>
       <Icon name="mail" size={20} strokeWidth={2} />
-      Email {site.email}
+      Or email {site.email}
     </a>
   </div>
 
@@ -26,7 +36,7 @@ import { site } from '../data/site';
 
 <style>
   .booking {
-    width: min(580px, calc(100vw - 32px));
+    width: min(680px, calc(100vw - 24px));
     max-height: 90vh;
     padding: 28px;
     border: 0;
@@ -74,16 +84,53 @@ import { site } from '../data/site';
   }
 
   .form-slot {
-    min-height: 220px;
-    border: 2px dashed #6b7f75;
+    flex: 1 1 auto;
+    min-height: 0;
+    border: 2px solid var(--ink);
     border-radius: 12px;
-    padding: 24px;
+    overflow: hidden;
+    background: var(--white);
+  }
+
+  .form-slot iframe {
+    display: block;
+    width: 100%;
+    height: min(62vh, 720px);
+    border: 0;
+  }
+
+  .alt {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 16px;
-    text-align: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+  }
+
+  .btn--ghost-ink {
+    background: transparent;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 1.0625rem;
+  }
+
+  @media (max-width: 560px) {
+    .booking {
+      padding: 18px;
+    }
+
+    .form-slot iframe {
+      height: 58vh;
+    }
   }
 
   .small {
