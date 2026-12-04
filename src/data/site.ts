@@ -42,7 +42,7 @@ export const plans = {
     extra: 50,
     blurb: 'We connect securely to your computer while you watch. Then $50 for each additional hour.',
     note: '$50 each additional hour · we connect securely while you watch, after checking it can be fixed safely this way',
-    items: ['Software and updates', 'Email and accounts', 'Slow-computer tune-ups', 'Virus and malware cleanup'],
+    items: ['Software and updates', 'Email and accounts', 'Slow-computer tune-ups', 'Virus and malware cleanup', 'Phone data transfers'],
     cta: 'Book phone & internet help',
     band: 'var(--sky-card)',
     icon: 'laptop' as const
