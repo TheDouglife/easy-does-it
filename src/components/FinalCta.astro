@@ -1,0 +1,55 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="cta section" id="contact" aria-labelledby="cta-title">
+  <div class="wrap inner">
+    <h2 id="cta-title">Spend more time enjoying life. We'll handle the tech.</h2>
+    <div class="buttons">
+      <button type="button" class="btn btn--cyan" data-open-booking aria-haspopup="dialog">Book appointment</button>
+      {site.phone && site.phoneE164 && <a class="btn btn--ghost" href={`tel:${site.phoneE164}`}>Call {site.phone}</a>}
+    </div>
+    <p>
+      Serving residents of {site.area}. {site.hoursLong}<br />
+      Or email us: <a href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .cta {
+    background: var(--ink);
+    color: var(--white);
+    padding: 88px 0;
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: clamp(2.1rem, 1.6rem + 2vw, 2.75rem);
+    max-width: 760px;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  p {
+    color: var(--aqua-pale);
+    line-height: 1.6;
+  }
+
+  p a {
+    color: var(--white);
+    font-weight: 700;
+  }
+</style>

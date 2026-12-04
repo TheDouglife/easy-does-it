@@ -1,0 +1,188 @@
+---
+import { Picture } from 'astro:assets';
+import Wave from './Wave.astro';
+import { site, plans } from '../data/site';
+import heroImg from '../assets/images/hero-house-call-the-villages.jpg';
+
+const home = plans.home;
+---
+
+<section class="hero section" id="top" aria-labelledby="hero-title">
+  <div class="wrap top">
+    <div class="copy">
+      <h1 id="hero-title">Computer, Wi-Fi and TV help in The Villages, FL: at your home or by phone.</h1>
+      <p class="display">Technology help for people who have better things to do.</p>
+      <p class="lede">{site.name} helps with computers, Wi-Fi, printers and everyday devices so you can get back to your day.</p>
+    </div>
+
+    <div class="card" data-price-card>
+      <div class="switch" role="group" aria-label="Choose a service">
+        <button type="button" aria-pressed="true" data-plan="home">{plans.home.toggleLabel}</button>
+        <button type="button" aria-pressed="false" data-plan="remote">{plans.remote.toggleLabel}</button>
+      </div>
+      <p class="price" aria-live="polite">
+        <span class="amount" data-price>${home.first}</span>
+        <span class="unit">/ first hour</span>
+      </p>
+      <p class="blurb" data-blurb>{home.blurb}</p>
+      <div class="ctas">
+        <button type="button" class="btn btn--ink" data-open-booking aria-haspopup="dialog">Book appointment</button>
+        {
+          site.phone && site.phoneE164 ? (
+            <a class="btn btn--outline" href={`tel:${site.phoneE164}`}>Call {site.phone}</a>
+          ) : (
+            <a class="btn btn--outline" href={`mailto:${site.email}`}>Email us</a>
+          )
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="art">
+    <Picture
+      src={heroImg}
+      formats={['avif', 'webp']}
+      widths={[640, 960, 1280, 1584]}
+      sizes="100vw"
+      alt="A couple arrive home by golf cart and wave to the Easy Does IT technician waiting at their front door"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <Wave position="bottom" fill="var(--teal)" />
+  </div>
+</section>
+
+<script define:vars={{ plans: { home: { first: plans.home.first, blurb: plans.home.blurb }, remote: { first: plans.remote.first, blurb: plans.remote.blurb } } }}>
+  const card = document.querySelector('[data-price-card]');
+  if (card) {
+    const price = card.querySelector('[data-price]');
+    const blurb = card.querySelector('[data-blurb]');
+    const buttons = card.querySelectorAll('[data-plan]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-plan');
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        price.textContent = '$' + plans[key].first;
+        blurb.textContent = plans[key].blurb;
+      });
+    });
+  }
+</script>
+
+<style>
+  .hero {
+    background: var(--sky);
+    margin-top: -40px;
+  }
+
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+    padding-top: 112px;
+    padding-bottom: 8px;
+  }
+
+  .copy {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  h1 {
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    line-height: 1.4;
+    font-weight: 700;
+  }
+
+  .display {
+    font-family: var(--font-head);
+    font-size: var(--fs-display);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .lede {
+    font-size: 1.2rem;
+    line-height: 1.55;
+  }
+
+  .card {
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 5px;
+    border-radius: 12px;
+    background: var(--aqua-pale);
+  }
+
+  .switch button {
+    min-height: 52px;
+    border-radius: 9px;
+    border: 2px solid transparent;
+    background: transparent;
+    color: var(--ink);
+    font: 700 1.0625rem/1.2 var(--font-body);
+    cursor: pointer;
+  }
+
+  .switch button[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+  }
+
+  .price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .amount {
+    font-family: var(--font-head);
+    font-size: 2.75rem;
+    font-weight: 800;
+  }
+
+  .unit,
+  .blurb {
+    color: var(--ink-soft);
+    font-size: 1.0625rem;
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .art {
+    position: relative;
+    line-height: 0;
+  }
+
+  .art :global(img) {
+    width: 100%;
+  }
+
+  @media (max-width: 960px) {
+    .top {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+  }
+</style>

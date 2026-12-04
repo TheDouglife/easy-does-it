@@ -1,0 +1,195 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { plans, helpWithLine } from '../data/site';
+import inHomeImg from '../assets/images/service-in-home-help.png';
+import remoteImg from '../assets/images/service-phone-internet-help.png';
+
+const cards = [
+  {
+    ...plans.home,
+    img: inHomeImg,
+    alt: 'The Easy Does IT technician shows a new Wi-Fi router to a smiling older man giving a thumbs-up'
+  },
+  {
+    ...plans.remote,
+    img: remoteImg,
+    alt: 'A smiling older woman in a headset on a video call with the Easy Does IT technician, who waves from her screen'
+  }
+];
+---
+
+<section class="services section" id="services" aria-labelledby="services-title">
+  <div class="wrap inner">
+    <div class="intro">
+      <h2 id="services-title">Two easy ways to get help</h2>
+      <p>Pick a visit at home or help by phone and internet. Simple prices, no surprises in the fine print.</p>
+    </div>
+
+    <div class="grid">
+      {
+        cards.map((c) => (
+          <article class="card" data-reveal>
+            <div class="figure">
+              <Image src={c.img} alt={c.alt} widths={[320, 480, 640]} sizes="(max-width: 960px) 80vw, 480px" loading="lazy" />
+            </div>
+            <div class="body">
+              <div class="band" style={`background:${c.band}`}>
+                <span class="band-icon">
+                  <Icon name={c.icon} size={24} />
+                </span>
+                <h3>{c.title}</h3>
+              </div>
+              <div class="details">
+                <p class="price">
+                  <span class="amount">${c.first}</span>
+                  <span class="unit">/ first hour</span>
+                </p>
+                <p class="note">{c.note}</p>
+                <ul>
+                  {c.items.map((it) => <li>{it}</li>)}
+                </ul>
+                <button type="button" class="btn btn--ink" data-open-booking aria-haspopup="dialog">
+                  {c.cta}
+                </button>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="help-with">{helpWithLine}</p>
+  </div>
+</section>
+
+<style>
+  .services {
+    background: var(--sand);
+    padding: 72px 0 32px;
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 640px;
+  }
+
+  .intro p {
+    color: var(--ink-soft);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .figure {
+    height: 290px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .figure :global(img) {
+    height: 290px;
+    width: auto;
+    object-fit: contain;
+    object-position: bottom;
+  }
+
+  .body {
+    position: relative;
+    margin-top: -26px;
+    background: var(--white);
+    border-radius: 26px;
+    padding: 8px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .band {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 20px;
+    padding: 14px 18px;
+  }
+
+  .band-icon {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--white);
+    display: grid;
+    place-items: center;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  .details {
+    padding: 20px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .amount {
+    font-family: var(--font-head);
+    font-size: 2.25rem;
+    font-weight: 800;
+  }
+
+  .unit,
+  .note {
+    color: var(--ink-soft);
+    font-size: 1.0625rem;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .details .btn {
+    align-self: flex-start;
+  }
+
+  .help-with {
+    max-width: 900px;
+    align-self: center;
+    text-align: center;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 960px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

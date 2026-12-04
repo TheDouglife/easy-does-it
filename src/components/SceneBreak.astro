@@ -1,0 +1,37 @@
+---
+// A full-width illustrated scene between two sections, with curved edges that
+// match the sections above and below.
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Wave from './Wave.astro';
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  label: string;
+  /** Colour of the section above (draws the top curve). */
+  above?: string;
+  /** Colour of the section below (draws the bottom curve). */
+  below?: string;
+  background?: string;
+}
+
+const { image, alt, label, above, below, background = 'transparent' } = Astro.props;
+---
+
+<section class="scene section" aria-label={label} style={`background:${background}`}>
+  <Picture src={image} formats={['avif', 'webp']} widths={[640, 960, 1280, 1584]} sizes="100vw" alt={alt} loading="lazy" decoding="async" />
+  {above && <Wave position="top" fill={above} />}
+  {below && <Wave position="bottom" fill={below} />}
+</section>
+
+<style>
+  .scene {
+    line-height: 0;
+    overflow: hidden;
+  }
+
+  .scene :global(img) {
+    width: 100%;
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+// Easy Does IT logo (white version, for dark backgrounds).
+// TODO: replace the <text> below with outlined paths from Illustrator
+// (Type > Create Outlines) so the logo looks identical without the All Round Gothic font.
+interface Props {
+  height?: number;
+  class?: string;
+}
+const { height = 56, class: className } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 1577 1398" height={height} role="img" aria-label="Easy Does IT" style="width:auto">
+  <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="14" stroke-miterlimit="10">
+    <rect x="82.42" y="147.43" width="1300" height="20"></rect>
+    <rect x="69.41" y="1327.43" width="1350" height="20"></rect>
+    <rect x="-541.58" y="737.43" width="1200" height="20" transform="translate(-689.01 805.85) rotate(-90)"></rect>
+    <polygon points="1388.81 163.71 1379.33 154.23 1434.89 98.67 1388.81 163.71"></polygon>
+  </g>
+  <path fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-miterlimit="10" d="M1510.85,190.1c-1.82.84-3.83.98-5.64.5-1.98-.53-3.74-1.78-4.82-3.63l-20.22-34.85-19.22,21.58c-2.68,3-5.72,5.27-8.65,6.45-2.26.91-4.5,1.2-6.58.76-2.3-.49-4.27-1.81-5.71-4.09-1.14-1.81-1.9-4.23-2.13-7.32l-10.72-139.59c-.01-.11-.01-.22-.01-.31-.01-.87.15-1.73.5-2.5.39-.9,1.03-1.71,1.86-2.31.35-.27.73-.45,1.14-.56.8-.27,1.63-.37,2.43-.27.77.08,1.54.31,2.23.71.23.11.46.24.67.41l115.32,78.95c2.55,1.75,4.27,3.61,5.27,5.5,1.26,2.38,1.41,4.74.68,6.98-.65,2.02-2.04,3.82-3.94,5.31-2.47,1.94-5.96,3.45-9.92,4.27-.04.01-.1.01-.14.03l-28.16,5.83,20.07,34.96c1.06,1.85,1.26,3.99.73,5.96-.52,1.92-1.73,3.68-3.52,4.84-.07.05-.15.1-.23.14l-20.84,12.04c-.14.08-.29.15-.45.22h0ZM1507.09,183.54c.2.05.41.05.6-.01.07-.04.14-.08.22-.11l20.57-11.87c.19-.14.31-.34.38-.56.04-.18.04-.34-.01-.45l-22.58-39.32h.01c-.19-.33-.33-.69-.41-1.09-.41-1.97.87-3.9,2.84-4.31l33.1-6.85s.08-.03.14-.03c2.85-.6,5.27-1.6,6.89-2.87.79-.62,1.32-1.24,1.51-1.83.12-.37.07-.82-.2-1.32-.46-.87-1.4-1.82-2.92-2.87l-112.48-76.98,10.45,135.89c.14,1.85.5,3.15,1.02,3.97.3.48.67.75,1.05.83.61.14,1.41-.01,2.34-.38,1.89-.76,3.97-2.35,5.91-4.54l22.58-25.34h0c.26-.29.56-.53.9-.73,1.74-1.01,3.98-.42,4.99,1.33l22.76,39.2c.08.11.2.19.38.23h0ZM1507.89,183.42c.48-.23,1.02-.37,1.59-.37l-1.59.37h0Z"></path>
+  <text transform="translate(242.21 575.23)" font-family="'All Round Gothic', 'AllRoundGothic-Bold', 'Nunito', sans-serif" font-weight="800">
+    <tspan x="0" y="0" font-size="384" fill="#FFFFFF" letter-spacing="-15">EASY</tspan>
+    <tspan x="0" y="298.05" font-size="365.26" fill="#FFFFFF" letter-spacing="-15">DOES</tspan>
+    <tspan x="887.58" y="298.05" font-size="66" fill="#FFFFFF">CO.</tspan>
+    <tspan x="0" y="626.83" font-size="404.89" fill="#1796C2">IT</tspan>
+  </text>
+</svg>

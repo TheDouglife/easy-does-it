@@ -1,0 +1,23 @@
+{
+  "name": "easy-does-it-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.0",
+    "@fontsource/caveat": "^5.1.0",
+    "@fontsource-variable/dm-sans": "^5.1.0",
+    "@fontsource-variable/manrope": "^5.1.0",
+    "astro": "^5.0.0",
+    "sharp": "^0.33.5"
+  }
+}

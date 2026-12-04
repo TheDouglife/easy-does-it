@@ -1,0 +1,92 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+
+<dialog class="booking" id="booking-dialog" aria-labelledby="booking-title">
+  <div class="head">
+    <h2 id="booking-title">Book an appointment</h2>
+    <button type="button" class="close" aria-label="Close" data-close-booking>
+      <Icon name="close" size={24} strokeWidth={2.2} />
+    </button>
+  </div>
+  <p>Tell us what is going on and when suits you, and we will confirm your appointment by email.</p>
+
+  <div class="form-slot">
+    <!-- BOOKING FORM: replace the paragraph below with your form or its embed code. -->
+    <p>Online booking is coming soon. Please email us and we will set up a time with you.</p>
+    <a class="btn btn--ink" href={`mailto:${site.email}?subject=Appointment%20request`}>
+      <Icon name="mail" size={20} strokeWidth={2} />
+      Email {site.email}
+    </a>
+  </div>
+
+  <p class="small">{site.hoursLong}</p>
+</dialog>
+
+<style>
+  .booking {
+    width: min(580px, calc(100vw - 32px));
+    max-height: 90vh;
+    padding: 28px;
+    border: 0;
+    border-radius: 20px;
+    color: var(--ink);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+  }
+
+  .booking[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .booking::backdrop {
+    background: rgb(29 48 59 / 0.65);
+  }
+
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  h2 {
+    font-size: 1.9rem;
+  }
+
+  .close {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: var(--white);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+
+  p {
+    color: var(--ink-soft);
+  }
+
+  .form-slot {
+    min-height: 220px;
+    border: 2px dashed #6b7f75;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .small {
+    font-size: 1rem;
+  }
+</style>

@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import BookingDialog from '../components/BookingDialog.astro';
+---
+
+<BaseLayout title="Page not found | Easy Does IT" description="Sorry, that page could not be found.">
+  <SiteHeader />
+  <main id="main" class="wrap notfound">
+    <h1>Sorry, we can't find that page.</h1>
+    <p>It may have moved, or the link may be mistyped.</p>
+    <a class="btn btn--ink" href="/">Go to the home page</a>
+  </main>
+  <SiteFooter />
+  <BookingDialog />
+</BaseLayout>
+
+<script>
+  import '../scripts/site.ts';
+</script>
+
+<style>
+  .notfound {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+    padding-block: 96px;
+  }
+
+  h1 {
+    font-size: var(--fs-h2);
+  }
+</style>

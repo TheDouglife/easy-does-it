@@ -1,0 +1,140 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+const links = [
+  { href: '#top', label: 'Home' },
+  { href: '#services', label: 'Services' },
+  { href: '#about', label: 'About' },
+  { href: '#faq', label: 'FAQs' },
+  { href: '#contact', label: 'Contact' }
+];
+---
+
+<header class="header">
+  <div class="wrap">
+    <nav class="bar" aria-label="Main">
+      <a class="logo-link" href="#top" aria-label={`${site.name}, back to top`}>
+        <Logo height={56} />
+      </a>
+
+      <ul class="links" role="list">
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+
+      <div class="actions">
+        <button class="btn btn--ghost menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+          <Icon name="menu" size={22} />
+          <span data-menu-label>Menu</span>
+        </button>
+        {
+          site.phone && site.phoneE164 && (
+            <a class="btn btn--ghost btn--icon" href={`tel:${site.phoneE164}`} aria-label={`Call us at ${site.phone}`} title="Call us">
+              <Icon name="phone" size={22} strokeWidth={2} />
+            </a>
+          )
+        }
+        <button class="btn btn--cyan" type="button" data-open-booking aria-haspopup="dialog">
+          <Icon name="calendar" size={20} strokeWidth={2} />
+          Book
+        </button>
+      </div>
+    </nav>
+
+    <ul class="mobile-menu" id="mobile-menu" role="list" hidden>
+      {links.map((l) => <li><a href={l.href} data-menu-link>{l.label}</a></li>)}
+    </ul>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: relative;
+    z-index: 20;
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    background: var(--ink-2);
+    border-radius: 0 0 20px 20px;
+    padding: 10px 14px 10px 22px;
+  }
+
+  .logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .links {
+    display: flex;
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .links a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.125rem;
+    padding: 8px 2px;
+  }
+
+  .links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .menu-btn {
+    display: none;
+  }
+
+  .mobile-menu {
+    margin: -12px 0 0;
+    padding: 12px 0 8px;
+    list-style: none;
+    background: var(--ink-2);
+    border-radius: 0 0 20px 20px;
+  }
+
+  .mobile-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 54px;
+    padding: 0 22px;
+    color: var(--white);
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-decoration: none;
+    border-top: 1px solid rgb(255 255 255 / 0.15);
+  }
+
+  @media (max-width: 960px) {
+    .links {
+      display: none;
+    }
+
+    .menu-btn {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 961px) {
+    .mobile-menu {
+      display: none;
+    }
+  }
+</style>

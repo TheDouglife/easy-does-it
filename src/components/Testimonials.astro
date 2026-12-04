@@ -1,0 +1,168 @@
+---
+// Renders nothing until src/data/testimonials.ts has real entries.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import '@fontsource/caveat/600.css';
+import { testimonials } from '../data/testimonials';
+
+const first = testimonials[0];
+---
+
+{
+  first && (
+    <section class="stories section" aria-labelledby="stories-title" data-testimonials>
+      <div class="wrap inner">
+        <h2 id="stories-title">What neighbors say</h2>
+        <div class="grid">
+          {testimonials.map((t, i) => (
+            <div class="slide" data-slide hidden={i !== 0}>
+              <figure class="photo">
+                {t.photo ? (
+                  <Image src={t.photo} alt={`${t.first}, an Easy Does IT customer`} width={300} height={300} />
+                ) : (
+                  <div class="photo-empty" />
+                )}
+                <figcaption>{t.first}</figcaption>
+              </figure>
+              <div class="quote">
+                <blockquote>
+                  {t.before} <mark>{t.highlight}</mark>
+                  {t.after}
+                </blockquote>
+                <p class="who">{t.who}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        {testimonials.length > 1 && (
+          <div class="arrows">
+            <button type="button" aria-label="Previous testimonial" data-prev>
+              <Icon name="arrowLeft" size={22} strokeWidth={2.2} />
+            </button>
+            <button type="button" aria-label="Next testimonial" data-next>
+              <Icon name="arrowRight" size={22} strokeWidth={2.2} />
+            </button>
+          </div>
+        )}
+        <p class="sr-only" aria-live="polite" data-announce />
+      </div>
+    </section>
+  )
+}
+
+<script>
+  const root = document.querySelector('[data-testimonials]');
+  if (root) {
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide]'));
+    const announce = root.querySelector('[data-announce]');
+    let i = 0;
+    const show = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => (s.hidden = k !== i));
+      if (announce) announce.textContent = `Testimonial ${i + 1} of ${slides.length}`;
+    };
+    root.querySelector('[data-prev]')?.addEventListener('click', () => show(i - 1));
+    root.querySelector('[data-next]')?.addEventListener('click', () => show(i + 1));
+  }
+</script>
+
+<style>
+  .stories {
+    background: var(--ink);
+    color: var(--white);
+    padding: 64px 0 88px;
+  }
+
+  .inner {
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  h2 {
+    text-align: center;
+  }
+
+  .slide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px;
+    align-items: center;
+  }
+
+  .slide[hidden] {
+    display: none;
+  }
+
+  .photo {
+    position: relative;
+    margin: 0 auto;
+    width: 270px;
+    background: var(--white);
+    padding: 14px 14px 10px;
+    box-shadow: 0 16px 34px rgb(0 0 0 / 0.4);
+    transform: rotate(-2deg);
+    color: var(--ink);
+  }
+
+  .photo :global(img),
+  .photo-empty {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 2px solid var(--ink);
+    background: #d9e2e6;
+  }
+
+  figcaption {
+    font: 600 1.9rem/1.2 'Caveat', 'Comic Sans MS', cursive;
+    text-align: center;
+  }
+
+  blockquote {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.75;
+    font-weight: 600;
+  }
+
+  mark {
+    background: var(--yellow);
+    color: var(--ink);
+    padding: 2px 8px;
+    border-radius: 999px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .who {
+    margin-top: 16px;
+    font-weight: 700;
+  }
+
+  .arrows {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .arrows button {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--teal);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+
+  @media (max-width: 960px) {
+    .slide {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+  }
+</style>

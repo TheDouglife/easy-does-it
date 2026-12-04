@@ -1,0 +1,83 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Hero from '../components/Hero.astro';
+import Benefits from '../components/Benefits.astro';
+import SceneBreak from '../components/SceneBreak.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import About from '../components/About.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import BookingDialog from '../components/BookingDialog.astro';
+import CallBar from '../components/CallBar.astro';
+import { businessSchema, faqSchema } from '../data/schema';
+
+import heroImg from '../assets/images/hero-house-call-the-villages.jpg';
+import inHomeVisit from '../assets/images/in-home-wifi-setup.jpg';
+import watchParty from '../assets/images/game-day-watch-party.jpg';
+import nightDeck from '../assets/images/safe-online-night-deck.jpg';
+import frontDoor from '../assets/images/technician-front-door.jpg';
+
+const ogImage = await getImage({ src: heroImg, width: 1200, format: 'jpg' });
+const site = Astro.site ?? new URL('https://easydoesitfast.com');
+const jsonLd = [businessSchema(site, new URL('/favicon.svg', site).href, new URL(ogImage.src, site).href), faqSchema()];
+---
+
+<BaseLayout
+  title="Computer Repair & Tech Help in The Villages, FL | Easy Does IT"
+  description="In-home and phone computer repair, Wi-Fi, printer and TV help for residents of The Villages, Florida. $99 first hour, no trip charge. Book today."
+  ogImage={ogImage.src}
+  jsonLd={jsonLd}
+>
+  <SiteHeader />
+  <main id="main">
+    <Hero />
+    <Benefits />
+    <SceneBreak
+      image={inHomeVisit}
+      label="An in-home visit"
+      alt="Easy Does IT technician installing a mesh Wi-Fi unit while the resident works on her laptop and the printer prints"
+      above="var(--teal)"
+      background="var(--sand)"
+    />
+    <ServiceCards />
+    <About />
+    <SceneBreak
+      image={watchParty}
+      label="A game-day watch party"
+      alt="Friends cheer at a game-day watch party with the TV, tablet and phones all working as the technician heads out"
+      above="var(--sand)"
+      below="var(--ink)"
+      background="var(--ink)"
+    />
+    <Testimonials />
+    <SceneBreak
+      image={nightDeck}
+      label="Staying safe online"
+      alt="A couple relax on their deck at night inside a digital shield as a scam email bounces off it"
+      above="var(--ink)"
+      below="var(--faq-bg)"
+      background="var(--faq-bg)"
+    />
+    <Faq />
+    <SceneBreak
+      image={frontDoor}
+      label="Job done"
+      alt="Easy Does IT technician at the front door as the couple inside relax with their working TV and laptop"
+      above="var(--faq-bg)"
+      below="var(--ink)"
+      background="var(--ink)"
+    />
+    <FinalCta />
+  </main>
+  <SiteFooter />
+  <BookingDialog />
+  <CallBar />
+</BaseLayout>
+
+<script>
+  import '../scripts/site.ts';
+</script>

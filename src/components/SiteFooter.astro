@@ -1,0 +1,69 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="wrap inner">
+    <div class="row">
+      <Logo height={72} />
+      <p>
+        Serving residents of {site.area} · {site.hoursShort} ·
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        {site.phone && site.phoneE164 && <> · <a href={`tel:${site.phoneE164}`}>{site.phone}</a></>}
+      </p>
+      <nav aria-label="Legal">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </div>
+    <p class="legal">
+      THE VILLAGES® is a registered trademark of Holding Company of The Villages, Inc. {site.name} is not affiliated with, or sponsored by,
+      Holding Company of The Villages, Inc. or its affiliated entities.
+    </p>
+    <p class="legal">© {year} {site.name}, part of {site.parent}</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--ink-2);
+    color: var(--aqua-pale);
+    padding: 40px 0;
+    font-size: 1rem;
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  a {
+    color: var(--white);
+  }
+
+  nav {
+    display: flex;
+    gap: 18px;
+  }
+
+  .legal {
+    color: #c9d6dc;
+  }
+
+  @media (max-width: 700px) {
+    .footer {
+      padding-bottom: 104px; /* room for the mobile call/book bar */
+    }
+  }
+</style>

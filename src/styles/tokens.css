@@ -1,0 +1,37 @@
+:root {
+  /* Brand */
+  --ink: #1d303b;
+  --ink-2: #263c49;
+  --ink-soft: #33505f;
+  --muted: #4a5a63;
+  --it-blue: #1796c2;
+  --cyan: #58c5d3;
+  --teal: #5bc6c7;
+  --aqua-pale: #e4f6f3;
+  --faq-bg: #bfe6e5;
+  --sky: #8bcdef;
+  --sky-card: #8ccbea;
+  --sand: #f5e5c9;
+  --yellow: #f0cf68;
+  --coral: #e9a56e;
+  --sage: #a8c6a4;
+  --paper: #fffdf8;
+  --white: #ffffff;
+
+  /* Type */
+  --font-body: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
+  --font-head: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+  --fs-body: 1.125rem;     /* 18px: minimum body size for this audience */
+  --fs-small: 1rem;        /* 16px: nothing smaller */
+  --fs-h2: clamp(2rem, 1.5rem + 2vw, 2.5rem);
+  --fs-display: clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem);
+
+  /* Layout */
+  --wrap: 1200px;
+  --gutter: clamp(20px, 4vw, 32px);
+  --radius: 16px;
+  --radius-lg: 24px;
+  --btn-h: 52px;
+  --shadow-card: 0 10px 28px rgb(29 48 59 / 0.12);
+  --wave-h: clamp(26px, 4.5vw, 64px);
+}

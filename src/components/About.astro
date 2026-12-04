@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../data/site';
+import portrait from '../assets/images/owner-portrait.png';
+---
+
+<section class="about section" id="about" aria-labelledby="about-title">
+  <div class="wrap grid">
+    <Image src={portrait} alt={`${site.ownerName}, owner of ${site.name}, giving a thumbs-up`} width={280} height={280} class="portrait" loading="lazy" />
+    <div class="text" data-reveal>
+      <h2 id="about-title">Hi, I'm {site.ownerName}, your local computer tech</h2>
+      <p>
+        I spent about 25 years as a software engineer, building websites, servers and the systems behind them. Now I use that experience to help my
+        neighbors in {site.area} get their technology working, and I explain everything in plain English as I go.
+      </p>
+      <p>
+        I'm based just down the road in {site.baseTown}. When you book with {site.name}, I'm the one who comes to your door or picks up your call.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background: var(--sand);
+    padding: 64px 0 88px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+  }
+
+  .grid :global(.portrait) {
+    justify-self: center;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--white);
+    border: 4px solid var(--white);
+    box-shadow: var(--shadow-card);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .text p {
+    font-size: 1.2rem;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 960px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+  }
+</style>

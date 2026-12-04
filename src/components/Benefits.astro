@@ -1,0 +1,92 @@
+---
+import Icon from './Icon.astro';
+import { benefits } from '../data/site';
+---
+
+<section class="benefits section" aria-label="Why Easy Does IT">
+  <div class="wrap grid">
+    {
+      benefits.map((b) => (
+        <div class="card" style={`background:${b.bg}`} data-reveal>
+          <div class="icon">
+            <Icon name={b.icon} size={28} />
+          </div>
+          <h3>{b.title}</h3>
+          <p>{b.text}</p>
+        </div>
+      ))
+    }
+  </div>
+  <div class="wrap more">
+    <a href="#services">See prices and services <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<style>
+  .benefits {
+    background: var(--teal);
+    padding: 36px 0 64px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    padding: 26px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    display: grid;
+    place-items: center;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+    font-weight: 800;
+  }
+
+  .card p {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  .more {
+    padding-top: 40px;
+    text-align: center;
+  }
+
+  .more a {
+    font-weight: 700;
+    font-size: 1.375rem;
+    text-decoration: none;
+  }
+
+  .more a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 960px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

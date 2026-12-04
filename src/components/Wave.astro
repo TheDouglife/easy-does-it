@@ -1,0 +1,17 @@
+---
+// A shallow curved edge laid over the top or bottom of a section or image.
+interface Props {
+  position: 'top' | 'bottom';
+  fill: string;
+}
+
+const { position, fill } = Astro.props;
+const d =
+  position === 'top'
+    ? 'M0 0H1440V16C1160 44 860 46 600 28C380 12 180 14 0 32Z'
+    : 'M0 34C260 10 560 6 820 26C1080 46 1280 44 1440 22V60H0Z';
+---
+
+<svg class={`wave wave--${position}`} viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path d={d} fill={fill}></path>
+</svg>

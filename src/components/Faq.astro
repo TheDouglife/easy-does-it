@@ -1,0 +1,81 @@
+---
+// Native <details>: every answer stays in the HTML (good for search engines and
+// screen readers) and works without JavaScript.
+import { faqs } from '../data/faqs';
+---
+
+<section class="faq section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap inner">
+    <h2 id="faq-title">Ask us anything</h2>
+    <div class="list">
+      {
+        faqs.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    background: var(--faq-bg);
+    padding: 88px 0 72px;
+  }
+
+  .inner {
+    max-width: 860px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  details {
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  summary {
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    font: 700 1.15rem/1.35 var(--font-head);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '+';
+    flex: none;
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+
+  details[open] summary::after {
+    content: '−';
+  }
+
+  details p {
+    padding: 0 20px 18px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+</style>
