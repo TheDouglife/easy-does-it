@@ -35,7 +35,7 @@ const links = [
             </a>
           )
         }
-        <button class="btn btn--cyan" type="button" data-open-booking aria-haspopup="dialog">
+        <button class="btn btn--cyan book-btn" type="button" data-open-booking aria-haspopup="dialog">
           <Icon name="calendar" size={20} strokeWidth={2} />
           Book
         </button>
@@ -52,6 +52,7 @@ const links = [
   .header {
     position: relative;
     z-index: 20;
+    background: var(--sky);
   }
 
   .bar {
@@ -129,6 +130,22 @@ const links = [
 
     .menu-btn {
       display: inline-flex;
+    }
+  }
+
+  /* Phones: one row. The bottom call bar already has Book. */
+  @media (max-width: 700px) {
+    .bar {
+      flex-wrap: nowrap;
+      padding: 8px 10px 8px 16px;
+    }
+
+    .logo-link :global(svg) {
+      height: 46px;
+    }
+
+    .book-btn {
+      display: none;
     }
   }
 

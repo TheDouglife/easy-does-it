@@ -156,11 +156,12 @@ a {
 }
 
 .wave--top {
-  top: -1px;
+  /* 2px overlap hides the anti-aliased hairline at the seam */
+  top: -2px;
 }
 
 .wave--bottom {
-  bottom: -1px;
+  bottom: -2px;
 }
 
 /* Gentle reveal on scroll, only when JS runs and motion is allowed */

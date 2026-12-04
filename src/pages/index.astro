@@ -8,6 +8,7 @@ import SceneBreak from '../components/SceneBreak.astro';
 import ServiceCards from '../components/ServiceCards.astro';
 import About from '../components/About.astro';
 import Testimonials from '../components/Testimonials.astro';
+import { testimonials } from '../data/testimonials';
 import Faq from '../components/Faq.astro';
 import FinalCta from '../components/FinalCta.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -41,6 +42,7 @@ const jsonLd = [businessSchema(site, new URL('/favicon.svg', site).href, new URL
       label="An in-home visit"
       alt="Easy Does IT technician installing a mesh Wi-Fi unit while the resident works on her laptop and the printer prints"
       above="var(--teal)"
+      below="var(--sand)"
       background="var(--sand)"
     />
     <ServiceCards />
@@ -58,7 +60,7 @@ const jsonLd = [businessSchema(site, new URL('/favicon.svg', site).href, new URL
       image={nightDeck}
       label="Staying safe online"
       alt="A couple relax on their deck at night inside a digital shield as a scam email bounces off it"
-      above="var(--ink)"
+      above={testimonials.length ? 'var(--ink)' : undefined}
       below="var(--faq-bg)"
       background="var(--faq-bg)"
     />
