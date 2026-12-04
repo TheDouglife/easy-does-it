@@ -1,5 +1,5 @@
 ---
-// Renders nothing until src/data/testimonials.ts has real entries.
+// Renders nothing if src/data/testimonials.ts is empty.
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import '@fontsource/caveat/600.css';
@@ -16,14 +16,18 @@ const first = testimonials[0];
         <div class="grid">
           {testimonials.map((t, i) => (
             <div class="slide" data-slide hidden={i !== 0}>
+              <div class="stack">
+              <div class="back back--1" aria-hidden="true" />
+              <div class="back back--2" aria-hidden="true" />
               <figure class="photo">
                 {t.photo ? (
                   <Image src={t.photo} alt={`${t.first}, an Easy Does IT customer`} width={300} height={300} />
                 ) : (
-                  <div class="photo-empty" />
+                  <div class="photo-empty">[Snapshot of {t.first} from the visit]</div>
                 )}
                 <figcaption>{t.first}</figcaption>
               </figure>
+              </div>
               <div class="quote">
                 <blockquote>
                   {t.before} <mark>{t.highlight}</mark>
@@ -93,6 +97,41 @@ const first = testimonials[0];
 
   .slide[hidden] {
     display: none;
+  }
+
+  .stack {
+    position: relative;
+    height: 410px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .back {
+    position: absolute;
+    width: 250px;
+    height: 310px;
+    box-shadow: 0 10px 24px rgb(0 0 0 / 0.3);
+  }
+
+  .back--1 {
+    background: #f2f2ee;
+    transform: translate(-34px, 8px) rotate(-9deg);
+  }
+
+  .back--2 {
+    background: #f7f7f3;
+    transform: translate(30px, -6px) rotate(7deg);
+  }
+
+  .photo-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    text-align: center;
+    font-size: 1rem;
+    color: var(--muted);
   }
 
   .photo {
