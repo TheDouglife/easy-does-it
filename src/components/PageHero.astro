@@ -1,0 +1,57 @@
+---
+// Shorter sky-blue band at the top of inner pages: the page's H1 and a one-line
+// intro, ending in a curve that matches the section below.
+import Wave from './Wave.astro';
+
+interface Props {
+  title: string;
+  intro: string;
+  /** Colour of the section below (draws the bottom curve). */
+  below: string;
+}
+
+const { title, intro, below } = Astro.props;
+---
+
+<section class="page-hero section" id="top" aria-labelledby="page-title">
+  <div class="wrap inner">
+    <h1 id="page-title">{title}</h1>
+    <p class="lede">{intro}</p>
+    <slot />
+  </div>
+  <Wave position="bottom" fill={below} />
+</section>
+
+<style>
+  .page-hero {
+    background: var(--sky);
+    margin-top: -40px; /* tuck under the rounded header bar, as on the home page */
+    padding: 104px 0 calc(var(--wave-h) + 44px);
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  h1 {
+    font-size: var(--fs-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    max-width: 900px;
+  }
+
+  .lede {
+    font-size: 1.25rem;
+    line-height: 1.55;
+    max-width: 700px;
+  }
+
+  @media (max-width: 700px) {
+    .page-hero {
+      padding-top: 88px;
+    }
+  }
+</style>

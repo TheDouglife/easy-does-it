@@ -1,0 +1,535 @@
+---
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import PageHero from '../components/PageHero.astro';
+import SceneBreak from '../components/SceneBreak.astro';
+import Wave from '../components/Wave.astro';
+import Icon from '../components/Icon.astro';
+import FinalCta from '../components/FinalCta.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import BookingDialog from '../components/BookingDialog.astro';
+import CallBar from '../components/CallBar.astro';
+import { site, plans, helpTopics } from '../data/site';
+import { breadcrumbSchema, servicesSchema } from '../data/schema';
+
+import inHomeVisit from '../assets/images/in-home-wifi-setup.jpg';
+import inHomeImg from '../assets/images/service-in-home-help.png';
+import remoteImg from '../assets/images/service-phone-internet-help.png';
+
+const siteUrl = Astro.site ?? new URL('https://easydoesitfast.com');
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+const ogImage = await getImage({ src: inHomeVisit, width: 1200, format: 'jpg' });
+const jsonLd = [breadcrumbSchema(siteUrl, 'Services', pageUrl), servicesSchema(siteUrl, pageUrl)];
+
+const cards = [
+  {
+    ...plans.home,
+    id: 'in-home',
+    img: inHomeImg,
+    alt: 'The Easy Does IT technician shows a new Wi-Fi router to a smiling older man giving a thumbs-up'
+  },
+  {
+    ...plans.remote,
+    id: 'phone-internet',
+    img: remoteImg,
+    alt: 'A smiling older woman in a headset on a video call with the Easy Does IT technician, who waves from her screen'
+  }
+];
+
+const steps = [
+  {
+    title: site.phone ? 'Call or book' : 'Book or email',
+    text: site.phone
+      ? `Call us at ${site.phone}, tap Book, or email ${site.email}. Tell us what's going on and when suits you, and we'll confirm a time.`
+      : `Tap Book or email ${site.email}. Tell us what's going on and when suits you, and we'll confirm a time by email.`,
+    icon: 'calendar',
+    bg: 'var(--yellow)'
+  },
+  {
+    title: 'We take care of it',
+    text: 'We come to your home, or connect securely to your computer while you watch. We explain everything in plain English, and if a part is needed, we tell you the price first.',
+    icon: 'check',
+    bg: 'var(--coral)'
+  },
+  {
+    title: 'Back to your day',
+    text: 'Your technology works again, and you get back to the course, the court or the square sooner.',
+    icon: 'sun',
+    bg: 'var(--sage)'
+  }
+] as const;
+---
+
+<BaseLayout
+  title="Services & Prices: In-Home and Phone Computer Help | Easy Does IT"
+  description={`Computer, Wi-Fi, printer and TV help in ${site.area}. In-home: $${plans.home.first} first hour, $${plans.home.extra} each additional hour, no trip charge. By phone & internet: $${plans.remote.first} first hour.`}
+  ogImage={ogImage.src}
+  jsonLd={jsonLd}
+>
+  <SiteHeader contactOnPage />
+  <main id="main">
+    <PageHero
+      title="Services and prices"
+      intro="Two simple ways to get help with your computer, Wi-Fi, printer, TV and phone, with clear hourly prices."
+      below="var(--sand)"
+    />
+
+    <section class="plans section" aria-labelledby="plans-title">
+      <div class="wrap inner">
+        <h2 id="plans-title">Choose how you'd like help</h2>
+
+        <div class="plan-grid">
+          {
+            cards.map((c) => (
+              <article class="plan" id={c.id} aria-labelledby={`${c.id}-title`} data-reveal>
+                <div class="figure">
+                  <Image src={c.img} alt={c.alt} widths={[320, 480, 640]} sizes="(max-width: 960px) 80vw, 480px" loading="lazy" />
+                </div>
+                <div class="body">
+                  <div class="band" style={`background:${c.band}`}>
+                    <span class="band-icon">
+                      <Icon name={c.icon} size={24} />
+                    </span>
+                    <h3 id={`${c.id}-title`}>{c.title}</h3>
+                  </div>
+                  <div class="details">
+                    <div class="prices">
+                      <p class="price">
+                        <span class="amount">${c.first}</span>
+                        <span class="unit">first hour</span>
+                      </p>
+                      <p class="price price--extra">
+                        <span class="amount">${c.extra}</span>
+                        <span class="unit">each additional hour</span>
+                      </p>
+                    </div>
+                    <p class="minimum">The first hour is the minimum.</p>
+
+                    <div class="list-block">
+                      <h4>What to expect</h4>
+                      <ul class="checks" role="list">
+                        {c.promises.map((p) => (
+                          <li>
+                            <Icon name="check" size={24} />
+                            <span>{p}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div class="list-block">
+                      <h4>Popular jobs</h4>
+                      <ul class="bullets">
+                        {c.items.map((it) => (
+                          <li>{it}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <button type="button" class="btn btn--ink" data-open-booking aria-haspopup="dialog">
+                      {c.cta}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+
+        <p class="pay">We accept {site.payment}.</p>
+      </div>
+    </section>
+
+    <SceneBreak
+      image={inHomeVisit}
+      label="An in-home visit"
+      alt="Easy Does IT technician installing a mesh Wi-Fi unit while the resident works on her laptop and the printer prints"
+      above="var(--sand)"
+      below="var(--faq-bg)"
+      background="var(--faq-bg)"
+    />
+
+    <section class="topics section" aria-labelledby="topics-title">
+      <div class="wrap inner">
+        <div class="intro">
+          <h2 id="topics-title">What we help with</h2>
+          <p>Everyday tech, set up and fixed for residents across {site.area}.</p>
+        </div>
+
+        <ul class="topic-grid" role="list">
+          {
+            helpTopics.map((t) => (
+              <li class="topic">
+                <span class="topic-icon">
+                  <Icon name={t.icon} size={28} />
+                </span>
+                <span class="topic-label">{t.label}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p class="topics-note">
+          We don't do screen repairs. Not sure if we can help? Email <a href={`mailto:${site.email}`}>{site.email}</a> and ask.
+        </p>
+      </div>
+      <Wave position="bottom" fill="var(--teal)" />
+    </section>
+
+    <section class="steps section" aria-labelledby="steps-title">
+      <div class="wrap inner">
+        <h2 id="steps-title">How a visit works</h2>
+        <ol class="step-grid" role="list">
+          {
+            steps.map((s, i) => (
+              <li class="step" style={`background:${s.bg}`} data-reveal>
+                <div class="step-top">
+                  <span class="step-num" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span class="step-icon">
+                    <Icon name={s.icon} size={28} />
+                  </span>
+                </div>
+                <h3>
+                  <span class="sr-only">Step {i + 1}: </span>
+                  {s.title}
+                </h3>
+                <p>{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <Wave position="bottom" fill="var(--ink)" />
+    </section>
+
+    <FinalCta />
+  </main>
+  <SiteFooter />
+  <BookingDialog />
+  <CallBar />
+</BaseLayout>
+
+<script>
+  import '../scripts/site.ts';
+</script>
+
+<style>
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 680px;
+  }
+
+  .intro p {
+    color: var(--ink-soft);
+  }
+
+  /* Plans */
+  .plans {
+    background: var(--sand);
+    padding: 40px 0 72px;
+  }
+
+  .plan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    align-items: start;
+  }
+
+  .plan {
+    display: flex;
+    flex-direction: column;
+    scroll-margin-top: 24px;
+  }
+
+  .figure {
+    height: 260px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .figure :global(img) {
+    height: 260px;
+    width: auto;
+    object-fit: contain;
+    object-position: bottom;
+  }
+
+  .body {
+    position: relative;
+    margin-top: -26px;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: 26px;
+    padding: 8px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .band {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 18px;
+    padding: 14px 18px;
+  }
+
+  .band-icon {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--white);
+    display: grid;
+    place-items: center;
+  }
+
+  .plan h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  .details {
+    padding: 20px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .prices {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 28px;
+  }
+
+  .price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .amount {
+    font-family: var(--font-head);
+    font-size: 2.25rem;
+    font-weight: 800;
+  }
+
+  .price--extra .amount {
+    font-size: 1.75rem;
+  }
+
+  .unit,
+  .minimum {
+    color: var(--ink-soft);
+    font-size: 1.0625rem;
+  }
+
+  .minimum {
+    margin-top: -8px;
+    font-weight: 700;
+  }
+
+  .list-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  h4 {
+    margin: 0;
+    font: 800 1.15rem/1.3 var(--font-head);
+  }
+
+  .checks {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .checks li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .checks :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--it-blue);
+  }
+
+  .bullets {
+    margin: 0;
+    padding-left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .details .btn {
+    align-self: flex-start;
+    max-width: 100%;
+    padding-block: 10px;
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .pay {
+    text-align: center;
+    font-weight: 700;
+  }
+
+  /* What we help with */
+  .topics {
+    background: var(--faq-bg);
+    padding: 56px 0 calc(var(--wave-h) + 64px);
+  }
+
+  .topic-grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .topic {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 84px;
+    padding: 14px 18px;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+  }
+
+  .topic-icon {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--aqua-pale);
+    border: 2px solid var(--ink);
+    display: grid;
+    place-items: center;
+  }
+
+  .topic-label {
+    font: 700 1.15rem/1.3 var(--font-head);
+  }
+
+  .topics-note {
+    text-align: center;
+    line-height: 1.65;
+  }
+
+  .topics-note a {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  /* How a visit works */
+  .steps {
+    background: var(--teal);
+    padding: 64px 0 calc(var(--wave-h) + 72px);
+  }
+
+  .step-grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .step {
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    padding: 24px 22px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .step-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .step-num {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--white);
+    display: grid;
+    place-items: center;
+    font: 800 1.5rem/1 var(--font-head);
+  }
+
+  .step-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    display: grid;
+    place-items: center;
+  }
+
+  .step h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+
+  .step p {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 960px) {
+    .plan-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+
+    .topic-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .step-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .topic-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .figure,
+    .figure :global(img) {
+      height: 210px;
+    }
+  }
+</style>
