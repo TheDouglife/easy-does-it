@@ -40,7 +40,15 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
 
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
 
-    <!-- Analytics: add your GA4 / Google Ads snippets here (or in a separate Analytics.astro). -->
+    <meta name="google-site-verification" content="yIHuRn8oY10QDRXMogZvw_cegN8n9ZxumUf_6fCOXmY" />
+
+    <!-- Google Tag Manager -->
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-P29N76JP"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
 
     <script is:inline>
       document.documentElement.classList.add('js');

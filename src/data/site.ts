@@ -9,7 +9,7 @@ export const site = {
   phone: null as string | null,
   /** E.164 form for tel: links, e.g. '+13525550123'. */
   phoneE164: null as string | null,
-  ownerName: '[Your name]',
+  ownerName: 'Doug',
   baseTown: 'Leesburg',
   area: 'The Villages, Florida',
   hoursShort: 'Mon–Fri 8am–5pm, weekends by appointment',
