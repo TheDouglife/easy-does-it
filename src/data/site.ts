@@ -30,7 +30,7 @@ export const plans = {
     blurb:
       'We come to your home, with no trip charge in The Villages. Then $59 for each additional hour. If a part is needed, we tell you the price first.',
     note: 'First hour is the minimum · $59 each additional hour · no trip charge in The Villages · if a part is needed, we tell you the price first',
-    items: ['Computer and laptop repair', 'Wi-Fi and routers', 'Printers and scanners', 'New device setup'],
+    items: ['Computer and laptop repair', 'Wi-Fi and routers', 'Printers and scanners', 'New device setup', 'Smart device installation'],
     cta: 'Book an in-home visit',
     band: 'var(--yellow)',
     icon: 'house' as const
