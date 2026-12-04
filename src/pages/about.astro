@@ -1,0 +1,331 @@
+---
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import PageHero from '../components/PageHero.astro';
+import SceneBreak from '../components/SceneBreak.astro';
+import Wave from '../components/Wave.astro';
+import Icon from '../components/Icon.astro';
+import FinalCta from '../components/FinalCta.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import BookingDialog from '../components/BookingDialog.astro';
+import CallBar from '../components/CallBar.astro';
+import { site, plans, devices } from '../data/site';
+import { breadcrumbSchema } from '../data/schema';
+
+import figure from '../assets/images/owner-full-body.png';
+import frontDoor from '../assets/images/technician-front-door.jpg';
+
+const siteUrl = Astro.site ?? new URL('https://easydoesitfast.com');
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+const ogImage = await getImage({ src: frontDoor, width: 1200, format: 'jpg' });
+const jsonLd = [breadcrumbSchema(siteUrl, 'About', pageUrl)];
+
+// Every point below restates something already in src/data (site.ts, faqs.ts).
+// TODO(Doug): once confirmed, add a "Licensed and insured" card here (and in the
+// FAQs/structured data if wanted). Do not show it until the policy is in place.
+// TODO(Doug): add any certifications only if you hold them; none are listed for now.
+const expect = [
+  {
+    title: 'Plain English, at your pace',
+    text: "I explain what's wrong and what I'm doing as I go, without the jargon.",
+    icon: 'star',
+    bg: 'var(--yellow)'
+  },
+  {
+    title: 'Clear prices',
+    text: `$${plans.home.first} for the first hour at home, $${plans.remote.first} by phone and internet. If a part is needed, you hear the price before I order it.`,
+    icon: 'check',
+    bg: 'var(--sky-card)'
+  },
+  {
+    title: 'Safe, honest help',
+    text: 'I never call out of the blue: you contact me first. I will never ask for your bank details or passwords.',
+    icon: 'shield',
+    bg: 'var(--coral)'
+  },
+  {
+    title: 'Independent and local',
+    text: `Based in ${site.baseTown}. ${site.name} is an independent business, not affiliated with or sponsored by The Villages.`,
+    icon: 'house',
+    bg: 'var(--sage)'
+  }
+] as const;
+---
+
+<BaseLayout
+  title="About Easy Does IT | Your Local Computer Tech in The Villages, FL"
+  description={`Meet ${site.ownerName}: about 25 years as a software engineer, now helping residents of ${site.area} with computers, Wi-Fi, printers and TVs, explained in plain English.`}
+  ogImage={ogImage.src}
+  jsonLd={jsonLd}
+>
+  <SiteHeader contactOnPage />
+  <main id="main">
+    <PageHero
+      title={`About ${site.name}`}
+      intro={`Friendly computer and tech help for residents of ${site.area}, from a local tech who explains it all in plain English.`}
+      below="var(--sand)"
+    />
+
+    <section class="bio section" aria-labelledby="bio-title">
+      <div class="wrap grid">
+        <div class="figure">
+          <Image
+            src={figure}
+            alt={`${site.ownerName}, owner of ${site.name}, in a teal polo with his tool bag`}
+            class="person"
+            width={252}
+            height={739}
+            loading="eager"
+          />
+        </div>
+        <div class="text">
+          <h2 id="bio-title">Hi, I'm {site.ownerName}</h2>
+          <p>
+            I spent about 25 years as a software engineer, building websites, servers and the systems behind them.
+          </p>
+          <p>
+            Now I use that experience to help my neighbors in {site.area} get their computers, Wi-Fi, printers, TVs and phones working. I explain
+            everything in plain English as I go, so you know what was wrong and what I did about it.
+          </p>
+          <p>
+            I'm based just down the road in {site.baseTown}. When you book with {site.name}, I'm the one who comes to your door or picks up your
+            call. {site.name} is part of {site.parent}.
+          </p>
+          <div class="ctas">
+            <button type="button" class="btn btn--ink" data-open-booking aria-haspopup="dialog">Book appointment</button>
+            <a class="btn btn--outline" href="/services">See services and prices</a>
+          </div>
+        </div>
+      </div>
+      <Wave position="bottom" fill="var(--teal)" />
+    </section>
+
+    <section class="expect section" aria-labelledby="expect-title">
+      <div class="wrap inner">
+        <h2 id="expect-title">What you can expect</h2>
+        <ul class="card-grid" role="list">
+          {
+            expect.map((e) => (
+              <li class="card" style={`background:${e.bg}`} data-reveal>
+                <span class="card-icon">
+                  <Icon name={e.icon} size={28} />
+                </span>
+                <h3>{e.title}</h3>
+                <p>{e.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="devices">
+          <h2 id="devices-title">Devices I work with</h2>
+          <ul class="device-list">
+            {devices.map((d) => <li>{d}</li>)}
+          </ul>
+          <p class="devices-note">
+            Setup, settings, apps, email, Wi-Fi and streaming. I don't do screen repairs. Not sure about your device? Email
+            <a href={`mailto:${site.email}`}>{site.email}</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <SceneBreak
+      image={frontDoor}
+      label="Job done"
+      alt="Easy Does IT technician at the front door as the couple inside relax with their working TV and laptop"
+      above="var(--teal)"
+      below="var(--ink)"
+      background="var(--ink)"
+    />
+
+    <FinalCta />
+  </main>
+  <SiteFooter />
+  <BookingDialog />
+  <CallBar />
+</BaseLayout>
+
+<script>
+  import '../scripts/site.ts';
+</script>
+
+<style>
+  /* Bio */
+  .bio {
+    background: var(--sand);
+    padding: 40px 0 calc(var(--wave-h) + 72px);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+  }
+
+  .figure {
+    position: relative;
+    justify-self: center;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* soft shadow on the ground under his shoes, as on the home page */
+  .figure::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 190px;
+    height: 22px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(29 48 59 / 0.22), rgb(29 48 59 / 0));
+    z-index: 0;
+  }
+
+  .figure :global(.person) {
+    position: relative;
+    z-index: 1;
+    width: auto;
+    height: 500px;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .text p {
+    font-size: 1.2rem;
+    line-height: 1.65;
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  /* What you can expect */
+  .expect {
+    background: var(--teal);
+    padding: 64px 0 88px;
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .card-grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    padding: 26px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    display: grid;
+    place-items: center;
+  }
+
+  .card h3 {
+    font-size: 1.3rem;
+    font-weight: 800;
+  }
+
+  .card p {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  .devices {
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-lg);
+    padding: 32px clamp(20px, 4vw, 40px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .devices h2 {
+    font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2rem);
+  }
+
+  .device-list {
+    margin: 0;
+    padding-left: 24px;
+    columns: 2;
+    column-gap: 40px;
+    font-size: 1.15rem;
+    line-height: 1.5;
+  }
+
+  .device-list li {
+    break-inside: avoid;
+    padding-block: 4px;
+  }
+
+  .devices-note {
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  .devices-note a {
+    color: var(--ink);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 960px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    .figure :global(.person) {
+      height: 340px;
+    }
+
+    .figure::after {
+      width: 140px;
+    }
+
+    .card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .card-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .device-list {
+      columns: 1;
+    }
+  }
+</style>
