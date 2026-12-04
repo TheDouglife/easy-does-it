@@ -1,0 +1,141 @@
+---
+// DRAFT terms of service, written in plain English for a small local service
+// business. They have NOT been reviewed by a lawyer. Have them reviewed by a
+// lawyer before relying on them, and replace [Effective date] and
+// [cancellation policy] when they are final.
+//
+// TODO(Doug): confirm the first-hour minimum applies to phone & internet help too
+// (the site data only says it for in-home visits).
+// TODO(Doug): say how time after the first hour is billed (e.g. in 15- or 30-minute steps).
+// TODO(Doug): say when payment is due (e.g. at the end of the visit or session).
+// TODO(Doug): say whether diagnosis time is charged when something can't be fixed.
+// TODO(Doug): consider naming the county for any disputes (venue), with your lawyer.
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import PageHero from '../components/PageHero.astro';
+import LegalContent from '../components/LegalContent.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import BookingDialog from '../components/BookingDialog.astro';
+import CallBar from '../components/CallBar.astro';
+import { site, plans } from '../data/site';
+import { breadcrumbSchema } from '../data/schema';
+import heroImg from '../assets/images/hero-house-call-the-villages.jpg';
+
+const siteUrl = Astro.site ?? new URL('https://easydoesitfast.com');
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+const ogImage = await getImage({ src: heroImg, width: 1200, format: 'jpg' });
+const jsonLd = [breadcrumbSchema(siteUrl, 'Terms of Service', pageUrl)];
+const mail = `mailto:${site.email}`;
+const { home, remote } = plans;
+---
+
+<BaseLayout
+  title="Terms of Service | Easy Does IT"
+  description="The terms for Easy Does IT in-home and phone and internet computer help, in plain English: prices, parts, backups, remote sessions and cancellations."
+  ogImage={ogImage.src}
+  jsonLd={jsonLd}
+>
+  <SiteHeader />
+  <main id="main">
+    <PageHero title="Terms of service" intro="The ground rules for working together, in plain English." below="var(--paper)" />
+
+    <LegalContent effectiveDate="[Effective date]">
+      <p>
+        These terms apply when you book or use {site.name} ("we", "us"), part of {site.parent}. By booking an appointment or starting a session
+        with us, you agree to them. If anything here is unclear, please ask before we start.
+      </p>
+
+      <h2>What we do</h2>
+      <p>
+        We provide computer repair and tech help for residents of {site.area}, in your home or by phone and internet. We help with computers,
+        Wi-Fi, printers, TVs, phones, tablets and other everyday devices. We do not do screen repairs.
+      </p>
+
+      <h2>Prices</h2>
+      <ul>
+        <li>
+          <strong>{home.title}:</strong> ${home.first} for the first hour, then ${home.extra} for each additional hour. There is no trip charge
+          in The Villages.
+        </li>
+        <li>
+          <strong>{remote.title}:</strong> ${remote.first} for the first hour, then ${remote.extra} for each additional hour.
+        </li>
+        <li>The first hour is the minimum charge for each visit or session.</li>
+        <li>We accept {site.payment}.</li>
+      </ul>
+      <p>Current prices are always shown on our <a href="/services">services page</a>.</p>
+
+      <h2>Parts and equipment</h2>
+      <p>
+        If a part or new equipment is needed, we tell you the price and get your approval before we buy anything. Parts and equipment are paid
+        for separately from our time.
+      </p>
+
+      <h2>Your data and backups</h2>
+      <p>
+        You are responsible for keeping a backup of your files, photos and other data. Repairs and updates can sometimes put data at risk. If you
+        don't have a backup, tell us before we start and we will help you make one.
+      </p>
+
+      <h2>Repairs we can't promise</h2>
+      <p>
+        We always do our best, but we cannot guarantee that every device or problem can be fixed. Some hardware cannot be repaired, or is not
+        worth repairing. If that happens, we will explain why in plain English and talk through your options.
+      </p>
+
+      <h2>Help by phone and internet</h2>
+      <p>
+        We only connect to your computer with your permission. You contact us first and you start the session. You can watch everything we do, and
+        you can end the session at any time. Before we start, we check that your problem can be fixed safely this way.
+      </p>
+
+      <h2>In-home visits</h2>
+      <p>Someone needs to be home to let us in and show us the problem.</p>
+
+      <h2>Other companies' products</h2>
+      <p>
+        Devices, software and internet services made or provided by other companies are covered by those companies' own warranties and terms. We
+        are not responsible for their products or services.
+      </p>
+
+      <h2>Cancellations</h2>
+      <p>[cancellation policy]</p>
+
+      <h2>Limits on our responsibility</h2>
+      <p>
+        We take care with your home and your equipment. But as far as the law allows, if something goes wrong, the most we are responsible for is
+        the amount you paid us for the service in question. We are not responsible for indirect losses, such as lost data, lost time or problems
+        caused by devices or software we did not work on.
+      </p>
+      <p>Nothing in these terms takes away any rights you have under Florida or federal law that cannot be limited.</p>
+
+      <h2>Governing law</h2>
+      <p>These terms are governed by the laws of the State of Florida.</p>
+
+      <h2>Changes to these terms</h2>
+      <p>
+        We may update these terms from time to time. The version on this page, with its effective date, is the one that applies to new bookings.
+      </p>
+
+      <h2>Contact us</h2>
+      <p>
+        Questions about these terms? Email <a href={mail}>{site.email}</a>{
+          site.phone && site.phoneE164 && (
+            <>
+              {' '}
+              or call <a href={`tel:${site.phoneE164}`}>{site.phone}</a>
+            </>
+          )
+        }.
+      </p>
+    </LegalContent>
+  </main>
+  <SiteFooter />
+  <BookingDialog />
+  <CallBar />
+</BaseLayout>
+
+<script>
+  import '../scripts/site.ts';
+</script>

@@ -1,0 +1,151 @@
+---
+// DRAFT privacy policy, written in plain English for a small local service
+// business. It has NOT been reviewed by a lawyer. Have it reviewed by a lawyer
+// before relying on it, and replace [Effective date] when it is final.
+//
+// TODO(Doug): name the payment processor (and link its privacy policy) once confirmed.
+// TODO(Doug): update the "Booking" section when the online booking form goes live
+// (say what the form collects and which service stores it).
+// TODO(Doug): confirm how long you keep customer records, and state it in "How long we keep it".
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import PageHero from '../components/PageHero.astro';
+import LegalContent from '../components/LegalContent.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import BookingDialog from '../components/BookingDialog.astro';
+import CallBar from '../components/CallBar.astro';
+import { site } from '../data/site';
+import { breadcrumbSchema } from '../data/schema';
+import heroImg from '../assets/images/hero-house-call-the-villages.jpg';
+
+const siteUrl = Astro.site ?? new URL('https://easydoesitfast.com');
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+const ogImage = await getImage({ src: heroImg, width: 1200, format: 'jpg' });
+const jsonLd = [breadcrumbSchema(siteUrl, 'Privacy Policy', pageUrl)];
+const mail = `mailto:${site.email}`;
+---
+
+<BaseLayout
+  title="Privacy Policy | Easy Does IT"
+  description="How Easy Does IT collects, uses and protects your information, in plain English: what we collect, website analytics, remote sessions and your choices."
+  ogImage={ogImage.src}
+  jsonLd={jsonLd}
+>
+  <SiteHeader />
+  <main id="main">
+    <PageHero title="Privacy policy" intro="What information we collect, why, and what we do with it, in plain English." below="var(--paper)" />
+
+    <LegalContent effectiveDate="[Effective date]">
+      <p>
+        {site.name} ("we", "us") is a computer repair and tech help service for residents of {site.area}, and part of {site.parent}. This
+        policy explains what we collect when you visit this website or use our services, and how we look after it.
+      </p>
+
+      <h2>The short version</h2>
+      <ul>
+        <li>We only collect what we need to help you and run the business.</li>
+        <li>We do not sell your personal information.</li>
+        <li>During a remote session we only access what is needed to fix the problem, and you watch everything we do.</li>
+        <li>You can ask us to see, correct or delete your information at any time.</li>
+      </ul>
+
+      <h2>Information you give us</h2>
+      <p>When you contact us or book an appointment, you may give us:</p>
+      <ul>
+        <li>your name, email address and phone number</li>
+        <li>your home address, for in-home visits</li>
+        <li>a description of the problem and the devices involved</li>
+        <li>when you would like us to come or call</li>
+      </ul>
+      <p>We use this to reply to you, arrange and carry out the work, and take payment.</p>
+
+      <h2>Booking</h2>
+      <p>
+        Right now, booking happens by email at <a href={mail}>{site.email}</a>. We plan to add an online booking form, and we will update this
+        policy when we do.
+      </p>
+
+      <h2>Your devices and remote sessions</h2>
+      <p>
+        To fix a problem we may need to look at your computer, phone, tablet, TV, router or other device. We only access what is needed for the
+        job you asked for, and we do not copy, keep or share your personal files unless that is part of the job (for example, moving your files
+        to a new computer).
+      </p>
+      <p>
+        For help by phone and internet, you contact us first and you start the session. You watch everything we do, and you can end the session
+        at any time. We will never ask for your bank details or passwords.
+      </p>
+
+      <h2>Payments</h2>
+      <p>
+        We accept {site.payment}. Card and tap payments are handled by our payment processor, which receives the details needed to complete the
+        payment under its own privacy policy.
+      </p>
+
+      <h2>Website analytics and cookies</h2>
+      <p>
+        This website uses Google Tag Manager and Google Analytics to understand how people use the site, for example which pages are visited and
+        roughly where visitors come from. Google Analytics uses cookies and similar technology to do this. We use this information to improve the
+        site, not to identify you.
+      </p>
+      <p>
+        We also use Google Search Console, which shows us how the site appears in Google search results, such as which searches lead people to
+        it.
+      </p>
+      <p>
+        You can learn how Google uses this information at
+        <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites that use its services</a>. You
+        can block cookies in your browser settings, or install the
+        <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out browser add-on</a>.
+      </p>
+
+      <h2>Who we share it with</h2>
+      <p>We do not sell or rent your personal information. We only share it:</p>
+      <ul>
+        <li>with services that help us run the business, such as email, payments and website analytics, and only what they need</li>
+        <li>when the law requires it</li>
+      </ul>
+
+      <h2>How long we keep it</h2>
+      <p>
+        We keep your information only as long as we need it to help you, keep our business records and meet legal and tax requirements. After
+        that, we delete it.
+      </p>
+
+      <h2>How we protect it</h2>
+      <p>We take reasonable steps to keep your information safe. No system is perfectly secure, but we limit what we collect and who can see it.</p>
+
+      <h2>Your choices</h2>
+      <p>
+        You can ask us what information we hold about you, ask us to correct it, or ask us to delete it. Email
+        <a href={mail}>{site.email}</a> and we will help.
+      </p>
+
+      <h2>Children</h2>
+      <p>This website and our services are meant for adults. We do not knowingly collect information from children under 13.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>If we change this policy, we will post the new version on this page and update the effective date at the top.</p>
+
+      <h2>Contact us</h2>
+      <p>
+        Questions about your privacy? Email <a href={mail}>{site.email}</a>{
+          site.phone && site.phoneE164 && (
+            <>
+              {' '}
+              or call <a href={`tel:${site.phoneE164}`}>{site.phone}</a>
+            </>
+          )
+        }.
+      </p>
+    </LegalContent>
+  </main>
+  <SiteFooter />
+  <BookingDialog />
+  <CallBar />
+</BaseLayout>
+
+<script>
+  import '../scripts/site.ts';
+</script>
