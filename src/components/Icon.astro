@@ -14,7 +14,19 @@ const paths = {
   close: 'M6 6l12 12M18 6L6 18',
   arrowLeft: 'M19 12H5M11 6l-6 6 6 6',
   arrowRight: 'M5 12h14M13 6l6 6-6 6',
-  arrowDown: 'M12 5v14M6 13l6 6 6-6'
+  arrowDown: 'M12 5v14M6 13l6 6 6-6',
+  computer: 'M5 5h14v10H5zM2 19h20',
+  shield: 'M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5',
+  box: 'M3 7.5L12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9',
+  transfer: 'M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4',
+  printer: 'M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z',
+  wifi: 'M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01',
+  tv: 'M3 7h18v12H3zM8 3l4 4 4-4',
+  tablet: 'M6 2h12v20H6zM11 18h2',
+  bulb: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V18h7v-4.1A6 6 0 0 0 12 3z',
+  phones: 'M3 3h8v14H3zM13 7h8v14h-8zM6.5 14h1M16.5 18h1',
+  check: 'M12 21a9 9 0 100-18 9 9 0 000 18zM8 12.5l3 3 5-6',
+  sun: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'
 } as const;
 
 export type IconName = keyof typeof paths;

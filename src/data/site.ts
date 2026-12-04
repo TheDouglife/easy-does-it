@@ -31,6 +31,12 @@ export const plans = {
       'We come to your home, with no trip charge in The Villages. Then $59 for each additional hour. If a part is needed, we tell you the price first.',
     note: 'First hour is the minimum · $59 each additional hour · no trip charge in The Villages · if a part is needed, we tell you the price first',
     items: ['Computer and laptop repair', 'Wi-Fi and routers', 'Printers and scanners', 'New device setup', 'Smart device installation'],
+    /** Longer "what to expect" points, shown on the Services page. */
+    promises: [
+      'No trip charge anywhere in The Villages',
+      'If a part is needed, we tell you the price before ordering it',
+      'Someone needs to be home to let us in and show us the problem'
+    ],
     cta: 'Book an in-home visit',
     band: 'var(--yellow)',
     icon: 'house' as const
@@ -43,6 +49,12 @@ export const plans = {
     blurb: 'We connect securely to your computer while you watch. Then $50 for each additional hour. Before we start, we check that it can be fixed safely this way.',
     note: '$50 each additional hour · we connect securely while you watch, after checking it can be fixed safely this way',
     items: ['Software and updates', 'Email and accounts', 'Slow-computer tune-ups', 'Virus and malware cleanup', 'Phone data transfers'],
+    /** Longer "what to expect" points, shown on the Services page. */
+    promises: [
+      'Before we start, we check that your problem can be fixed safely this way',
+      'You start the session and watch everything we do',
+      'You can end the session at any time'
+    ],
     cta: 'Book phone & internet help',
     band: 'var(--sky-card)',
     icon: 'laptop' as const
@@ -51,6 +63,33 @@ export const plans = {
 
 export const helpWithLine =
   'We help with computer and laptop repair, virus and malware removal, new computer setup, data transfer, printer setup, Wi-Fi and router problems, smart TV and streaming setup, email and accounts, and phones and tablets, for residents across The Villages, Florida.';
+
+/** The "What we help with" grid on the Services page. Icons are names from Icon.astro. */
+export const helpTopics = [
+  { label: 'Computer and laptop repair', icon: 'computer' },
+  { label: 'Virus and malware removal', icon: 'shield' },
+  { label: 'New computer setup', icon: 'box' },
+  { label: 'Data transfer', icon: 'transfer' },
+  { label: 'Printer setup', icon: 'printer' },
+  { label: 'Wi-Fi and router problems', icon: 'wifi' },
+  { label: 'Smart TV and streaming setup', icon: 'tv' },
+  { label: 'Email and accounts', icon: 'mail' },
+  { label: 'Phones and tablets', icon: 'tablet' },
+  { label: 'Smart device installation', icon: 'bulb' },
+  { label: 'Phone data transfers', icon: 'phones' }
+] as const;
+
+/** Plain-text list on the About page. Names only: no brand logos. */
+export const devices = [
+  'Windows PCs',
+  'Macs',
+  'iPhone and iPad',
+  'Android phones and tablets',
+  'Smart TVs',
+  'Ring and Nest doorbells and cameras',
+  'Printers',
+  'Routers'
+] as const;
 
 export const benefits = [
   { title: 'We Come to You', text: 'Computer repair and tech help at your desk, kitchen table or lanai.', bg: 'var(--yellow)', icon: 'house' },

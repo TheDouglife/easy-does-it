@@ -1,0 +1,60 @@
+---
+// Readable single-column body for the Privacy and Terms pages, ending in a curve
+// into the footer colour.
+import Wave from './Wave.astro';
+
+interface Props {
+  /** Shown under the page title, e.g. '[Effective date]'. */
+  effectiveDate: string;
+}
+
+const { effectiveDate } = Astro.props;
+---
+
+<section class="legal-body section">
+  <div class="wrap">
+    <div class="prose">
+      <p class="effective"><strong>Effective date:</strong> {effectiveDate}</p>
+      <slot />
+    </div>
+  </div>
+  <Wave position="bottom" fill="var(--ink-2)" />
+</section>
+
+<style>
+  .legal-body {
+    background: var(--paper);
+    padding: 40px 0 calc(var(--wave-h) + 72px);
+  }
+
+  .prose {
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    line-height: 1.7;
+  }
+
+  .effective {
+    color: var(--ink-soft);
+  }
+
+  .prose :global(h2) {
+    margin-top: 28px;
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 1.9rem);
+    scroll-margin-top: 24px;
+  }
+
+  .prose :global(ul) {
+    margin: 0;
+    padding-left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .prose :global(a) {
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+</style>
