@@ -2,25 +2,33 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { site } from '../data/site';
+import { mainNav, isCurrent } from '../data/nav';
 
-const links = [
-  { href: '#top', label: 'Home' },
-  { href: '#services', label: 'Services' },
-  { href: '#about', label: 'About' },
-  { href: '#faq', label: 'FAQs' },
-  { href: '#contact', label: 'Contact' }
-];
+interface Props {
+  /** Set when the page has its own #contact section (FinalCta), so Contact scrolls within the page. */
+  contactOnPage?: boolean;
+}
+
+const { contactOnPage = false } = Astro.props;
+const pathname = Astro.url.pathname;
+const isHome = isCurrent('/', pathname);
+
+const links = mainNav.map((l) => ({
+  ...l,
+  href: contactOnPage && l.href === '/#contact' ? '#contact' : l.href,
+  current: isCurrent(l.href, pathname)
+}));
 ---
 
 <header class="header">
   <div class="wrap">
     <nav class="bar" aria-label="Main">
-      <a class="logo-link" href="#top" aria-label={`${site.name}, back to top`}>
+      <a class="logo-link" href={isHome ? '#top' : '/'} aria-label={isHome ? `${site.name}, back to top` : `${site.name}, home page`}>
         <Logo height={56} />
       </a>
 
       <ul class="links" role="list">
-        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        {links.map((l) => <li><a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}
       </ul>
 
       <div class="actions">
@@ -43,7 +51,7 @@ const links = [
     </nav>
 
     <ul class="mobile-menu" id="mobile-menu" role="list" hidden>
-      {links.map((l) => <li><a href={l.href} data-menu-link>{l.label}</a></li>)}
+      {links.map((l) => <li><a href={l.href} aria-current={l.current ? 'page' : undefined} data-menu-link>{l.label}</a></li>)}
     </ul>
   </div>
 </header>
@@ -93,6 +101,14 @@ const links = [
     text-underline-offset: 6px;
   }
 
+  /* Current page: a thick underline, so it doesn't rely on colour alone */
+  .links a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-decoration-color: var(--cyan);
+    text-underline-offset: 8px;
+  }
+
   .actions {
     display: flex;
     flex-wrap: wrap;
@@ -121,6 +137,12 @@ const links = [
     font-size: 1.2rem;
     text-decoration: none;
     border-top: 1px solid rgb(255 255 255 / 0.15);
+  }
+
+  .mobile-menu a[aria-current='page'] {
+    box-shadow: inset 6px 0 0 var(--cyan);
+    text-decoration: underline;
+    text-underline-offset: 6px;
   }
 
   @media (max-width: 960px) {
