@@ -40,7 +40,7 @@ export const plans = {
     title: 'Phone & Internet Help',
     first: 75,
     extra: 50,
-    blurb: 'We connect securely to your computer while you watch. Then $50 for each additional hour.',
+    blurb: 'We connect securely to your computer while you watch. Then $50 for each additional hour. Before we start, we check that it can be fixed safely this way.',
     note: '$50 each additional hour · we connect securely while you watch, after checking it can be fixed safely this way',
     items: ['Software and updates', 'Email and accounts', 'Slow-computer tune-ups', 'Virus and malware cleanup', 'Phone data transfers'],
     cta: 'Book phone & internet help',
