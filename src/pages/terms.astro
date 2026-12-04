@@ -1,14 +1,8 @@
 ---
 // DRAFT terms of service, written in plain English for a small local service
 // business. They have NOT been reviewed by a lawyer. Have them reviewed by a
-// lawyer before relying on them, and replace [Effective date] and
-// [cancellation policy] when they are final.
+// lawyer before relying on them, and replace [Effective date] when they are final.
 //
-// TODO(Doug): confirm the first-hour minimum applies to phone & internet help too
-// (the site data only says it for in-home visits).
-// TODO(Doug): say how time after the first hour is billed (e.g. in 15- or 30-minute steps).
-// TODO(Doug): say when payment is due (e.g. at the end of the visit or session).
-// TODO(Doug): say whether diagnosis time is charged when something can't be fixed.
 // TODO(Doug): consider naming the county for any disputes (venue), with your lawyer.
 import { getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -62,7 +56,9 @@ const { home, remote } = plans;
           <strong>{remote.title}:</strong> ${remote.first} for the first hour, then ${remote.extra} for each additional hour.
         </li>
         <li>The first hour is the minimum charge for each visit or session.</li>
-        <li>We accept {site.payment}.</li>
+        <li>Time after the first hour is billed in full hours.</li>
+        <li>Diagnosis time is charged at the normal rate, even if the problem turns out not to be fixable.</li>
+        <li>Payment is due when the work is complete. We accept {site.payment}.</li>
       </ul>
       <p>Current prices are always shown on our <a href="/services">services page</a>.</p>
 
@@ -100,7 +96,7 @@ const { home, remote } = plans;
       </p>
 
       <h2>Cancellations</h2>
-      <p>[cancellation policy]</p>
+      <p>You can cancel or reschedule an appointment at no charge as long as you let us know at least 24 hours in advance.</p>
 
       <h2>Limits on our responsibility</h2>
       <p>

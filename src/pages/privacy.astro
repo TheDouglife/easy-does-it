@@ -3,10 +3,6 @@
 // business. It has NOT been reviewed by a lawyer. Have it reviewed by a lawyer
 // before relying on it, and replace [Effective date] when it is final.
 //
-// TODO(Doug): name the payment processor (and link its privacy policy) once confirmed.
-// TODO(Doug): update the "Booking" section when the online booking form goes live
-// (say what the form collects and which service stores it).
-// TODO(Doug): confirm how long you keep customer records, and state it in "How long we keep it".
 import { getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
@@ -62,8 +58,9 @@ const mail = `mailto:${site.email}`;
 
       <h2>Booking</h2>
       <p>
-        Right now, booking happens by email at <a href={mail}>{site.email}</a>. We plan to add an online booking form, and we will update this
-        policy when we do.
+        You can request an appointment with our online form, which is run by Google Forms, or by email at <a href={mail}>{site.email}</a>.
+        The form asks for the details we need to contact you and arrange the visit, and Google stores the responses for us under
+        <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>.
       </p>
 
       <h2>Your devices and remote sessions</h2>
@@ -79,8 +76,8 @@ const mail = `mailto:${site.email}`;
 
       <h2>Payments</h2>
       <p>
-        We accept {site.payment}. Card and tap payments are handled by our payment processor, which receives the details needed to complete the
-        payment under its own privacy policy.
+        We accept {site.payment}. Card and tap payments are handled by QuickBooks Payments, from Intuit, which receives the details needed to
+        complete the payment under <a href="https://www.intuit.com/privacy/statement/" rel="noopener">Intuit's privacy statement</a>.
       </p>
 
       <h2>Website analytics and cookies</h2>
@@ -109,8 +106,8 @@ const mail = `mailto:${site.email}`;
 
       <h2>How long we keep it</h2>
       <p>
-        We keep your information only as long as we need it to help you, keep our business records and meet legal and tax requirements. After
-        that, we delete it.
+        We keep customer and job records in QuickBooks for one year, so we can help you again and keep our business records. After that, we
+        delete them, unless the law requires us to keep something longer, such as tax records.
       </p>
 
       <h2>How we protect it</h2>
