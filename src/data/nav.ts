@@ -5,15 +5,15 @@ export type NavLink = { href: string; label: string };
 
 export const mainNav: NavLink[] = [
   { href: '/', label: 'Home' },
-  { href: '/services', label: 'Services' },
-  { href: '/about', label: 'About' },
-  { href: '/faq', label: 'FAQs' },
-  { href: '/contact', label: 'Contact' }
+  { href: '/services/', label: 'Services' },
+  { href: '/about/', label: 'About' },
+  { href: '/faq/', label: 'FAQs' },
+  { href: '/contact/', label: 'Contact' }
 ];
 
 export const legalNav: NavLink[] = [
-  { href: '/privacy', label: 'Privacy' },
-  { href: '/terms', label: 'Terms' }
+  { href: '/privacy/', label: 'Privacy' },
+  { href: '/terms/', label: 'Terms' }
 ];
 
 /** '/services/' and '/services' are the same page. */

@@ -14,7 +14,7 @@ import FinalCta from '../components/FinalCta.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import BookingDialog from '../components/BookingDialog.astro';
 import CallBar from '../components/CallBar.astro';
-import { businessSchema } from '../data/schema';
+import { businessSchema, webSiteSchema } from '../data/schema';
 
 import heroImg from '../assets/images/hero-house-call-the-villages.jpg';
 import inHomeVisit from '../assets/images/in-home-wifi-setup.jpg';
@@ -24,13 +24,16 @@ import frontDoor from '../assets/images/technician-front-door.jpg';
 
 const ogImage = await getImage({ src: heroImg, width: 1200, format: 'jpg' });
 const site = Astro.site ?? new URL('https://easydoesitfast.com');
-const jsonLd = [businessSchema(site, new URL('/favicon.svg', site).href, new URL(ogImage.src, site).href)];
+const jsonLd = [
+  webSiteSchema(site),
+  businessSchema(site, new URL('/apple-touch-icon.png', site).href, new URL(ogImage.src, site).href)
+];
 ---
 
 <BaseLayout
   title="Computer Repair & Tech Help in The Villages, FL | Easy Does IT"
-  description="In-home and phone computer repair, Wi-Fi, printer and TV help for residents of The Villages, Florida. $99 first hour, no trip charge. Book today."
-  ogImage={ogImage.src}
+  description="In-home and phone computer repair, Wi-Fi, printer and TV help for residents of The Villages, FL. $99 first hour, no trip charge. Book today."
+  ogImage={heroImg}
   jsonLd={jsonLd}
 >
   <SiteHeader />

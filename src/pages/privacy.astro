@@ -1,15 +1,13 @@
 ---
 // DRAFT privacy policy, written in plain English for a small local service
 // business. It has NOT been reviewed by a lawyer. Have it reviewed by a lawyer
-// before relying on it, and replace [Effective date] when it is final.
+// before relying on it. Effective January 1, 2027.
 //
-import { getImage } from 'astro:assets';
 import InnerPage from '../layouts/InnerPage.astro';
 import LegalContent from '../components/LegalContent.astro';
 import { site } from '../data/site';
 import heroImg from '../assets/images/hero-house-call-the-villages.jpg';
 
-const ogImage = await getImage({ src: heroImg, width: 1200, format: 'jpg' });
 const mail = `mailto:${site.email}`;
 ---
 
@@ -20,11 +18,11 @@ const mail = `mailto:${site.email}`;
   heading="Privacy policy"
   intro="What information we collect, why, and what we do with it, in plain English."
   below="var(--paper)"
-  ogImage={ogImage.src}
+  ogImage={heroImg}
   cta={false}
 >
 
-    <LegalContent effectiveDate="[Effective date]">
+    <LegalContent effectiveDate="January 1, 2027">
       <p>
         {site.name} ("we", "us") is a computer repair and tech help service for residents of {site.area}, and part of {site.parent}. This
         policy explains what we collect when you visit this website or use our services, and how we look after it.

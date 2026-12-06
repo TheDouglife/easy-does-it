@@ -2,7 +2,7 @@
 // Services page, laid out the way service-business pages usually are:
 // summary + book button → list of services → each service in detail →
 // price comparison → how it works → common questions → book.
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import InnerPage from '../layouts/InnerPage.astro';
 import SceneBreak from '../components/SceneBreak.astro';
 import Wave from '../components/Wave.astro';
@@ -18,7 +18,6 @@ import remoteImg from '../assets/images/service-phone-internet-help.png';
 
 const siteUrl = Astro.site ?? new URL('https://easydoesitfast.com');
 const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
-const ogImage = await getImage({ src: inHomeVisit, width: 1200, format: 'jpg' });
 
 const { home, remote } = plans;
 
@@ -50,13 +49,14 @@ const serviceFaqs = faqs.filter((f) => /cost|phone and internet|safe|need to be 
 ---
 
 <InnerPage
-  title="Computer Repair Services & Prices in The Villages, FL | Easy Does IT"
-  description={`Computer repair, virus removal, Wi-Fi, printers, smart TVs, phones and smart devices in ${site.area}. In-home $${home.first} first hour with no trip charge, or by phone & internet $${remote.first}.`}
+  title="Computer Repair Services & Prices in The Villages, FL"
+  description={`Computer repair, virus removal, Wi-Fi, printer, TV and phone help in The Villages, FL. $${home.first} first hour in your home, no trip charge, or $${remote.first} by phone.`}
   name="Services"
   heading="Computer repair and tech help in The Villages"
   intro={`In your home or by phone and internet. Clear hourly prices: $${home.first} for the first hour at home, $${remote.first} by phone and internet.`}
   below="var(--sand)"
-  ogImage={ogImage.src}
+  ogImage={inHomeVisit}
+  ogImageAlt="Easy Does IT technician installing Wi-Fi in a home in The Villages"
   jsonLd={[servicesSchema(siteUrl, pageUrl)]}
 >
   <Fragment slot="hero">
@@ -222,7 +222,7 @@ const serviceFaqs = faqs.filter((f) => /cost|phone and internet|safe|need to be 
         <li>If a part is needed, we tell you the price before ordering it.</li>
         <li>Payment is due when the work is complete. We accept {site.payment}.</li>
       </ul>
-      <p class="terms-link">See our <a href="/terms">terms of service</a> for the details.</p>
+      <p class="terms-link">See our <a href="/terms/">terms of service</a> for the details.</p>
     </div>
     <Wave position="bottom" fill="var(--teal)" />
   </section>
@@ -264,7 +264,7 @@ const serviceFaqs = faqs.filter((f) => /cost|phone and internet|safe|need to be 
           ))
         }
       </div>
-      <p class="more"><a href="/faq">See all frequently asked questions</a></p>
+      <p class="more"><a href="/faq/">See all frequently asked questions</a></p>
     </div>
     <Wave position="bottom" fill="var(--ink)" />
   </section>

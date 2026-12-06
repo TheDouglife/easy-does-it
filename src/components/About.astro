@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { site } from '../data/site';
+import TrustBadges from './TrustBadges.astro';
 import figure from '../assets/images/owner-full-body.png';
 ---
 
@@ -18,6 +19,7 @@ import figure from '../assets/images/owner-full-body.png';
       <p>
         I'm based just down the road in {site.baseTown}. When you book with {site.name}, I'm the one who comes to your door or picks up your call.
       </p>
+      <TrustBadges />
     </div>
   </div>
 </section>

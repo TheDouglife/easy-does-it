@@ -7,9 +7,9 @@ export const site = {
   email: 'help@easydoesitfast.com',
   bookingFormUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfsAC6eZRYhAbHW9UTUclaA-uv7ZICzt0YL2zCj8g0itMRIHA/viewform',
   /** Set to e.g. '(352) 555-0123' when the number is live. While null, Call buttons are hidden. */
-  phone: '(352) 322-4352' as string | null,
+  phone: '(352) 322-4315' as string | null,
   /** E.164 form for tel: links, e.g. '+13525550123'. */
-  phoneE164: '+13523224352' as string | null,
+  phoneE164: '+13523224315' as string | null,
   ownerName: 'Doug',
   baseTown: 'Leesburg',
   area: 'The Villages, Florida',
@@ -80,16 +80,25 @@ export const helpTopics = [
   { label: 'Phone data transfers', icon: 'phones' }
 ] as const;
 
-/** Plain-text list on the About page. Names only: no brand logos. */
+/** "Devices I work with" badges. Generic icons and plain names only: no brand logos. */
 export const devices = [
-  'Windows PCs',
-  'Macs',
-  'iPhone and iPad',
-  'Android phones and tablets',
-  'Smart TVs',
-  'Ring and Nest doorbells and cameras',
-  'Printers',
-  'Routers'
+  { label: 'Windows PCs', icon: 'computer' },
+  { label: 'Macs', icon: 'laptop' },
+  { label: 'iPhone and iPad', icon: 'tablet' },
+  { label: 'Android phones and tablets', icon: 'phones' },
+  { label: 'Smart TVs', icon: 'tv' },
+  { label: 'Ring and Nest doorbells and cameras', icon: 'bulb' },
+  { label: 'Printers', icon: 'printer' },
+  { label: 'Routers and Wi-Fi', icon: 'wifi' }
+] as const;
+
+/** Trust badges. Only facts that are true today.
+ *  TODO(Doug): add { label: 'Licensed & insured', icon: 'shield' } once it is in place. */
+export const trustFacts = [
+  { label: '25 years in software', icon: 'computer' },
+  { label: `Local to ${site.baseTown}`, icon: 'house' },
+  { label: 'No trip charge in The Villages', icon: 'check' },
+  { label: 'Plain-English help', icon: 'star' }
 ] as const;
 
 export const benefits = [

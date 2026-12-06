@@ -1,23 +1,23 @@
 ---
-import { getImage } from 'astro:assets';
 import InnerPage from '../layouts/InnerPage.astro';
 import Wave from '../components/Wave.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 import frontDoor from '../assets/images/technician-front-door.jpg';
 
-const ogImage = await getImage({ src: frontDoor, width: 1200, format: 'jpg' });
 const mail = `mailto:${site.email}?subject=Question%20for%20Easy%20Does%20IT`;
 ---
 
 <InnerPage
-  title="Contact Easy Does IT | Book Computer Help in The Villages, FL"
-  description={`Request an appointment or ask a question. In-home and phone and internet computer help for residents of ${site.area}. ${site.hoursShort}.`}
+  title="Contact Us & Book Computer Help | Easy Does IT, The Villages"
+  description={`Book in-home or phone computer help in ${site.area}. Call ${site.phone}, use our online form or email us. Monday to Friday 8am to 5pm.`}
   name="Contact"
+  pageType="ContactPage"
   heading="Contact us"
   intro="Request an appointment with the form, or email us. Tell us what's going on and when suits you, and we'll confirm a time by email."
   below="var(--sand)"
-  ogImage={ogImage.src}
+  ogImage={frontDoor}
+  ogImageAlt="Easy Does IT technician leaving a resident's front door after a visit"
   cta={false}
 >
   <section class="contact section" aria-label="Ways to reach us">

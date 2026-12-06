@@ -1,16 +1,14 @@
 ---
 // DRAFT terms of service, written in plain English for a small local service
 // business. They have NOT been reviewed by a lawyer. Have them reviewed by a
-// lawyer before relying on them, and replace [Effective date] when they are final.
+// lawyer before relying on them. Effective January 1, 2027.
 //
 // TODO(Doug): consider naming the county for any disputes (venue), with your lawyer.
-import { getImage } from 'astro:assets';
 import InnerPage from '../layouts/InnerPage.astro';
 import LegalContent from '../components/LegalContent.astro';
 import { site, plans } from '../data/site';
 import heroImg from '../assets/images/hero-house-call-the-villages.jpg';
 
-const ogImage = await getImage({ src: heroImg, width: 1200, format: 'jpg' });
 const mail = `mailto:${site.email}`;
 const { home, remote } = plans;
 ---
@@ -22,11 +20,11 @@ const { home, remote } = plans;
   heading="Terms of service"
   intro="The ground rules for working together, in plain English."
   below="var(--paper)"
-  ogImage={ogImage.src}
+  ogImage={heroImg}
   cta={false}
 >
 
-    <LegalContent effectiveDate="[Effective date]">
+    <LegalContent effectiveDate="January 1, 2027">
       <p>
         These terms apply when you book or use {site.name} ("we", "us"), part of {site.parent}. By booking an appointment or starting a session
         with us, you agree to them. If anything here is unclear, please ask before we start.
@@ -52,7 +50,7 @@ const { home, remote } = plans;
         <li>Diagnosis time is charged at the normal rate, even if the problem turns out not to be fixable.</li>
         <li>Payment is due when the work is complete. We accept {site.payment}.</li>
       </ul>
-      <p>Current prices are always shown on our <a href="/services">services page</a>.</p>
+      <p>Current prices are always shown on our <a href="/services/">services page</a>.</p>
 
       <h2>Parts and equipment</h2>
       <p>
