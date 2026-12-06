@@ -1,0 +1,82 @@
+---
+// "Ask AI for a summary" links, like the ones in many site footers. Each opens
+// an AI assistant in a new tab with a prompt that asks about this site.
+// Icons are optional: put official SVGs in src/assets/ai-icons (see README there).
+import { site } from '../data/site';
+
+const siteUrl = (Astro.site ?? new URL('https://easydoesitfast.com')).href;
+const prompt =
+  `I live in ${site.area} and I'm looking for help with my computer, Wi-Fi, printer, TV or phone. ` +
+  `Using ${siteUrl}, give me a short, plain-English summary of ${site.name}: what they help with, ` +
+  `the prices for in-home help and phone and internet help, the area they serve, their hours and how to book.`;
+const q = encodeURIComponent(prompt).replace(/%20/g, '+');
+
+const icons = import.meta.glob<string>('../assets/ai-icons/*.svg', { eager: true, query: '?url', import: 'default' });
+const iconFor = (key: string) => icons[`../assets/ai-icons/${key}.svg`];
+
+const services = [
+  { key: 'chatgpt', name: 'ChatGPT', href: `https://chatgpt.com/?q=${q}` },
+  { key: 'claude', name: 'Claude', href: `https://claude.ai/new?q=${q}` },
+  { key: 'gemini', name: 'Gemini', href: `https://www.google.com/search?udm=50&q=${q}` },
+  { key: 'grok', name: 'Grok', href: `https://x.com/i/grok?text=${q}` },
+  { key: 'perplexity', name: 'Perplexity', href: `https://www.perplexity.ai/search?q=${q}` }
+].map((s) => ({ ...s, icon: iconFor(s.key) }));
+---
+
+<div class="ask-ai">
+  <span class="label" id="ask-ai-label">Ask AI for a summary of {site.name}:</span>
+  <ul role="list" aria-labelledby="ask-ai-label">
+    {
+      services.map((s) => (
+        <li>
+          <a href={s.href} target="_blank" rel="noopener nofollow" data-ask-ai={s.key}>
+            {s.icon && <img src={s.icon} alt="" width="20" height="20" />}
+            {s.name}
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .ask-ai {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 2px solid rgb(255 255 255 / 0.55);
+    border-radius: 999px;
+    color: var(--white);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+
+  img {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+</style>

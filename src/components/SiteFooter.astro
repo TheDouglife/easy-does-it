@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import AskAi from './AskAi.astro';
 import { site } from '../data/site';
 import { mainNav, legalNav, isCurrent } from '../data/nav';
 const year = new Date().getFullYear();
@@ -50,6 +51,7 @@ const social = [
         }
       </ul>
     </div>
+    <AskAi />
     <p class="legal">
       THE VILLAGES® is a registered trademark of Holding Company of The Villages, Inc. {site.name} is not affiliated with, or sponsored by,
       Holding Company of The Villages, Inc. or its affiliated entities.
