@@ -7,9 +7,9 @@ export const site = {
   email: 'help@easydoesitfast.com',
   bookingFormUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfsAC6eZRYhAbHW9UTUclaA-uv7ZICzt0YL2zCj8g0itMRIHA/viewform',
   /** Set to e.g. '(352) 555-0123' when the number is live. While null, Call buttons are hidden. */
-  phone: '(352) 322-4352' as string | null,
+  phone: '(352) 322-4315' as string | null,
   /** E.164 form for tel: links, e.g. '+13525550123'. */
-  phoneE164: '+13523224352' as string | null,
+  phoneE164: '+13523224315' as string | null,
   ownerName: 'Doug',
   baseTown: 'Leesburg',
   area: 'The Villages, Florida',
