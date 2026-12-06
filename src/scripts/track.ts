@@ -30,7 +30,7 @@ function push(event: string, el: Element, extra: DL[number] = {}) {
   w.dataLayer!.push({
     event,
     placement: placementOf(el),
-    link_text: (el.textContent || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+    link_text: (el.textContent?.replace(/\s+/g, ' ').trim() || el.getAttribute('aria-label') || '').slice(0, 80),
     page_path: location.pathname,
     ...extra
   });
