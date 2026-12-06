@@ -4,19 +4,12 @@ import '@fontsource-variable/dm-sans';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import { site } from '../data/site';
-import { getImage } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
-import defaultOg from '../assets/images/hero-house-call-the-villages.jpg';
 
 interface Props {
   /** <title>: aim for 50–60 characters, most important words first. */
   title: string;
   /** Meta description: aim for 120–155 characters. */
   description: string;
-  /** Social sharing image (an imported image). Defaults to the home page hero. */
-  ogImage?: ImageMetadata;
-  /** Describes the sharing image for screen readers and social sites. */
-  ogImageAlt?: string;
   jsonLd?: object[];
   /** Keep the page out of search results (e.g. the 404 page). */
   noindex?: boolean;
@@ -25,19 +18,17 @@ interface Props {
 const {
   title,
   description,
-  ogImage = defaultOg,
-  ogImageAlt = `${site.name} technician arriving for a house call in ${site.area}`,
   jsonLd = [],
   noindex = false
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL('https://easydoesitfast.com');
 const canonical = new URL(Astro.url.pathname, siteUrl);
-// 1200px wide; the height keeps the image's own proportions.
-const og = await getImage({ src: ogImage, width: 1200, format: 'jpg' });
-const ogUrl = new URL(og.src, siteUrl).href;
+// Social sharing image for every page: public/easy-does-it-computer-services.jpg (1200 × 630).
+const ogUrl = new URL('/easy-does-it-computer-services.jpg', siteUrl).href;
 const ogWidth = 1200;
-const ogHeight = Math.round((1200 * ogImage.height) / ogImage.width);
+const ogHeight = 630;
+const ogImageAlt = `${site.name} computer repair and tech help in ${site.area}: the technician waves outside a home as a couple waves from their golf cart`;
 ---
 
 <!doctype html>
