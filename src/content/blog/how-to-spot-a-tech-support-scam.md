@@ -1,11 +1,11 @@
 ---
 title: "How to Spot a Tech Support Scam (and What to Do)"
 description: "Pop-ups, phone calls and emails that claim your computer is infected are a common scam. Here are the warning signs and what to do if it happens to you."
-date: 2027-01-05
+date: 2026-12-06
 category: "Safety & scams"
 image: "../../assets/images/safe-online-night-deck.jpg"
 imageAlt: "A couple relax on their deck at night inside a digital shield as a scam email bounces off it"
-draft: true
+draft: false
 ---
 
 Tech support scams are one of the most common ways people lose money online. They
