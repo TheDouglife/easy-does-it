@@ -6,6 +6,10 @@ const year = new Date().getFullYear();
 const pathname = Astro.url.pathname;
 // Home is one click away on the logo; the footer lists the other pages.
 const footerLinks = mainNav.filter((l) => l.href !== '/');
+const social = [
+  { label: 'Facebook', href: site.facebookUrl },
+  { label: 'Google', href: site.googleProfileUrl }
+];
 ---
 
 <footer class="footer">
@@ -30,6 +34,21 @@ const footerLinks = mainNav.filter((l) => l.href !== '/');
           }
         </ul>
       </nav>
+    </div>
+    <div class="social">
+      <span class="social-label">Find us on</span>
+      <ul role="list">
+        {
+          social.map((l) => (
+            <li>
+              <a href={l.href} target="_blank" rel="noopener">
+                {l.label}
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
     <p class="legal">
       THE VILLAGES® is a registered trademark of Holding Company of The Villages, Inc. {site.name} is not affiliated with, or sponsored by,
@@ -83,6 +102,37 @@ const footerLinks = mainNav.filter((l) => l.href !== '/');
   nav a[aria-current='page'] {
     font-weight: 700;
     text-decoration-thickness: 3px;
+  }
+
+  .social {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+  }
+
+  .social ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .social a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 2px solid var(--white);
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .social a:hover {
+    background: rgb(255 255 255 / 0.12);
   }
 
   .legal {
