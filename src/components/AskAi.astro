@@ -2,6 +2,7 @@
 // "Ask AI for a summary" links, like the ones in many site footers. Each opens
 // an AI assistant in a new tab with a prompt that asks about this site.
 // Icons are optional: put official SVGs in src/assets/ai-icons (see README there).
+import type { ImageMetadata } from 'astro';
 import { site } from '../data/site';
 
 const siteUrl = (Astro.site ?? new URL('https://easydoesitfast.com')).href;
@@ -11,8 +12,10 @@ const prompt =
   `the prices for in-home help and phone and internet help, the area they serve, their hours and how to book.`;
 const q = encodeURIComponent(prompt).replace(/%20/g, '+');
 
-const icons = import.meta.glob<string>('../assets/ai-icons/*.svg', { eager: true, query: '?url', import: 'default' });
+const icons = import.meta.glob<ImageMetadata>('../assets/ai-icons/*.svg', { eager: true, import: 'default' });
 const iconFor = (key: string) => icons[`../assets/ai-icons/${key}.svg`];
+// A wide file is a wordmark (logo + name), so it replaces the written name.
+const isWordmark = (img?: ImageMetadata) => !!img && img.width / img.height > 1.6;
 
 const services = [
   { key: 'chatgpt', name: 'ChatGPT', href: `https://chatgpt.com/?q=${q}` },
@@ -20,7 +23,10 @@ const services = [
   { key: 'gemini', name: 'Gemini', href: `https://www.google.com/search?udm=50&q=${q}` },
   { key: 'grok', name: 'Grok', href: `https://x.com/i/grok?text=${q}` },
   { key: 'perplexity', name: 'Perplexity', href: `https://www.perplexity.ai/search?q=${q}` }
-].map((s) => ({ ...s, icon: iconFor(s.key) }));
+].map((s) => {
+  const icon = iconFor(s.key);
+  return { ...s, icon, wordmark: isWordmark(icon) };
+});
 ---
 
 <div class="ask-ai">
@@ -29,9 +35,16 @@ const services = [
     {
       services.map((s) => (
         <li>
-          <a href={s.href} target="_blank" rel="noopener nofollow" data-ask-ai={s.key}>
-            {s.icon && <img src={s.icon} alt="" width="20" height="20" />}
-            {s.name}
+          <a href={s.href} target="_blank" rel="noopener nofollow" data-ask-ai={s.key} class={s.wordmark ? 'wordmark' : undefined}>
+            {s.icon && (
+              <img
+                src={s.icon.src}
+                alt=""
+                height="22"
+                width={Math.round((22 * s.icon.width) / s.icon.height)}
+              />
+            )}
+            {s.wordmark ? <span class="sr-only">{s.name}</span> : s.name}
             <span class="sr-only"> (opens in a new tab)</span>
           </a>
         </li>
@@ -63,20 +76,21 @@ const services = [
     gap: 8px;
     min-height: 44px;
     padding: 0 16px;
-    border: 2px solid rgb(255 255 255 / 0.55);
+    border: 2px solid var(--white);
     border-radius: 999px;
-    color: var(--white);
-    font-weight: 600;
+    background: var(--white); /* logos are made for light backgrounds */
+    color: var(--ink);
+    font-weight: 700;
     text-decoration: none;
   }
 
   a:hover {
-    background: rgb(255 255 255 / 0.12);
+    background: var(--aqua-pale);
   }
 
   img {
     display: block;
-    width: 20px;
-    height: 20px;
+    height: 22px;
+    width: auto;
   }
 </style>
