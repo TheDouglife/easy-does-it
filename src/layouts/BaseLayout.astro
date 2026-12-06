@@ -24,11 +24,11 @@ const {
 
 const siteUrl = Astro.site ?? new URL('https://easydoesitfast.com');
 const canonical = new URL(Astro.url.pathname, siteUrl);
-// Social sharing image for every page: public/og-image.jpg (943 × 400).
-const ogUrl = new URL('/og-image.jpg', siteUrl).href;
-const ogWidth = 943;
+// Social sharing image for every page: public/easy-does-it-computer-services.jpg (600 × 400).
+const ogUrl = new URL('/easy-does-it-computer-services.jpg', siteUrl).href;
+const ogWidth = 600;
 const ogHeight = 400;
-const ogImageAlt = `${site.name} logo, with the technician waving outside a home in ${site.area} as a couple waves from their golf cart`;
+const ogImageAlt = `${site.name} computer repair and tech help in ${site.area}: the technician waves outside a home as a couple waves from their golf cart`;
 ---
 
 <!doctype html>
