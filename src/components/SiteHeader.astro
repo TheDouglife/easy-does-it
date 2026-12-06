@@ -4,18 +4,11 @@ import Icon from './Icon.astro';
 import { site } from '../data/site';
 import { mainNav, isCurrent } from '../data/nav';
 
-interface Props {
-  /** Set when the page has its own #contact section (FinalCta), so Contact scrolls within the page. */
-  contactOnPage?: boolean;
-}
-
-const { contactOnPage = false } = Astro.props;
 const pathname = Astro.url.pathname;
 const isHome = isCurrent('/', pathname);
 
 const links = mainNav.map((l) => ({
   ...l,
-  href: contactOnPage && l.href === '/#contact' ? '#contact' : l.href,
   current: isCurrent(l.href, pathname)
 }));
 ---

@@ -6,15 +6,27 @@ import Wave from './Wave.astro';
 interface Props {
   title: string;
   intro: string;
+  /** Page name for the visible breadcrumb (Home / name). Omit to hide it. */
+  crumb?: string;
   /** Colour of the section below (draws the bottom curve). */
   below: string;
 }
 
-const { title, intro, below } = Astro.props;
+const { title, intro, crumb, below } = Astro.props;
 ---
 
 <section class="page-hero section" id="top" aria-labelledby="page-title">
   <div class="wrap inner">
+    {
+      crumb && (
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol role="list">
+            <li><a href="/">Home</a></li>
+            <li aria-current="page">{crumb}</li>
+          </ol>
+        </nav>
+      )
+    }
     <h1 id="page-title">{title}</h1>
     <p class="lede">{intro}</p>
     <slot />
@@ -33,6 +45,27 @@ const { title, intro, below } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: 16px;
+  }
+
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: 8px;
+    color: var(--ink-soft);
+  }
+
+  .crumbs a {
+    color: var(--ink);
   }
 
   h1 {

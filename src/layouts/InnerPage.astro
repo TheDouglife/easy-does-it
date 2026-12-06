@@ -1,0 +1,64 @@
+---
+// Template for every page except the home page: the same header, footer,
+// booking dialog and call bar as the home page, a shorter sky-blue page hero
+// with a breadcrumb, and (optionally) the navy "Book appointment" band.
+//
+// Usage:
+//   <InnerPage title="…" description="…" name="Services" heading="…" intro="…" below="var(--sand)">
+//     <Fragment slot="hero">optional buttons under the intro</Fragment>
+//     …page sections…
+//   </InnerPage>
+//
+// The last section before the CTA band should end with <Wave position="bottom" fill="var(--ink)" />.
+import BaseLayout from './BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import PageHero from '../components/PageHero.astro';
+import FinalCta from '../components/FinalCta.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import BookingDialog from '../components/BookingDialog.astro';
+import CallBar from '../components/CallBar.astro';
+import { breadcrumbSchema } from '../data/schema';
+
+interface Props {
+  /** <title> */
+  title: string;
+  /** Meta description */
+  description: string;
+  /** Short page name, used in the breadcrumb and its structured data. */
+  name: string;
+  /** The page's H1. */
+  heading: string;
+  /** One or two sentences under the H1. */
+  intro: string;
+  /** Colour of the first section, so the hero's bottom curve matches it. */
+  below?: string;
+  ogImage?: string;
+  /** Extra structured data; the breadcrumb is added automatically. */
+  jsonLd?: object[];
+  /** Show the navy "Book appointment" band at the end. Default true. */
+  cta?: boolean;
+}
+
+const { title, description, name, heading, intro, below = 'var(--sand)', ogImage, jsonLd = [], cta = true } = Astro.props;
+const siteUrl = Astro.site ?? new URL('https://easydoesitfast.com');
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+const ld = [breadcrumbSchema(siteUrl, name, pageUrl), ...jsonLd];
+---
+
+<BaseLayout title={title} description={description} ogImage={ogImage} jsonLd={ld}>
+  <SiteHeader />
+  <main id="main">
+    <PageHero title={heading} intro={intro} crumb={name} below={below}>
+      <slot name="hero" />
+    </PageHero>
+    <slot />
+    {cta && <FinalCta />}
+  </main>
+  <SiteFooter />
+  <BookingDialog />
+  <CallBar />
+</BaseLayout>
+
+<script>
+  import '../scripts/site.ts';
+</script>

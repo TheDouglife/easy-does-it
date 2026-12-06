@@ -1,25 +1,15 @@
 ---
 import { Image, getImage } from 'astro:assets';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import SiteHeader from '../components/SiteHeader.astro';
-import PageHero from '../components/PageHero.astro';
+import InnerPage from '../layouts/InnerPage.astro';
 import SceneBreak from '../components/SceneBreak.astro';
 import Wave from '../components/Wave.astro';
 import Icon from '../components/Icon.astro';
-import FinalCta from '../components/FinalCta.astro';
-import SiteFooter from '../components/SiteFooter.astro';
-import BookingDialog from '../components/BookingDialog.astro';
-import CallBar from '../components/CallBar.astro';
 import { site, plans, devices } from '../data/site';
-import { breadcrumbSchema } from '../data/schema';
 
 import figure from '../assets/images/owner-full-body.png';
 import frontDoor from '../assets/images/technician-front-door.jpg';
 
-const siteUrl = Astro.site ?? new URL('https://easydoesitfast.com');
-const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
 const ogImage = await getImage({ src: frontDoor, width: 1200, format: 'jpg' });
-const jsonLd = [breadcrumbSchema(siteUrl, 'About', pageUrl)];
 
 // Every point below restates something already in src/data (site.ts, faqs.ts).
 // TODO(Doug): once confirmed, add a "Licensed and insured" card here (and in the
@@ -53,19 +43,15 @@ const expect = [
 ] as const;
 ---
 
-<BaseLayout
+<InnerPage
   title="About Easy Does IT | Your Local Computer Tech in The Villages, FL"
   description={`Meet ${site.ownerName}: about 25 years as a software engineer, now helping residents of ${site.area} with computers, Wi-Fi, printers and TVs, explained in plain English.`}
+  name="About"
+  heading={`About ${site.name}`}
+  intro={`Friendly computer and tech help for residents of ${site.area}, from a local tech who explains it all in plain English.`}
+  below="var(--sand)"
   ogImage={ogImage.src}
-  jsonLd={jsonLd}
 >
-  <SiteHeader contactOnPage />
-  <main id="main">
-    <PageHero
-      title={`About ${site.name}`}
-      intro={`Friendly computer and tech help for residents of ${site.area}, from a local tech who explains it all in plain English.`}
-      below="var(--sand)"
-    />
 
     <section class="bio section" aria-labelledby="bio-title">
       <div class="wrap grid">
@@ -140,16 +126,7 @@ const expect = [
       background="var(--ink)"
     />
 
-    <FinalCta />
-  </main>
-  <SiteFooter />
-  <BookingDialog />
-  <CallBar />
-</BaseLayout>
-
-<script>
-  import '../scripts/site.ts';
-</script>
+</InnerPage>
 
 <style>
   /* Bio */
