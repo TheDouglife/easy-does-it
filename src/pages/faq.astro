@@ -3,7 +3,6 @@ import InnerPage from '../layouts/InnerPage.astro';
 import Faq from '../components/Faq.astro';
 import { site } from '../data/site';
 import { faqSchema } from '../data/schema';
-import nightDeck from '../assets/images/safe-online-night-deck.jpg';
 
 ---
 
@@ -15,8 +14,6 @@ import nightDeck from '../assets/images/safe-online-night-deck.jpg';
   heading="Frequently asked questions"
   intro="Prices, visits, phone and internet help, and staying safe online, answered in plain English."
   below="var(--faq-bg)"
-  ogImage={nightDeck}
-  ogImageAlt="A couple relaxing safely online on their deck at night"
   jsonLd={[faqSchema()]}
 >
   <Faq title="Common questions" waveBelow="var(--ink)">
