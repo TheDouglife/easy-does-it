@@ -1,0 +1,178 @@
+---
+import { getImage } from 'astro:assets';
+import InnerPage from '../layouts/InnerPage.astro';
+import Wave from '../components/Wave.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import frontDoor from '../assets/images/technician-front-door.jpg';
+
+const ogImage = await getImage({ src: frontDoor, width: 1200, format: 'jpg' });
+const mail = `mailto:${site.email}?subject=Question%20for%20Easy%20Does%20IT`;
+---
+
+<InnerPage
+  title="Contact Easy Does IT | Book Computer Help in The Villages, FL"
+  description={`Request an appointment or ask a question. In-home and phone and internet computer help for residents of ${site.area}. ${site.hoursShort}.`}
+  name="Contact"
+  heading="Contact us"
+  intro="Request an appointment with the form, or email us. Tell us what's going on and when suits you, and we'll confirm a time by email."
+  below="var(--sand)"
+  ogImage={ogImage.src}
+  cta={false}
+>
+  <section class="contact section" aria-label="Ways to reach us">
+    <div class="wrap grid">
+      <div class="form-col">
+        <h2 id="form-title">Request an appointment</h2>
+        <div class="form-frame">
+          <iframe src={`${site.bookingFormUrl}?embedded=true`} title="Appointment request form" loading="lazy">Loading the form…</iframe>
+        </div>
+        <p class="alt">
+          Form not showing?
+          <a href={site.bookingFormUrl} target="_blank" rel="noopener">Open it in a new tab<span class="sr-only"> (opens in a new tab)</span></a>
+          or email <a href={mail}>{site.email}</a>.
+        </p>
+      </div>
+
+      <aside class="info" aria-label="Contact details">
+        <div class="card">
+          <span class="icon" style="background: var(--sky-card)"><Icon name="mail" size={26} /></span>
+          <div>
+            <h2>Email</h2>
+            <p><a href={mail}>{site.email}</a></p>
+          </div>
+        </div>
+
+        {
+          site.phone && site.phoneE164 && (
+            <div class="card">
+              <span class="icon" style="background: var(--yellow)"><Icon name="phone" size={26} /></span>
+              <div>
+                <h2>Phone</h2>
+                <p><a href={`tel:${site.phoneE164}`}>{site.phone}</a></p>
+              </div>
+            </div>
+          )
+        }
+
+        <div class="card">
+          <span class="icon" style="background: var(--coral)"><Icon name="clock" size={26} /></span>
+          <div>
+            <h2>Hours</h2>
+            <p>{site.hoursLong}</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="icon" style="background: var(--sage)"><Icon name="house" size={26} /></span>
+          <div>
+            <h2>Where we work</h2>
+            <p>In homes across {site.area}, with no trip charge, and by phone and internet. Based in {site.baseTown}.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <Wave position="bottom" fill="var(--ink-2)" />
+  </section>
+</InnerPage>
+
+<style>
+  .contact {
+    background: var(--sand);
+    padding: 48px 0 calc(var(--wave-h) + 80px);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  .form-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-col h2 {
+    font-size: var(--fs-h2);
+  }
+
+  .form-frame {
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--white);
+    box-shadow: var(--shadow-card);
+  }
+
+  .form-frame iframe {
+    display: block;
+    width: 100%;
+    height: 1100px;
+    border: 0;
+  }
+
+  .alt {
+    line-height: 1.6;
+  }
+
+  .alt a,
+  .card a {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 20px;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+  }
+
+  .card h2 {
+    font-size: 1.25rem;
+    margin-bottom: 4px;
+  }
+
+  .card p {
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  .icon {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    color: var(--ink);
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* contact details first on phones, then the form */
+    .info {
+      order: -1;
+    }
+
+    .form-frame iframe {
+      height: 1200px;
+    }
+  }
+</style>

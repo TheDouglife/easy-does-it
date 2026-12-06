@@ -4,33 +4,25 @@
 // before relying on it, and replace [Effective date] when it is final.
 //
 import { getImage } from 'astro:assets';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import SiteHeader from '../components/SiteHeader.astro';
-import PageHero from '../components/PageHero.astro';
+import InnerPage from '../layouts/InnerPage.astro';
 import LegalContent from '../components/LegalContent.astro';
-import SiteFooter from '../components/SiteFooter.astro';
-import BookingDialog from '../components/BookingDialog.astro';
-import CallBar from '../components/CallBar.astro';
 import { site } from '../data/site';
-import { breadcrumbSchema } from '../data/schema';
 import heroImg from '../assets/images/hero-house-call-the-villages.jpg';
 
-const siteUrl = Astro.site ?? new URL('https://easydoesitfast.com');
-const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
 const ogImage = await getImage({ src: heroImg, width: 1200, format: 'jpg' });
-const jsonLd = [breadcrumbSchema(siteUrl, 'Privacy Policy', pageUrl)];
 const mail = `mailto:${site.email}`;
 ---
 
-<BaseLayout
+<InnerPage
   title="Privacy Policy | Easy Does IT"
   description="How Easy Does IT collects, uses and protects your information, in plain English: what we collect, website analytics, remote sessions and your choices."
+  name="Privacy Policy"
+  heading="Privacy policy"
+  intro="What information we collect, why, and what we do with it, in plain English."
+  below="var(--paper)"
   ogImage={ogImage.src}
-  jsonLd={jsonLd}
+  cta={false}
 >
-  <SiteHeader />
-  <main id="main">
-    <PageHero title="Privacy policy" intro="What information we collect, why, and what we do with it, in plain English." below="var(--paper)" />
 
     <LegalContent effectiveDate="[Effective date]">
       <p>
@@ -137,12 +129,4 @@ const mail = `mailto:${site.email}`;
         }.
       </p>
     </LegalContent>
-  </main>
-  <SiteFooter />
-  <BookingDialog />
-  <CallBar />
-</BaseLayout>
-
-<script>
-  import '../scripts/site.ts';
-</script>
+</InnerPage>

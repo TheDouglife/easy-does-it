@@ -14,7 +14,7 @@ import FinalCta from '../components/FinalCta.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import BookingDialog from '../components/BookingDialog.astro';
 import CallBar from '../components/CallBar.astro';
-import { businessSchema, faqSchema } from '../data/schema';
+import { businessSchema } from '../data/schema';
 
 import heroImg from '../assets/images/hero-house-call-the-villages.jpg';
 import inHomeVisit from '../assets/images/in-home-wifi-setup.jpg';
@@ -24,7 +24,7 @@ import frontDoor from '../assets/images/technician-front-door.jpg';
 
 const ogImage = await getImage({ src: heroImg, width: 1200, format: 'jpg' });
 const site = Astro.site ?? new URL('https://easydoesitfast.com');
-const jsonLd = [businessSchema(site, new URL('/favicon.svg', site).href, new URL(ogImage.src, site).href), faqSchema()];
+const jsonLd = [businessSchema(site, new URL('/favicon.svg', site).href, new URL(ogImage.src, site).href)];
 ---
 
 <BaseLayout

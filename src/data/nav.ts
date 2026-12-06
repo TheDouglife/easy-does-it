@@ -1,6 +1,5 @@
 // Site navigation, shared by the header (desktop and mobile menu) and the footer.
-// Links are root-relative so they work from every page; on the home page,
-// '/#faq' and '/#contact' still scroll within the page.
+// Every link is a standalone page, root-relative so it works from every page.
 
 export type NavLink = { href: string; label: string };
 
@@ -8,8 +7,8 @@ export const mainNav: NavLink[] = [
   { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
   { href: '/about', label: 'About' },
-  { href: '/#faq', label: 'FAQs' },
-  { href: '/#contact', label: 'Contact' }
+  { href: '/faq', label: 'FAQs' },
+  { href: '/contact', label: 'Contact' }
 ];
 
 export const legalNav: NavLink[] = [

@@ -2,11 +2,20 @@
 // Native <details>: every answer stays in the HTML (good for search engines and
 // screen readers) and works without JavaScript.
 import { faqs } from '../data/faqs';
+import Wave from './Wave.astro';
+
+interface Props {
+  title?: string;
+  /** Draw a curve at the bottom into the next section's colour. */
+  waveBelow?: string;
+}
+
+const { title = 'Ask us anything', waveBelow } = Astro.props;
 ---
 
-<section class="faq section" id="faq" aria-labelledby="faq-title">
+<section class="faq section" id="faq" aria-labelledby="faq-title" style={waveBelow ? "padding-bottom: calc(var(--wave-h) + 72px)" : undefined}>
   <div class="wrap inner">
-    <h2 id="faq-title">Ask us anything</h2>
+    <h2 id="faq-title">{title}</h2>
     <div class="list">
       {
         faqs.map((f, i) => (
@@ -17,7 +26,9 @@ import { faqs } from '../data/faqs';
         ))
       }
     </div>
+    <slot />
   </div>
+  {waveBelow && <Wave position="bottom" fill={waveBelow} />}
 </section>
 
 <style>
