@@ -4,6 +4,7 @@
 //   email_click           taps an email address (mailto: link)
 //   booking_open          opens the "Book an appointment" window
 //   booking_form_new_tab  opens the Google Form in a new tab
+//   ask_ai_click          uses an "Ask AI for a summary" link in the footer
 // Each event also carries: placement (where on the page), link_text and page_path.
 // In GTM, make a Custom Event trigger for each event name and send it to GA4.
 
@@ -57,6 +58,7 @@ document.addEventListener(
     if (href.startsWith('tel:')) push('phone_call_click', link, { phone_number: href.slice(4) });
     else if (href.startsWith('mailto:')) push('email_click', link);
     else if (href.includes('docs.google.com/forms')) push('booking_form_new_tab', link);
+    else if (link.dataset.askAi) push('ask_ai_click', link, { ai_service: link.dataset.askAi });
   },
   { capture: true }
 );
