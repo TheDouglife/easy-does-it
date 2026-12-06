@@ -32,6 +32,10 @@ interface Props {
   intro: string;
   /** Colour of the first section, so the hero's bottom curve matches it. */
   below?: string;
+  /** Middle breadcrumb step, e.g. { name: 'Blog', href: '/blog/' }. */
+  parent?: { name: string; href: string };
+  /** Blog posts: publish/update dates for sharing tags. */
+  article?: { published: Date; updated?: Date; section?: string };
   /** schema.org page type, e.g. 'AboutPage', 'ContactPage'. false to leave it out. */
   pageType?: string | false;
   /** Extra structured data; the breadcrumb is added automatically. */
@@ -48,6 +52,8 @@ const {
   intro,
   below = 'var(--sand)',
   pageType = 'WebPage',
+  parent,
+  article,
   jsonLd = [],
   cta = true
 } = Astro.props;
@@ -55,15 +61,15 @@ const siteUrl = Astro.site ?? new URL('https://easydoesitfast.com');
 const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
 const ld = [
   ...(pageType ? [webPageSchema(siteUrl, pageUrl, pageType, title, description)] : []),
-  breadcrumbSchema(siteUrl, name, pageUrl),
+  breadcrumbSchema(siteUrl, name, pageUrl, parent ? { name: parent.name, url: new URL(parent.href, siteUrl).href } : undefined),
   ...jsonLd
 ];
 ---
 
-<BaseLayout title={title} description={description} jsonLd={ld}>
+<BaseLayout title={title} description={description} jsonLd={ld} article={article}>
   <SiteHeader />
   <main id="main">
-    <PageHero title={heading} intro={intro} crumb={name} below={below}>
+    <PageHero title={heading} intro={intro} crumb={name} crumbParent={parent} below={below}>
       <slot name="hero" />
     </PageHero>
     <slot />

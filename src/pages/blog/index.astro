@@ -1,0 +1,212 @@
+---
+// Blog home: newest post featured at the top, then topic filters and the rest
+// of the posts in a grid. Works without JavaScript (filters just don't show).
+import InnerPage from '../../layouts/InnerPage.astro';
+import PostCard from '../../components/PostCard.astro';
+import Wave from '../../components/Wave.astro';
+import { site } from '../../data/site';
+import { getPosts, postUrl } from '../../data/blog';
+import { BLOG_CATEGORIES } from '../../data/blog-categories';
+
+const posts = await getPosts();
+const [featured, ...rest] = posts;
+const usedCategories = BLOG_CATEGORIES.filter((c) => rest.some((p) => p.data.category === c));
+
+const siteUrl = Astro.site ?? new URL('https://easydoesitfast.com');
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+const listSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  '@id': `${pageUrl}#blog`,
+  name: `${site.name} blog`,
+  url: pageUrl,
+  publisher: { '@id': `${siteUrl.href}#business` },
+  blogPost: posts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.data.title,
+    url: new URL(postUrl(p), siteUrl).href,
+    datePublished: p.data.date.toISOString()
+  }))
+};
+---
+
+<InnerPage
+  title="Tech Tips Blog | Easy Does IT, The Villages, FL"
+  description={`Plain-English tech tips for residents of ${site.area}: staying safe from scams, Wi-Fi, computers, phones and TVs, from your local computer tech.`}
+  name="Blog"
+  heading="Tech tips in plain English"
+  intro="Simple, practical advice on staying safe online and getting the most from your computer, Wi-Fi, phone and TV."
+  below="var(--sand)"
+  pageType="CollectionPage"
+  jsonLd={[listSchema]}
+>
+  <section class="blog section" aria-label="Articles">
+    <div class="wrap">
+      {
+        posts.length === 0 ? (
+          <div class="empty">
+            <h2>First articles coming soon</h2>
+            <p>
+              In the meantime, have a look at our <a href="/faq/">frequently asked questions</a> or{' '}
+              <a href="/contact/">get in touch</a> with your question.
+            </p>
+          </div>
+        ) : (
+          <>
+            <h2 class="sr-only">Latest article</h2>
+            <PostCard post={featured} featured headingLevel="h3" />
+
+            {rest.length > 0 && (
+              <>
+                <div class="list-head">
+                  <h2 id="more-title">More articles</h2>
+                  {usedCategories.length > 1 && (
+                    <div class="filters" role="group" aria-label="Filter articles by topic" hidden data-filters>
+                      <button type="button" class="chip" aria-pressed="true" data-filter="all">
+                        All
+                      </button>
+                      {usedCategories.map((c) => (
+                        <button type="button" class="chip" aria-pressed="false" data-filter={c}>
+                          {c}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <ul class="grid" role="list" aria-labelledby="more-title">
+                  {rest.map((p) => (
+                    <li data-category={p.data.category}>
+                      <PostCard post={p} />
+                    </li>
+                  ))}
+                </ul>
+                <p class="status" role="status" aria-live="polite" data-filter-status />
+              </>
+            )}
+          </>
+        )
+      }
+      <p class="rss"><a href="/blog/rss.xml">Follow with RSS</a></p>
+    </div>
+    <Wave position="bottom" fill="var(--ink)" />
+  </section>
+</InnerPage>
+
+<script>
+  // Topic filter: show only cards in the chosen topic.
+  const wrap = document.querySelector<HTMLElement>('[data-filters]');
+  if (wrap) {
+    wrap.hidden = false;
+    const buttons = [...wrap.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const items = [...document.querySelectorAll<HTMLElement>('.grid > li')];
+    const status = document.querySelector<HTMLElement>('[data-filter-status]');
+    buttons.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        let shown = 0;
+        items.forEach((li) => {
+          const show = f === 'all' || li.dataset.category === f;
+          li.hidden = !show;
+          if (show) shown++;
+        });
+        if (status) status.textContent = `Showing ${shown} article${shown === 1 ? '' : 's'}${f === 'all' ? '' : ` about ${f}`}.`;
+      })
+    );
+  }
+</script>
+
+<style>
+  .blog {
+    background: var(--sand);
+    padding: 48px 0 calc(var(--wave-h) + 80px);
+  }
+
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .list-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .list-head h2,
+  .empty h2 {
+    font-size: var(--fs-h2);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--ink);
+    font: 600 1rem/1 var(--font-body);
+    cursor: pointer;
+  }
+
+  .chip[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .grid > li {
+    display: flex;
+  }
+
+  .grid > li > :global(*) {
+    flex: 1;
+  }
+
+  .grid > li[hidden] {
+    display: none;
+  }
+
+  .empty {
+    padding: 40px;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .empty a,
+  .rss a {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .status:empty {
+    display: none;
+  }
+
+  .rss {
+    font-size: var(--fs-small);
+  }
+</style>
