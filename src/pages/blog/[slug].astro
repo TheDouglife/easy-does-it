@@ -1,0 +1,438 @@
+---
+// Blog post template. Every Markdown file in src/content/blog/ becomes a page here.
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import InnerPage from '../../layouts/InnerPage.astro';
+import PostCard from '../../components/PostCard.astro';
+import Wave from '../../components/Wave.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+import { getPosts, postUrl, readingMinutes, formatDate, type Post } from '../../data/blog';
+import { blogPostingSchema } from '../../data/schema';
+import authorImg from '../../assets/images/owner-full-body.png';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, all: posts } }));
+}
+
+interface Props {
+  post: Post;
+  all: Post[];
+}
+
+const { post, all } = Astro.props;
+const { title, description, date, updated, category, image, imageAlt, seoTitle } = post.data;
+const { Content, headings } = await render(post);
+
+const siteUrl = Astro.site ?? new URL('https://easydoesitfast.com');
+const pageUrl = new URL(postUrl(post), siteUrl).href;
+const cover = image ? await getImage({ src: image, width: 1200, format: 'jpg' }) : undefined;
+const minutes = readingMinutes(post);
+
+// "On this page" links for longer posts (3+ section headings).
+const toc = headings.filter((h) => h.depth === 2);
+
+// Up to three related posts: same topic first, then the newest others.
+const others = all.filter((p) => p.id !== post.id);
+const related = [...others.filter((p) => p.data.category === category), ...others.filter((p) => p.data.category !== category)].slice(0, 3);
+
+const fullTitle = seoTitle ?? `${title} | ${site.name}`;
+---
+
+<InnerPage
+  title={fullTitle}
+  description={description}
+  name={title}
+  parent={{ name: 'Blog', href: '/blog/' }}
+  heading={title}
+  intro={description}
+  below="var(--paper)"
+  pageType={false}
+  article={{ published: date, updated, section: category }}
+  jsonLd={[
+    blogPostingSchema(siteUrl, {
+      title,
+      description,
+      url: pageUrl,
+      published: date,
+      updated,
+      image: cover ? new URL(cover.src, siteUrl).href : undefined,
+      category
+    })
+  ]}
+>
+  <Fragment slot="hero">
+    <ul class="post-meta" role="list">
+      <li class="cat">{category}</li>
+      <li>By <a href="/about/">{site.ownerName}</a></li>
+      <li><time datetime={date.toISOString()}>{formatDate(date)}</time></li>
+      {
+        updated && (
+          <li>
+            Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+          </li>
+        )
+      }
+      <li>{minutes} min read</li>
+    </ul>
+  </Fragment>
+
+  <section class="post section">
+    <div class="wrap layout">
+      <article class="article" aria-labelledby="page-title">
+        {
+          image && (
+            <figure class="cover">
+              <Image src={image} alt={imageAlt ?? ''} widths={[480, 720, 960, 1200]} sizes="(max-width: 860px) 100vw, 760px" loading="eager" />
+            </figure>
+          )
+        }
+
+        {
+          toc.length >= 3 && (
+            <nav class="toc" aria-labelledby="toc-title">
+              <h2 id="toc-title">On this page</h2>
+              <ol>
+                {toc.map((h) => (
+                  <li>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )
+        }
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        <aside class="help" aria-labelledby="help-title">
+          <h2 id="help-title">Need a hand with this?</h2>
+          <p>We can sort it out in your home in {site.area}, or by phone and internet while you watch.</p>
+          <div class="help-actions">
+            <button type="button" class="btn btn--ink" data-open-booking aria-haspopup="dialog">
+              <Icon name="calendar" size={20} strokeWidth={2} />
+              Book appointment
+            </button>
+            {
+              site.phone && site.phoneE164 && (
+                <a class="btn btn--outline" href={`tel:${site.phoneE164}`}>
+                  <Icon name="phone" size={20} strokeWidth={2} />
+                  Call {site.phone}
+                </a>
+              )
+            }
+          </div>
+        </aside>
+
+        <aside class="author" aria-label="About the author">
+          <Image src={authorImg} alt="" width={84} height={Math.round((84 * authorImg.height) / authorImg.width)} class="author-img" />
+          <div>
+            <p class="author-name">Written by {site.ownerName}</p>
+            <p>
+              {site.ownerName} spent about 25 years as a software engineer and now helps neighbors in {site.area} with their computers, Wi-Fi,
+              phones and TVs, in plain English. <a href="/about/">More about {site.ownerName}</a>
+            </p>
+          </div>
+        </aside>
+      </article>
+    </div>
+  </section>
+
+  {
+    related.length > 0 && (
+      <section class="related section" aria-labelledby="related-title">
+        <Wave position="top" fill="var(--paper)" />
+        <div class="wrap">
+          <h2 id="related-title">Keep reading</h2>
+          <ul class="related-grid" role="list">
+            {related.map((p) => (
+              <li>
+                <PostCard post={p} />
+              </li>
+            ))}
+          </ul>
+          <p class="all">
+            <a href="/blog/">All articles</a>
+          </p>
+        </div>
+        <Wave position="bottom" fill="var(--ink)" />
+      </section>
+    )
+  }
+
+  {related.length === 0 && <div class="spacer" aria-hidden="true"><Wave position="bottom" fill="var(--ink)" /></div>}
+</InnerPage>
+
+<style>
+  /* Meta row under the intro in the hero */
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 600;
+  }
+
+  .post-meta a {
+    color: var(--ink);
+  }
+
+  .post-meta .cat {
+    padding: 2px 12px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--yellow);
+  }
+
+  .post {
+    background: var(--paper);
+    padding: 40px 0 64px;
+  }
+
+  .layout {
+    display: flex;
+    justify-content: center;
+  }
+
+  .article {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .cover {
+    margin: 0;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .cover :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .toc {
+    padding: 20px 24px;
+    background: var(--aqua-pale);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+  }
+
+  .toc h2 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+  }
+
+  .toc ol {
+    margin: 0;
+    padding-left: 1.3em;
+    line-height: 1.7;
+  }
+
+  .toc a {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Article text: comfortable line length and size for reading */
+  .prose {
+    font-size: 1.1875rem;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  .prose :global(> * + *) {
+    margin-top: 1.1em;
+  }
+
+  .prose :global(h2) {
+    margin-top: 1.8em;
+    font-size: clamp(1.5rem, 2.4vw, 1.85rem);
+    line-height: 1.25;
+    scroll-margin-top: 24px;
+  }
+
+  .prose :global(h3) {
+    margin-top: 1.5em;
+    font-size: 1.35rem;
+    line-height: 1.3;
+    scroll-margin-top: 24px;
+  }
+
+  .prose :global(h2 + *),
+  .prose :global(h3 + *) {
+    margin-top: 0.6em;
+  }
+
+  .prose :global(a) {
+    color: #0f6f93;
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 1.4em;
+  }
+
+  .prose :global(li + li) {
+    margin-top: 0.4em;
+  }
+
+  .prose :global(strong) {
+    font-weight: 700;
+  }
+
+  .prose :global(blockquote) {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 16px 22px;
+    background: #fff8e1;
+    border-left: 6px solid var(--yellow);
+    border-radius: 0 12px 12px 0;
+  }
+
+  .prose :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+  }
+
+  .prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.0625rem;
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    padding: 10px 12px;
+    border: 1px solid #c9d1d4;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .prose :global(th) {
+    background: var(--aqua-pale);
+  }
+
+  .prose :global(code) {
+    padding: 1px 6px;
+    background: #eef2f3;
+    border-radius: 6px;
+    font-size: 0.95em;
+  }
+
+  .prose :global(hr) {
+    border: 0;
+    border-top: 2px solid #d9dee0;
+  }
+
+  .help {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px;
+    background: var(--sky-card);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+  }
+
+  .help h2 {
+    font-size: 1.5rem;
+  }
+
+  .help-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  .author {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    padding: 20px 24px;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    line-height: 1.6;
+  }
+
+  .author :global(.author-img) {
+    flex: none;
+    width: 64px;
+    height: auto;
+  }
+
+  .author-name {
+    font: 800 1.15rem/1.3 var(--font-head);
+  }
+
+  .author a,
+  .all a {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .related {
+    position: relative;
+    background: var(--sand);
+    padding: calc(var(--wave-h) + 48px) 0 calc(var(--wave-h) + 72px);
+  }
+
+  .related h2 {
+    font-size: var(--fs-h2);
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .related-grid > li {
+    display: flex;
+  }
+
+  .related-grid > li > :global(*) {
+    flex: 1;
+  }
+
+  .all {
+    margin-top: 24px;
+    font-size: 1.125rem;
+  }
+
+  .spacer {
+    position: relative;
+    height: calc(var(--wave-h) + 16px);
+    background: var(--paper);
+  }
+
+  @media (max-width: 560px) {
+    .author {
+      align-items: flex-start;
+    }
+
+    .help {
+      padding: 22px;
+    }
+  }
+</style>

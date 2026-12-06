@@ -86,14 +86,35 @@ export function servicesSchema(siteUrl: URL, pageUrl: string) {
 }
 
 /** BreadcrumbList: Home → this page. */
-export function breadcrumbSchema(siteUrl: URL, pageName: string, pageUrl: string) {
+export function breadcrumbSchema(siteUrl: URL, pageName: string, pageUrl: string, parent?: { name: string; url: string }) {
+  const trail = [{ name: 'Home', url: siteUrl.href }, ...(parent ? [parent] : []), { name: pageName, url: pageUrl }];
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl.href },
-      { '@type': 'ListItem', position: 2, name: pageName, item: pageUrl }
-    ]
+    itemListElement: trail.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, item: t.url }))
+  };
+}
+
+/** BlogPosting for a single article. */
+export function blogPostingSchema(
+  siteUrl: URL,
+  post: { title: string; description: string; url: string; published: Date; updated?: Date; image?: string; category: string }
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${post.url}#article`,
+    mainEntityOfPage: post.url,
+    headline: post.title,
+    description: post.description,
+    datePublished: post.published.toISOString(),
+    dateModified: (post.updated ?? post.published).toISOString(),
+    ...(post.image ? { image: post.image } : {}),
+    articleSection: post.category,
+    inLanguage: 'en-US',
+    author: { '@type': 'Person', name: site.ownerName, url: new URL('/about/', siteUrl).href },
+    publisher: { '@id': `${siteUrl.href}#business` },
+    isPartOf: { '@id': `${siteUrl.href}#website` }
   };
 }
 

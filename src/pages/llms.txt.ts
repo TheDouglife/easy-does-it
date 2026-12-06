@@ -4,11 +4,13 @@ import type { APIRoute } from 'astro';
 import { site, plans } from '../data/site';
 import { services, whereLabel } from '../data/services';
 import { faqs } from '../data/faqs';
+import { getPosts, postUrl } from '../data/blog';
 
-export const GET: APIRoute = ({ site: astroSite }) => {
+export const GET: APIRoute = async ({ site: astroSite }) => {
   const base = astroSite ?? new URL('https://easydoesitfast.com');
   const url = (path: string) => new URL(path, base).href;
   const { home, remote } = plans;
+  const posts = (await getPosts()).filter((p) => !p.data.draft);
 
   const lines = [
     `# ${site.name}`,
@@ -50,7 +52,11 @@ export const GET: APIRoute = ({ site: astroSite }) => {
     `- [About](${url('/about/')}): who ${site.ownerName} is and what to expect`,
     `- [FAQs](${url('/faq/')}): common questions about prices, visits, remote help and safety`,
     `- [Contact](${url('/contact/')}): booking form, phone, email and hours`,
+    `- [Blog](${url('/blog/')}): plain-English tech tips`,
     '',
+    ...(posts.length
+      ? ['## Blog articles', '', ...posts.map((p) => `- [${p.data.title}](${url(postUrl(p))}): ${p.data.description}`), '']
+      : []),
     '## Frequently asked questions',
     '',
     ...faqs.flatMap((f) => [`### ${f.q}`, '', f.a, '']),

@@ -1,7 +1,8 @@
-// /sitemap.xml: every page in src/pages (except 404), built automatically, so
+// /sitemap.xml: every page in src/pages (except 404) plus every published blog post, built automatically, so
 // new pages are listed as soon as they are added. Referenced from robots.txt
 // and submitted in Google Search Console.
 import type { APIRoute } from 'astro';
+import { getPosts, postUrl } from '../data/blog';
 
 const pageFiles = Object.keys(import.meta.glob('./**/*.astro'));
 
@@ -11,11 +12,17 @@ const paths = pageFiles
   .map((p) => (p === 'index' ? '/' : `/${p.replace(/\/index$/, '')}/`))
   .sort((a, b) => (a === '/' ? -1 : b === '/' ? 1 : a.localeCompare(b)));
 
-export const GET: APIRoute = ({ site }) => {
+export const GET: APIRoute = async ({ site }) => {
   const base = site ?? new URL('https://easydoesitfast.com');
-  const lastmod = new Date().toISOString().slice(0, 10);
-  const urls = paths
-    .map((p) => `  <url>\n    <loc>${new URL(p, base).href}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`)
+  const today = new Date().toISOString().slice(0, 10);
+  // Blog posts: one entry each, dated by their last update.
+  const posts = (await getPosts()).filter((p) => !p.data.draft);
+  const entries = [
+    ...paths.map((p) => ({ path: p, lastmod: today })),
+    ...posts.map((p) => ({ path: postUrl(p), lastmod: (p.data.updated ?? p.data.date).toISOString().slice(0, 10) }))
+  ];
+  const urls = entries
+    .map((e) => `  <url>\n    <loc>${new URL(e.path, base).href}</loc>\n    <lastmod>${e.lastmod}</lastmod>\n  </url>`)
     .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;

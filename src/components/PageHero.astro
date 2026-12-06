@@ -8,11 +8,13 @@ interface Props {
   intro: string;
   /** Page name for the visible breadcrumb (Home / name). Omit to hide it. */
   crumb?: string;
+  /** Optional middle step in the breadcrumb, e.g. { name: 'Blog', href: '/blog/' }. */
+  crumbParent?: { name: string; href: string };
   /** Colour of the section below (draws the bottom curve). */
   below: string;
 }
 
-const { title, intro, crumb, below } = Astro.props;
+const { title, intro, crumb, crumbParent, below } = Astro.props;
 ---
 
 <section class="page-hero section" id="top" aria-labelledby="page-title">
@@ -22,6 +24,11 @@ const { title, intro, crumb, below } = Astro.props;
         <nav class="crumbs" aria-label="Breadcrumb">
           <ol role="list">
             <li><a href="/">Home</a></li>
+            {crumbParent && (
+              <li>
+                <a href={crumbParent.href}>{crumbParent.name}</a>
+              </li>
+            )}
             <li aria-current="page">{crumb}</li>
           </ol>
         </nav>

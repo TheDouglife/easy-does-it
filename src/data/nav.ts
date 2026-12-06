@@ -8,6 +8,7 @@ export const mainNav: NavLink[] = [
   { href: '/services/', label: 'Services' },
   { href: '/about/', label: 'About' },
   { href: '/faq/', label: 'FAQs' },
+  { href: '/blog/', label: 'Blog' },
   { href: '/contact/', label: 'Contact' }
 ];
 
@@ -22,5 +23,8 @@ const normalize = (path: string) => (path.length > 1 ? path.replace(/\/+$/, '') 
 /** True when the link points at the page being rendered (in-page '#' links never count). */
 export function isCurrent(href: string, pathname: string): boolean {
   if (href.includes('#')) return false;
-  return normalize(href) === normalize(pathname);
+  const h = normalize(href);
+  const p = normalize(pathname);
+  // Sections with child pages (e.g. /blog/ and its posts) stay highlighted on the children.
+  return h === p || (h === '/blog' && p.startsWith('/blog/'));
 }

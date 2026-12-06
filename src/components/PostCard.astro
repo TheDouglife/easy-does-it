@@ -1,0 +1,190 @@
+---
+// One post in the blog list. The whole card is clickable through the title link.
+import { Image } from 'astro:assets';
+import { type Post, postUrl, readingMinutes, formatDate } from '../data/blog';
+
+interface Props {
+  post: Post;
+  /** Larger layout for the newest post at the top of the blog page. */
+  featured?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { post, featured = false, headingLevel: H = 'h3' } = Astro.props;
+const { title, description, date, category, image, imageAlt } = post.data;
+---
+
+<article class:list={['card', { featured }]}>
+  {
+    image && (
+      <div class="media">
+        <Image
+          src={image}
+          alt={imageAlt ?? ''}
+          widths={featured ? [480, 720, 960] : [360, 540, 720]}
+          sizes={featured ? '(max-width: 900px) 100vw, 560px' : '(max-width: 700px) 100vw, 380px'}
+          loading={featured ? 'eager' : 'lazy'}
+        />
+      </div>
+    )
+  }
+  <div class="body">
+    <p class="category">{category}</p>
+    <H class="title">
+      <a href={postUrl(post)}>{title}</a>
+    </H>
+    <p class="excerpt">{description}</p>
+    <p class="meta">
+      <time datetime={date.toISOString()}>{formatDate(date)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{readingMinutes(post)} min read</span>
+    </p>
+    <span class="read" aria-hidden="true">Read the article →</span>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .media {
+    aspect-ratio: 16 / 9;
+    background: var(--aqua-pale);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .featured .media {
+    aspect-ratio: auto;
+    min-height: 100%;
+    border-bottom: 0;
+    border-right: 2px solid var(--ink);
+  }
+
+  .media :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 24px 24px;
+    flex: 1;
+  }
+
+  .featured .body {
+    padding: 32px;
+    justify-content: center;
+  }
+
+  .category {
+    align-self: flex-start;
+    padding: 2px 12px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--yellow);
+    font-size: var(--fs-small);
+    font-weight: 700;
+  }
+
+  .title {
+    font-size: 1.4rem;
+    line-height: 1.25;
+  }
+
+  .featured .title {
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  }
+
+  /* The title link covers the whole card, so the card is one big target. */
+  .title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .title a:focus-visible {
+    outline: none;
+  }
+
+  .card:focus-within {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .excerpt {
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: var(--fs-small);
+    color: var(--ink-soft);
+  }
+
+  .read {
+    margin-top: auto;
+    padding-top: 6px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 900px) {
+    .featured {
+      display: flex;
+    }
+
+    .featured .media {
+      aspect-ratio: 16 / 9;
+      border-right: 0;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .featured .body {
+      padding: 24px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none;
+    }
+
+    .card:hover,
+    .card:focus-within {
+      transform: none;
+    }
+  }
+</style>
