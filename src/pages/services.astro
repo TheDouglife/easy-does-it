@@ -110,7 +110,7 @@ const serviceFaqs = faqs.filter((f) => /cost|phone and internet|safe|need to be 
               <div class="service-body">
                 <h3 id={`${s.id}-title`}>{s.title}</h3>
                 <ul class="where" role="list" aria-label="Available">
-                  {s.where.map((w) => (
+                  {[...s.where].sort((a, b) => (a === 'home' ? -1 : b === 'home' ? 1 : 0)).map((w) => (
                     <li class={`chip chip--${w}`}>
                       <Icon name={w === 'home' ? 'house' : 'laptop'} size={18} strokeWidth={2} />
                       {whereLabel[w]}
@@ -195,8 +195,12 @@ const serviceFaqs = faqs.filter((f) => /cost|phone and internet|safe|need to be 
             </tr>
             <tr>
               <th scope="row">Good for</th>
-              <td>{home.items.join(', ')}</td>
-              <td>{remote.items.join(', ')}</td>
+              <td>
+                <ul class="cell-list">{home.items.map((i) => <li>{i}</li>)}</ul>
+              </td>
+              <td>
+                <ul class="cell-list">{remote.items.map((i) => <li>{i}</li>)}</ul>
+              </td>
             </tr>
           </tbody>
           <tfoot>
@@ -402,7 +406,7 @@ const serviceFaqs = faqs.filter((f) => /cost|phone and internet|safe|need to be 
 
   .service h4 {
     font-size: 1.05rem;
-    margin-top: 4px;
+    margin: 4px 0 0;
   }
 
   .where {
@@ -528,8 +532,9 @@ const serviceFaqs = faqs.filter((f) => /cost|phone and internet|safe|need to be 
   }
 
   thead th :global(svg) {
+    display: inline-block;
     vertical-align: -4px;
-    margin-right: 6px;
+    margin-right: 8px;
   }
 
   thead td {
@@ -542,6 +547,11 @@ const serviceFaqs = faqs.filter((f) => /cost|phone and internet|safe|need to be 
 
   .amount {
     font: 800 2rem/1 var(--font-head);
+  }
+
+  .cell-list {
+    margin: 0;
+    padding-left: 1.1em;
   }
 
   .amount--sm {
