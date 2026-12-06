@@ -1,27 +1,27 @@
 ---
-import { getImage } from 'astro:assets';
 import InnerPage from '../layouts/InnerPage.astro';
 import Faq from '../components/Faq.astro';
 import { site } from '../data/site';
 import { faqSchema } from '../data/schema';
 import nightDeck from '../assets/images/safe-online-night-deck.jpg';
 
-const ogImage = await getImage({ src: nightDeck, width: 1200, format: 'jpg' });
 ---
 
 <InnerPage
-  title="Frequently Asked Questions | Easy Does IT, The Villages, FL"
-  description={`Answers about prices, in-home visits, phone and internet help, safety and the area we serve. Computer and tech help for residents of ${site.area}.`}
+  title="Computer Help FAQs: Prices, Visits & Safety | Easy Does IT"
+  description={`Answers to common questions about prices, in-home visits, phone and internet help and staying safe online, for residents of ${site.area}.`}
   name="FAQs"
+  pageType={false}
   heading="Frequently asked questions"
   intro="Prices, visits, phone and internet help, and staying safe online, answered in plain English."
   below="var(--faq-bg)"
-  ogImage={ogImage.src}
+  ogImage={nightDeck}
+  ogImageAlt="A couple relaxing safely online on their deck at night"
   jsonLd={[faqSchema()]}
 >
   <Faq title="Common questions" waveBelow="var(--ink)">
     <p class="more">
-      Don't see your question? Email <a href={`mailto:${site.email}`}>{site.email}</a> or visit our <a href="/contact">contact page</a>.
+      Don't see your question? Email <a href={`mailto:${site.email}`}>{site.email}</a> or visit our <a href="/contact/">contact page</a>.
     </p>
   </Faq>
 </InnerPage>

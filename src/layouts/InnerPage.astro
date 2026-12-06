@@ -17,7 +17,8 @@ import FinalCta from '../components/FinalCta.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import BookingDialog from '../components/BookingDialog.astro';
 import CallBar from '../components/CallBar.astro';
-import { breadcrumbSchema } from '../data/schema';
+import type { ImageMetadata } from 'astro';
+import { breadcrumbSchema, webPageSchema } from '../data/schema';
 
 interface Props {
   /** <title> */
@@ -32,20 +33,39 @@ interface Props {
   intro: string;
   /** Colour of the first section, so the hero's bottom curve matches it. */
   below?: string;
-  ogImage?: string;
+  ogImage?: ImageMetadata;
+  ogImageAlt?: string;
+  /** schema.org page type, e.g. 'AboutPage', 'ContactPage'. false to leave it out. */
+  pageType?: string | false;
   /** Extra structured data; the breadcrumb is added automatically. */
   jsonLd?: object[];
   /** Show the navy "Book appointment" band at the end. Default true. */
   cta?: boolean;
 }
 
-const { title, description, name, heading, intro, below = 'var(--sand)', ogImage, jsonLd = [], cta = true } = Astro.props;
+const {
+  title,
+  description,
+  name,
+  heading,
+  intro,
+  below = 'var(--sand)',
+  ogImage,
+  ogImageAlt,
+  pageType = 'WebPage',
+  jsonLd = [],
+  cta = true
+} = Astro.props;
 const siteUrl = Astro.site ?? new URL('https://easydoesitfast.com');
 const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
-const ld = [breadcrumbSchema(siteUrl, name, pageUrl), ...jsonLd];
+const ld = [
+  ...(pageType ? [webPageSchema(siteUrl, pageUrl, pageType, title, description)] : []),
+  breadcrumbSchema(siteUrl, name, pageUrl),
+  ...jsonLd
+];
 ---
 
-<BaseLayout title={title} description={description} ogImage={ogImage} jsonLd={ld}>
+<BaseLayout title={title} description={description} ogImage={ogImage} ogImageAlt={ogImageAlt} jsonLd={ld}>
   <SiteHeader />
   <main id="main">
     <PageHero title={heading} intro={intro} crumb={name} below={below}>

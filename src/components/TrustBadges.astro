@@ -1,0 +1,110 @@
+---
+// Two rows of badges: trust facts, and the kinds of devices we work with.
+// Plain names and generic icons only; no third-party logos.
+import Icon from './Icon.astro';
+import { trustFacts, devices } from '../data/site';
+
+interface Props {
+  /** Which rows to show. */
+  show?: ('trust' | 'devices')[];
+}
+
+const { show = ['trust', 'devices'] } = Astro.props;
+---
+
+<div class="badges">
+  {
+    show.includes('trust') && (
+      <ul class="row trust" role="list" aria-label="Why neighbors choose us">
+        {trustFacts.map((t) => (
+          <li class="badge badge--trust">
+            <span class="b-icon">
+              <Icon name={t.icon} size={22} strokeWidth={2} />
+            </span>
+            {t.label}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {
+    show.includes('devices') && (
+      <div class="devices">
+        <h3 class="label" id="devices-label">Devices I work with</h3>
+        <ul class="row" role="list" aria-labelledby="devices-label">
+          {devices.map((d) => (
+            <li class="badge">
+              <Icon name={d.icon} size={20} strokeWidth={2} />
+              {d.label}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .badges {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 14px;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .badge--trust {
+    padding-left: 6px;
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+
+  .b-icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+  }
+
+  .trust li:nth-child(4n + 2) .b-icon {
+    background: var(--sky-card);
+  }
+
+  .trust li:nth-child(4n + 3) .b-icon {
+    background: var(--sage);
+  }
+
+  .trust li:nth-child(4n) .b-icon {
+    background: var(--coral);
+  }
+
+  .label {
+    margin: 0 0 10px;
+    font: 700 1.125rem/1.3 var(--font-head);
+  }
+</style>

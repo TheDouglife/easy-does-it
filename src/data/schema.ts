@@ -1,5 +1,6 @@
 import { site, plans } from './site';
 import { faqs } from './faqs';
+import { services } from './services';
 
 const offer = (p: { title: string; blurb: string; first: number; extra: number }, serviceName: string) => ({
   '@type': 'Offer',
@@ -33,7 +34,14 @@ export function businessSchema(siteUrl: URL, logoUrl: string, imageUrl: string) 
     ...(site.phoneE164 ? { telephone: site.phoneE164 } : {}),
     priceRange: '$$',
     paymentAccepted: 'Cash, Credit Card, Debit Card, Contactless',
-    areaServed: { '@type': 'Place', name: site.area },
+    areaServed: {
+      '@type': 'City',
+      name: 'The Villages',
+      containedInPlace: { '@type': 'State', name: 'Florida' }
+    },
+    founder: { '@type': 'Person', name: site.ownerName },
+    knowsAbout: services.map((s) => s.title),
+    parentOrganization: { '@type': 'Organization', name: site.parent },
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -60,7 +68,19 @@ export function servicesSchema(siteUrl: URL, pageUrl: string) {
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: `${site.name} services`,
-      itemListElement: planOffers()
+      itemListElement: [
+        ...planOffers(),
+        ...services.map((s) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: s.title,
+            description: s.summary,
+            url: `${pageUrl}#${s.id}`,
+            areaServed: site.area
+          }
+        }))
+      ]
     }
   };
 }
@@ -86,5 +106,33 @@ export function faqSchema() {
       name: f.q,
       acceptedAnswer: { '@type': 'Answer', text: f.a }
     }))
+  };
+}
+
+/** WebSite: names the site for search results. Home page only. */
+export function webSiteSchema(siteUrl: URL) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${siteUrl.href}#website`,
+    name: site.name,
+    url: siteUrl.href,
+    inLanguage: 'en-US',
+    publisher: { '@id': `${siteUrl.href}#business` }
+  };
+}
+
+/** WebPage (or AboutPage, ContactPage…) tied to the site and the business. */
+export function webPageSchema(siteUrl: URL, pageUrl: string, type: string, name: string, description: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': type,
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name,
+    description,
+    inLanguage: 'en-US',
+    isPartOf: { '@id': `${siteUrl.href}#website` },
+    about: { '@id': `${siteUrl.href}#business` }
   };
 }

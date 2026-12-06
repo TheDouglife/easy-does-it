@@ -1,15 +1,15 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import InnerPage from '../layouts/InnerPage.astro';
 import SceneBreak from '../components/SceneBreak.astro';
 import Wave from '../components/Wave.astro';
 import Icon from '../components/Icon.astro';
-import { site, plans, devices } from '../data/site';
+import { site, plans } from '../data/site';
+import TrustBadges from '../components/TrustBadges.astro';
 
 import figure from '../assets/images/owner-full-body.png';
 import frontDoor from '../assets/images/technician-front-door.jpg';
 
-const ogImage = await getImage({ src: frontDoor, width: 1200, format: 'jpg' });
 
 // Every point below restates something already in src/data (site.ts, faqs.ts).
 // TODO(Doug): once confirmed, add a "Licensed and insured" card here (and in the
@@ -44,13 +44,15 @@ const expect = [
 ---
 
 <InnerPage
-  title="About Easy Does IT | Your Local Computer Tech in The Villages, FL"
-  description={`Meet ${site.ownerName}: about 25 years as a software engineer, now helping residents of ${site.area} with computers, Wi-Fi, printers and TVs, explained in plain English.`}
+  title="About Easy Does IT | Local Computer Tech, The Villages FL"
+  description={`Meet ${site.ownerName}, a software engineer of 25 years who now helps residents of The Villages, FL with computers, Wi-Fi, printers and TVs, in plain English.`}
   name="About"
+  pageType="AboutPage"
   heading={`About ${site.name}`}
   intro={`Friendly computer and tech help for residents of ${site.area}, from a local tech who explains it all in plain English.`}
   below="var(--sand)"
-  ogImage={ogImage.src}
+  ogImage={frontDoor}
+  ogImageAlt="Easy Does IT technician leaving a resident's front door after a visit"
 >
 
     <section class="bio section" aria-labelledby="bio-title">
@@ -78,9 +80,10 @@ const expect = [
             I'm based just down the road in {site.baseTown}. When you book with {site.name}, I'm the one who comes to your door or picks up your
             call. {site.name} is part of {site.parent}.
           </p>
+          <TrustBadges show={['trust']} />
           <div class="ctas">
             <button type="button" class="btn btn--ink" data-open-booking aria-haspopup="dialog">Book appointment</button>
-            <a class="btn btn--outline" href="/services">See services and prices</a>
+            <a class="btn btn--outline" href="/services/">See services and prices</a>
           </div>
         </div>
       </div>
@@ -105,10 +108,7 @@ const expect = [
         </ul>
 
         <div class="devices">
-          <h2 id="devices-title">Devices I work with</h2>
-          <ul class="device-list">
-            {devices.map((d) => <li>{d}</li>)}
-          </ul>
+          <TrustBadges show={['devices']} />
           <p class="devices-note">
             Setup, settings, apps, email, Wi-Fi and streaming. I don't do screen repairs. Not sure about your device? Email
             <a href={`mailto:${site.email}`}>{site.email}</a>.

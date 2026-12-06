@@ -1,0 +1,23 @@
+// /sitemap.xml: every page in src/pages (except 404), built automatically, so
+// new pages are listed as soon as they are added. Referenced from robots.txt
+// and submitted in Google Search Console.
+import type { APIRoute } from 'astro';
+
+const pageFiles = Object.keys(import.meta.glob('./**/*.astro'));
+
+const paths = pageFiles
+  .map((file) => file.replace(/^\.\//, '').replace(/\.astro$/, ''))
+  .filter((p) => p !== '404' && !p.includes('['))
+  .map((p) => (p === 'index' ? '/' : `/${p.replace(/\/index$/, '')}/`))
+  .sort((a, b) => (a === '/' ? -1 : b === '/' ? 1 : a.localeCompare(b)));
+
+export const GET: APIRoute = ({ site }) => {
+  const base = site ?? new URL('https://easydoesitfast.com');
+  const lastmod = new Date().toISOString().slice(0, 10);
+  const urls = paths
+    .map((p) => `  <url>\n    <loc>${new URL(p, base).href}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`)
+    .join('\n');
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
+};

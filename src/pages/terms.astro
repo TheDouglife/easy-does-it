@@ -4,13 +4,11 @@
 // lawyer before relying on them. Effective January 1, 2027.
 //
 // TODO(Doug): consider naming the county for any disputes (venue), with your lawyer.
-import { getImage } from 'astro:assets';
 import InnerPage from '../layouts/InnerPage.astro';
 import LegalContent from '../components/LegalContent.astro';
 import { site, plans } from '../data/site';
 import heroImg from '../assets/images/hero-house-call-the-villages.jpg';
 
-const ogImage = await getImage({ src: heroImg, width: 1200, format: 'jpg' });
 const mail = `mailto:${site.email}`;
 const { home, remote } = plans;
 ---
@@ -22,7 +20,7 @@ const { home, remote } = plans;
   heading="Terms of service"
   intro="The ground rules for working together, in plain English."
   below="var(--paper)"
-  ogImage={ogImage.src}
+  ogImage={heroImg}
   cta={false}
 >
 
@@ -52,7 +50,7 @@ const { home, remote } = plans;
         <li>Diagnosis time is charged at the normal rate, even if the problem turns out not to be fixable.</li>
         <li>Payment is due when the work is complete. We accept {site.payment}.</li>
       </ul>
-      <p>Current prices are always shown on our <a href="/services">services page</a>.</p>
+      <p>Current prices are always shown on our <a href="/services/">services page</a>.</p>
 
       <h2>Parts and equipment</h2>
       <p>

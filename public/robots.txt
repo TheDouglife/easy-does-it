@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://easydoesitfast.com/sitemap-index.xml
+Sitemap: https://easydoesitfast.com/sitemap.xml

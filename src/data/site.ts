@@ -80,16 +80,25 @@ export const helpTopics = [
   { label: 'Phone data transfers', icon: 'phones' }
 ] as const;
 
-/** Plain-text list on the About page. Names only: no brand logos. */
+/** "Devices I work with" badges. Generic icons and plain names only: no brand logos. */
 export const devices = [
-  'Windows PCs',
-  'Macs',
-  'iPhone and iPad',
-  'Android phones and tablets',
-  'Smart TVs',
-  'Ring and Nest doorbells and cameras',
-  'Printers',
-  'Routers'
+  { label: 'Windows PCs', icon: 'computer' },
+  { label: 'Macs', icon: 'laptop' },
+  { label: 'iPhone and iPad', icon: 'tablet' },
+  { label: 'Android phones and tablets', icon: 'phones' },
+  { label: 'Smart TVs', icon: 'tv' },
+  { label: 'Ring and Nest doorbells and cameras', icon: 'bulb' },
+  { label: 'Printers', icon: 'printer' },
+  { label: 'Routers and Wi-Fi', icon: 'wifi' }
+] as const;
+
+/** Trust badges. Only facts that are true today.
+ *  TODO(Doug): add { label: 'Licensed & insured', icon: 'shield' } once it is in place. */
+export const trustFacts = [
+  { label: '25 years in software', icon: 'computer' },
+  { label: `Local to ${site.baseTown}`, icon: 'house' },
+  { label: 'No trip charge in The Villages', icon: 'check' },
+  { label: 'Plain-English help', icon: 'star' }
 ] as const;
 
 export const benefits = [
