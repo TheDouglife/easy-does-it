@@ -85,6 +85,7 @@ const ogHeight = Math.round((1200 * ogImage.height) / ogImage.width);
     <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-P29N76JP"></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
     </script>

@@ -1,4 +1,5 @@
-// Site-wide behaviour: mobile menu, booking dialog, gentle reveal on scroll.
+// Site-wide behaviour: mobile menu, booking dialog, gentle reveal on scroll, click tracking.
+import './track';
 
 // Mobile menu
 const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
@@ -19,9 +20,7 @@ const dialog = document.getElementById('booking-dialog') as HTMLDialogElement | 
 if (dialog) {
   document.querySelectorAll('[data-open-booking]').forEach((btn) =>
     btn.addEventListener('click', () => {
-      dialog.showModal();
-      // Hook for analytics, e.g. gtag('event', 'open_booking');
-      document.dispatchEvent(new CustomEvent('booking:open'));
+      dialog.showModal(); // tracked as 'booking_open' in track.ts
     })
   );
   dialog.querySelectorAll('[data-close-booking]').forEach((btn) => btn.addEventListener('click', () => dialog.close()));

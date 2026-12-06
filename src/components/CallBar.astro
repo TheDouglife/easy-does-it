@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 import { site } from '../data/site';
 ---
 
-<div class="callbar">
+<div class="callbar" data-placement="mobile_call_bar">
   {
     site.phone && site.phoneE164 && (
       <a class="btn btn--ghost" href={`tel:${site.phoneE164}`}>
