@@ -1,0 +1,13 @@
+{
+  "name": "Easy Does IT",
+  "short_name": "Easy Does IT",
+  "description": "In-home and phone computer repair and tech help for The Villages, Florida.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#1d303b",
+  "theme_color": "#1d303b",
+  "icons": [
+    { "src": "/easy-does-it-computer-repair-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/easy-does-it-computer-repair-icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
