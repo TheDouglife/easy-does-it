@@ -17,7 +17,9 @@ export const site = {
   hoursLong: 'Monday to Friday, 8am to 5pm. Weekends by appointment or for emergencies.',
   payment: 'card, tap to pay or cash',
   /** Add Google Business Profile, Facebook etc. when they exist. */
-  sameAs: [] as string[]
+  sameAs: ['https://www.google.com/search?kgmid=/g/11_21_fpft'] as string[],
+  /** Google Business Profile share link (for "Find us on Google" / review links). */
+  googleProfileUrl: 'https://share.google/U3GB3Z6dd24xuBt8c'
 };
 
 export type PlanKey = 'home' | 'remote';
