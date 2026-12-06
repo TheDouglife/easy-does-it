@@ -16,8 +16,9 @@ export const site = {
   hoursShort: 'Mon–Fri 8am–5pm, weekends by appointment',
   hoursLong: 'Monday to Friday, 8am to 5pm. Weekends by appointment or for emergencies.',
   payment: 'card, tap to pay or cash',
-  /** Add Google Business Profile, Facebook etc. when they exist. */
-  sameAs: ['https://www.google.com/search?kgmid=/g/11_21_fpft'] as string[],
+  /** Business profiles elsewhere: used in the structured data (sameAs). */
+  sameAs: ['https://www.google.com/search?kgmid=/g/11_21_fpft', 'https://www.facebook.com/profile.php?id=61597239123224'] as string[],
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61597239123224',
   /** Google Business Profile share link (for "Find us on Google" / review links). */
   googleProfileUrl: 'https://share.google/U3GB3Z6dd24xuBt8c'
 };
