@@ -42,7 +42,10 @@ import { site } from '../data/site';
   .booking {
     width: min(680px, calc(100vw - 24px));
     max-height: 90vh;
-    padding: 28px;
+    max-height: 90dvh;
+    padding: 0 28px 28px;
+    overflow-y: auto; /* one scroll for the whole window, never a scroll inside the form */
+    overscroll-behavior: contain;
     border: 0;
     border-radius: 20px;
     color: var(--ink);
@@ -59,7 +62,14 @@ import { site } from '../data/site';
     background: rgb(29 48 59 / 0.65);
   }
 
+  /* Title and close button stay visible while scrolling */
   .head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0 -28px;
+    padding: 24px 28px 12px;
+    background: var(--white);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -88,18 +98,19 @@ import { site } from '../data/site';
   }
 
   .form-slot {
-    flex: 1 1 auto;
-    min-height: 0;
+    flex: none;
     border: 2px solid var(--ink);
     border-radius: 12px;
     overflow: hidden;
     background: var(--white);
   }
 
+  /* Tall enough for the whole Google Form, including the Submit button
+     (about 1180px at this width), so the form itself never scrolls. */
   .form-slot iframe {
     display: block;
     width: 100%;
-    height: min(62vh, 720px);
+    height: 1260px;
     border: 0;
   }
 
@@ -129,11 +140,25 @@ import { site } from '../data/site';
 
   @media (max-width: 560px) {
     .booking {
-      padding: 18px;
+      width: calc(100vw - 16px);
+      max-height: calc(100vh - 16px);
+      max-height: calc(100dvh - 16px);
+      padding: 0 16px 20px;
+      border-radius: 16px;
     }
 
+    .head {
+      margin: 0 -16px;
+      padding: 16px 16px 10px;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+    }
+
+    /* About 1290px tall on a phone, plus room for error messages */
     .form-slot iframe {
-      height: 58vh;
+      height: 1440px;
     }
   }
 
