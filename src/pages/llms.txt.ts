@@ -65,7 +65,7 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     `- [Privacy policy](${url('/privacy/')})`,
     `- [Terms of service](${url('/terms/')})`,
     `- [Sitemap](${url('/sitemap.xml')})`,
-    ...(site.sameAs.map((s) => `- ${s.includes('facebook') ? 'Facebook page' : 'Google Business Profile'}: ${s}`)),
+    ...(site.sameAs.map((s) => `- ${s.includes('facebook') ? 'Facebook page' : s.includes('nextdoor') ? 'Nextdoor page' : 'Google Business Profile'}: ${s}`)),
     ''
   ];
 
