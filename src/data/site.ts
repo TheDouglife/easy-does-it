@@ -16,6 +16,8 @@ export const site = {
   hoursShort: 'Mon–Fri 8am–5pm, weekends by appointment',
   hoursLong: 'Monday to Friday, 8am to 5pm. Weekends by appointment or for emergencies.',
   payment: 'card, tap to pay or cash',
+  /** Shown in the "Need help right now?" band. */
+  responsePromise: 'We respond the same day.',
   /** Business profiles elsewhere: used in the structured data (sameAs). */
   sameAs: ['https://www.google.com/search?kgmid=/g/11_21_fpft', 'https://www.facebook.com/profile.php?id=61597239123224', 'https://nextdoor.com/page/easy-does-it-st-leesburg-fl/'] as string[],
   nextdoorUrl: 'https://nextdoor.com/page/easy-does-it-st-leesburg-fl/',

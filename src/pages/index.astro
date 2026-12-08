@@ -10,6 +10,9 @@ import About from '../components/About.astro';
 import Testimonials from '../components/Testimonials.astro';
 import { testimonials } from '../data/testimonials';
 import Faq from '../components/Faq.astro';
+import UrgentHelp from '../components/UrgentHelp.astro';
+import ServiceAreaMap from '../components/ServiceAreaMap.astro';
+import ServiceAreaChips from '../components/ServiceAreaChips.astro';
 import FinalCta from '../components/FinalCta.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import BookingDialog from '../components/BookingDialog.astro';
@@ -48,6 +51,7 @@ const jsonLd = [
       background="var(--sand)"
     />
     <ServiceCards />
+    <UrgentHelp background="var(--sand)" />
     <About />
     <SceneBreak
       image={watchParty}
@@ -66,12 +70,14 @@ const jsonLd = [
       below="var(--faq-bg)"
       background="var(--faq-bg)"
     />
-    <Faq />
+    <Faq waveBelow="var(--paper)" />
+    <ServiceAreaMap background="var(--paper)" />
+    <ServiceAreaChips background="var(--aqua-pale)" />
     <SceneBreak
       image={frontDoor}
       label="Job done"
       alt="Easy Does IT computer technician leaving after a home visit as the couple inside relax with their working TV and laptop"
-      above="var(--faq-bg)"
+      above="var(--aqua-pale)"
       below="var(--ink)"
       background="var(--ink)"
     />

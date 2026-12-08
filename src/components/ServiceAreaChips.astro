@@ -1,0 +1,88 @@
+---
+// "Serving every corner of The Villages": town squares / areas and ZIP codes as chips.
+import Wave from './Wave.astro';
+import { site } from '../data/site';
+import { areaChips, villagesZips } from '../data/service-area';
+
+interface Props {
+  background?: string;
+  /** Draw a curve at the bottom into the next section's colour. */
+  waveBelow?: string;
+}
+const { background = 'var(--aqua-pale)', waveBelow } = Astro.props;
+---
+
+<section
+  class="chips-band section"
+  aria-labelledby="chips-title"
+  style={`background:${background}${waveBelow ? ';padding-bottom:calc(var(--wave-h) + 56px)' : ''}`}
+>
+  <div class="wrap inner">
+    <h2 id="chips-title">Serving Every Corner of The Villages</h2>
+    <ul class="chips" role="list" aria-label="Areas we serve">
+      {areaChips.map((a) => <li>{a}</li>)}
+    </ul>
+    <ul class="chips zips" role="list" aria-label="ZIP codes we serve">
+      {villagesZips.map((z) => <li>ZIP {z}</li>)}
+    </ul>
+    <p class="note">
+      Don’t see your village? If you live in The Villages, we come to you{site.phone && site.phoneE164 ? ': ' : '.'}
+      {site.phone && site.phoneE164 && <a href={`tel:${site.phoneE164}`}>call {site.phone}</a>}
+    </p>
+  </div>
+  {waveBelow && <Wave position="bottom" fill={waveBelow} />}
+</section>
+
+<style>
+  .chips-band {
+    padding: 56px 0;
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2rem);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 12px;
+    max-width: 940px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chips li {
+    padding: 9px 20px;
+    background: var(--white);
+    border: 1.5px solid rgb(29 48 59 / 0.3);
+    border-radius: 999px;
+    color: var(--ink-2);
+    font-size: 1.0625rem;
+    line-height: 1.3;
+  }
+
+  .zips li {
+    background: transparent;
+    border-style: dashed;
+    font-weight: 600;
+  }
+
+  .note {
+    color: var(--muted);
+  }
+
+  .note a {
+    color: var(--ink);
+    font-weight: 700;
+  }
+</style>

@@ -1,0 +1,436 @@
+---
+// Interactive map of The Villages across Sumter, Lake and Marion counties.
+// The SVG is built at build time from src/data/service-area.ts. Hovering a county
+// previews it; clicking it (or a legend button) selects it and updates the panel.
+// Without JavaScript the "All of The Villages" panel shows.
+import Icon from './Icon.astro';
+import {
+  areaInfo,
+  counties,
+  neighbours,
+  neighbourLines,
+  lakes,
+  villagesOutline,
+  squares,
+  makeProjection,
+  type AreaKey,
+  type CountyKey
+} from '../data/service-area';
+
+interface Props {
+  background?: string;
+}
+const { background = 'var(--paper)' } = Astro.props;
+
+const m = makeProjection(1000);
+const countyKeys = Object.keys(counties) as CountyKey[];
+const legend: AreaKey[] = ['villages', 'sumter', 'lake', 'marion'];
+const label = m.project([-82.2, 28.925]);
+const villagesEdge = m.project([-82.07, 28.925]);
+---
+
+<section class="area section" id="service-area" aria-labelledby="area-title" style={`background:${background}`}>
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Proudly serving The Villages</p>
+      <h2 id="area-title">Local Tech Help, Right at Your Doorstep.</h2>
+      <p class="intro">
+        Friendly, patient, in-home technology help across The Villages, in Sumter, Lake and Marion counties. No need to unplug your computer or drive
+        to a store. We come to you!
+      </p>
+    </header>
+
+    <div class="map-card" data-area-map data-active="villages">
+      <div class="map">
+        <svg viewBox={`0 0 ${m.width} ${m.height}`} role="img" aria-labelledby="area-map-title">
+          <title id="area-map-title">Map of The Villages across Sumter, Lake and Marion counties, Florida</title>
+          <rect width={m.width} height={m.height} class="land"></rect>
+          {neighbourLines.map((l) => <path d={m.path(l, false)} class="nline" />)}
+          {
+            countyKeys.map((k) => (
+              <path d={m.path(counties[k].outline)} class="county" data-area-shape={k} style={`--fill:${areaInfo[k].color}`}>
+                <title>{areaInfo[k].title}</title>
+              </path>
+            ))
+          }
+          {
+            lakes.map((l) => {
+              const [cx, cy] = m.project(l.at);
+              return <ellipse cx={cx} cy={cy} rx={m.rx(l.rx)} ry={m.ry(l.ry)} transform={`rotate(${l.rot} ${cx} ${cy})`} class="lake" />;
+            })
+          }
+          {
+            neighbours.map((n) => {
+              const [x, y] = m.project(n.at);
+              return (
+                <text x={x} y={y} class="nlabel">
+                  {n.label}
+                </text>
+              );
+            })
+          }
+          {
+            countyKeys.map((k) => {
+              const [x, y] = m.project(counties[k].labelAt);
+              return (
+                <text x={x} y={y} class="clabel">
+                  <tspan x={x}>{counties[k].label}</tspan>
+                  <tspan x={x} dy="24" class="sub">
+                    County
+                  </tspan>
+                </text>
+              );
+            })
+          }
+          <path d={m.path(villagesOutline)} class="villages" data-area-shape="villages">
+            <title>All of The Villages</title>
+          </path>
+          {
+            squares.map((s) => {
+              const [cx, cy] = m.project(s.at);
+              return (
+                <circle cx={cx} cy={cy} r="7" class="square">
+                  <title>{s.name}</title>
+                </circle>
+              );
+            })
+          }
+          <line x1={label[0] + 64} y1={label[1]} x2={villagesEdge[0]} y2={villagesEdge[1]} class="leader" />
+          <g class="vlabel" transform={`translate(${label[0]} ${label[1]})`}>
+            <rect x="-74" y="-21" width="148" height="42" rx="21"></rect>
+            <text y="7">The Villages</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="legend" role="group" aria-label="Show an area">
+        {
+          legend.map((k) => (
+            <button type="button" data-area-btn={k} aria-pressed={k === 'villages' ? 'true' : 'false'} aria-controls="area-panel">
+              <span class="swatch" style={`background:${areaInfo[k].color}`} aria-hidden="true" />
+              {k === 'villages' ? 'All of The Villages' : areaInfo[k].title}
+            </button>
+          ))
+        }
+      </div>
+      <p class="map-note">Map is simplified and not to scale. White dots mark the town squares.</p>
+    </div>
+
+    <div class="panel" id="area-panel" aria-live="polite">
+      {
+        legend.map((k) => (
+          <div data-area-panel={k} hidden={k !== 'villages'}>
+            <div class="panel-icon" style={`background:${k === 'villages' ? 'var(--teal)' : areaInfo[k].color}`} aria-hidden="true">
+              <Icon name="pin" size={26} strokeWidth={2} />
+            </div>
+            <div class="panel-body">
+              <h3>{areaInfo[k].title}</h3>
+              <p>{areaInfo[k].text}</p>
+              <p class="meta">
+                <span>
+                  <strong>Areas:</strong> {areaInfo[k].places.join(' · ')}
+                </span>
+                <span>
+                  <strong>ZIP codes:</strong> {areaInfo[k].zips.join(', ')}
+                </span>
+              </p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-area-map]').forEach((map) => {
+    const section = map.closest('section')!;
+    const shapes = map.querySelectorAll<SVGElement>('[data-area-shape]');
+    const buttons = map.querySelectorAll<HTMLButtonElement>('[data-area-btn]');
+    const panels = section.querySelectorAll<HTMLElement>('[data-area-panel]');
+    let selected = 'villages';
+
+    const show = (key: string) => {
+      map.dataset.active = key;
+      shapes.forEach((s) => s.classList.toggle('is-active', s.dataset.areaShape === key));
+      panels.forEach((p) => (p.hidden = p.dataset.areaPanel !== key));
+    };
+    const select = (key: string) => {
+      selected = key;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.areaBtn === key)));
+      show(key);
+    };
+
+    shapes.forEach((s) => {
+      const key = s.dataset.areaShape!;
+      s.addEventListener('mouseenter', () => show(key));
+      s.addEventListener('click', () => select(key));
+    });
+    map.querySelector('svg')?.addEventListener('mouseleave', () => show(selected));
+    buttons.forEach((b) => {
+      const key = b.dataset.areaBtn!;
+      b.addEventListener('click', () => select(key));
+      b.addEventListener('mouseenter', () => show(key));
+      b.addEventListener('mouseleave', () => show(selected));
+    });
+    show(selected);
+  });
+</script>
+
+<style>
+  .area {
+    padding: 80px 0 72px;
+  }
+
+  .head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .eyebrow {
+    color: var(--it-blue);
+    font: 800 1rem/1.2 var(--font-head);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    font-size: var(--fs-display);
+  }
+
+  .intro {
+    max-width: 62ch;
+    color: var(--muted);
+  }
+
+  .map-card {
+    max-width: 1000px;
+    margin-inline: auto;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .map {
+    background: #dfecf1;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  svg {
+    width: 100%;
+    height: auto;
+    font-family: var(--font-head);
+  }
+
+  .land {
+    fill: #dfecf1;
+  }
+
+  .nline {
+    fill: none;
+    stroke: var(--white);
+    stroke-width: 2;
+  }
+
+  .nlabel {
+    fill: #5d7380;
+    font-size: 19px;
+    font-weight: 600;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+
+  .county {
+    fill: var(--fill);
+    stroke: var(--white);
+    stroke-width: 3;
+    stroke-linejoin: round;
+    cursor: pointer;
+    transition: opacity 0.2s ease, filter 0.2s ease;
+  }
+
+  [data-active='sumter'] .county:not(.is-active),
+  [data-active='lake'] .county:not(.is-active),
+  [data-active='marion'] .county:not(.is-active) {
+    opacity: 0.45;
+  }
+
+  .county.is-active {
+    filter: saturate(1.25) brightness(1.03);
+  }
+
+  .lake {
+    fill: var(--sky-card);
+    pointer-events: none;
+  }
+
+  .clabel {
+    fill: var(--ink);
+    font-size: 24px;
+    font-weight: 800;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+
+  .clabel .sub {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .villages {
+    fill: var(--ink);
+    fill-opacity: 0.88;
+    stroke: var(--white);
+    stroke-width: 3;
+    stroke-linejoin: round;
+    cursor: pointer;
+    transition: fill 0.2s ease;
+  }
+
+  .villages.is-active {
+    fill: var(--it-blue);
+    fill-opacity: 1;
+  }
+
+  .square {
+    fill: var(--white);
+    stroke: var(--ink);
+    stroke-width: 2.5;
+    pointer-events: none;
+  }
+
+  .leader {
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-dasharray: 4 4;
+  }
+
+  .vlabel rect {
+    fill: var(--ink);
+  }
+
+  .vlabel text {
+    fill: var(--white);
+    font-size: 20px;
+    font-weight: 800;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px 16px 8px;
+  }
+
+  .legend button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 6px 18px 6px 12px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--ink);
+    font: 600 1rem/1.2 var(--font-body);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .legend button:hover {
+    background: var(--aqua-pale);
+  }
+
+  .legend button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1.5px solid var(--ink);
+  }
+
+  .legend button[aria-pressed='true'] .swatch {
+    border-color: var(--white);
+  }
+
+  .map-note {
+    padding: 4px 16px 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .panel {
+    max-width: 1000px;
+    margin: 18px auto 0;
+    padding: 22px clamp(18px, 3vw, 30px);
+    background: var(--aqua-pale);
+    border: 2px dashed rgb(29 48 59 / 0.4);
+    border-radius: var(--radius-lg);
+  }
+
+  .panel > div:not([hidden]) {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+
+  .panel-icon {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    border: 2px solid var(--ink);
+    display: grid;
+    place-items: center;
+  }
+
+  .panel-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  h3 {
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    font-size: 1rem;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 560px) {
+    .nlabel {
+      display: none;
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .legend button {
+      justify-content: flex-start;
+      padding-inline: 10px;
+      font-size: 0.95rem;
+    }
+  }
+</style>

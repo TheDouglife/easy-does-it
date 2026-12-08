@@ -1,32 +1,85 @@
 ---
+// Four-column footer: brand + contact, services, quick links, service area.
+// Then the Ask-AI links, the trademark notice and a bottom bar.
 import Logo from './Logo.astro';
 import AskAi from './AskAi.astro';
+import Icon from './Icon.astro';
 import { site } from '../data/site';
+import { services } from '../data/services';
 import { mainNav, legalNav, isCurrent } from '../data/nav';
+import { footerAreas } from '../data/service-area';
+
 const year = new Date().getFullYear();
 const pathname = Astro.url.pathname;
-// Home is one click away on the logo; the footer lists the other pages.
-const footerLinks = mainNav.filter((l) => l.href !== '/');
 const social = [
   { label: 'Facebook', href: site.facebookUrl },
   { label: 'Google', href: site.googleProfileUrl },
   { label: 'Nextdoor', href: site.nextdoorUrl }
 ];
+const payments = ['Cash', 'All major cards', 'Tap to pay'];
 ---
 
 <footer class="footer">
-  <div class="wrap inner">
-    <div class="row">
-      <Logo height={72} />
-      <p>
-        Serving residents of {site.area} · {site.hoursShort} ·
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-        {site.phone && site.phoneE164 && <> · <a href={`tel:${site.phoneE164}`}>{site.phone}</a></>}
-      </p>
-      <nav aria-label="Footer">
+  <div class="wrap">
+    <div class="cols">
+      <div class="brand">
+        <a href="/" class="logo-link" aria-label={`${site.name} home`}><Logo height={84} /></a>
+        <p class="tagline">Friendly, plain-English tech help for The Villages. We come to you.</p>
+        <p class="kicker">Questions? Call or email us</p>
+        <ul class="contact" role="list">
+          {
+            site.phone && site.phoneE164 && (
+              <li>
+                <a href={`tel:${site.phoneE164}`}>
+                  <Icon name="phone" size={18} strokeWidth={2} />
+                  Call {site.phone}
+                </a>
+              </li>
+            )
+          }
+          <li>
+            <a href={`mailto:${site.email}`}>
+              <Icon name="mail" size={18} strokeWidth={2} />
+              {site.email}
+            </a>
+          </li>
+        </ul>
+        <ul class="social" role="list" aria-label="Find us on">
+          {
+            social.map((l) => (
+              <li>
+                <a href={l.href} target="_blank" rel="noopener">
+                  {l.label}
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="hours">
+          <Icon name="clock" size={18} strokeWidth={2} />
+          {site.hoursShort}
+        </p>
+      </div>
+
+      <nav aria-labelledby="f-services">
+        <h2 id="f-services">Services</h2>
         <ul role="list">
           {
-            [...footerLinks, ...legalNav].map((l) => (
+            services.map((s) => (
+              <li>
+                <a href={`/services/#${s.id}`}>{s.title}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="f-links">
+        <h2 id="f-links">Quick links</h2>
+        <ul role="list">
+          {
+            mainNav.map((l) => (
               <li>
                 <a href={l.href} aria-current={isCurrent(l.href, pathname) ? 'page' : undefined}>
                   {l.label}
@@ -34,30 +87,56 @@ const social = [
               </li>
             ))
           }
+          <li>
+            <button type="button" class="link-btn" data-open-booking aria-haspopup="dialog">Book an appointment</button>
+          </li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="f-area">
+        <h2 id="f-area">Service area</h2>
+        <ul role="list">
+          <li><span class="strong">The Villages, FL</span></li>
+          <li><span>Sumter, Lake &amp; Marion counties</span></li>
+          {
+            footerAreas.map((a) => (
+              <li>
+                <span>{a}</span>
+              </li>
+            ))
+          }
+          <li>
+            <a href="/#service-area">Service area map <span aria-hidden="true">→</span></a>
+          </li>
         </ul>
       </nav>
     </div>
-    <div class="social">
-      <span class="social-label">Find us on</span>
-      <ul role="list">
+
+    <div class="extras">
+      <AskAi />
+      <p class="legal">
+        THE VILLAGES® is a registered trademark of Holding Company of The Villages, Inc. {site.name} is not affiliated with, or sponsored by,
+        Holding Company of The Villages, Inc. or its affiliated entities.
+      </p>
+    </div>
+
+    <div class="bottom">
+      <p>© {year} {site.name}, part of {site.parent}. All rights reserved.</p>
+      <ul class="pay" role="list" aria-label="Payment accepted">
+        {payments.map((p) => <li>{p}</li>)}
+      </ul>
+      <ul class="legal-links" role="list">
         {
-          social.map((l) => (
+          legalNav.map((l) => (
             <li>
-              <a href={l.href} target="_blank" rel="noopener">
+              <a href={l.href} aria-current={isCurrent(l.href, pathname) ? 'page' : undefined}>
                 {l.label}
-                <span class="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
           ))
         }
       </ul>
     </div>
-    <AskAi />
-    <p class="legal">
-      THE VILLAGES® is a registered trademark of Holding Company of The Villages, Inc. {site.name} is not affiliated with, or sponsored by,
-      Holding Company of The Villages, Inc. or its affiliated entities.
-    </p>
-    <p class="legal">© {year} {site.name}, part of {site.parent}</p>
   </div>
 </footer>
 
@@ -65,70 +144,134 @@ const social = [
   .footer {
     background: var(--ink-2);
     color: var(--aqua-pale);
-    padding: 40px 0;
+    padding: 64px 0 28px;
     font-size: 1rem;
   }
 
-  .inner {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-  }
-
-  a {
+  a,
+  .link-btn {
     color: var(--white);
   }
 
-  nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 18px;
+  .cols {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 0.8fr 0.9fr;
+    gap: 40px;
+  }
+
+  h2 {
+    margin-bottom: 14px;
+    color: var(--white);
+    font-size: 1.0625rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  nav ul,
+  .contact,
+  .social,
+  .pay,
+  .legal-links {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  nav a {
+  nav li a,
+  nav li span,
+  .link-btn {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: 40px;
+    line-height: 1.35;
+  }
+
+  nav a {
+    color: #d8e6eb;
+    text-decoration: none;
+  }
+
+  nav a:hover,
+  .link-btn:hover {
+    color: var(--white);
+    text-decoration: underline;
   }
 
   nav a[aria-current='page'] {
+    color: var(--white);
     font-weight: 700;
-    text-decoration-thickness: 3px;
+  }
+
+  nav span {
+    color: #d8e6eb;
+  }
+
+  nav .strong {
+    color: var(--white);
+    font-weight: 700;
+  }
+
+  .link-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--cyan);
+    font: 700 1rem/1.35 var(--font-body);
+    cursor: pointer;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .logo-link {
+    align-self: flex-start;
+    margin-bottom: 4px;
+  }
+
+  .tagline {
+    max-width: 30ch;
+    line-height: 1.55;
+  }
+
+  .kicker {
+    margin-top: 6px;
+    color: var(--cyan);
+    font: 800 0.95rem/1.2 var(--font-head);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .contact a,
+  .hours {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .contact a:hover {
+    text-decoration: underline;
   }
 
   .social {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 14px;
-  }
-
-  .social ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    gap: 8px;
+    margin-top: 4px;
   }
 
   .social a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding: 0 18px;
-    border: 2px solid var(--white);
+    padding: 0 16px;
+    border: 2px solid rgb(255 255 255 / 0.7);
     border-radius: 999px;
     font-weight: 700;
     text-decoration: none;
@@ -138,8 +281,72 @@ const social = [
     background: rgb(255 255 255 / 0.12);
   }
 
+  .extras {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 44px;
+    padding-top: 28px;
+    border-top: 1px solid rgb(255 255 255 / 0.18);
+  }
+
   .legal {
     color: #c9d6dc;
+  }
+
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 24px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgb(255 255 255 / 0.18);
+    color: #c9d6dc;
+  }
+
+  .pay {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pay li {
+    padding: 4px 12px;
+    border: 1px solid rgb(255 255 255 / 0.4);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: var(--white);
+  }
+
+  .legal-links {
+    display: flex;
+    gap: 18px;
+  }
+
+  .legal-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  @media (max-width: 960px) {
+    .cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    .bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
   @media (max-width: 700px) {
