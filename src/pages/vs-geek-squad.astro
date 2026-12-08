@@ -1,0 +1,333 @@
+---
+// Comparison landing page: Easy Does IT vs. Geek Squad.
+// Hero → side-by-side table (with the At Your Home / By Phone & Internet switch) →
+// testimonials → the usual navy booking band.
+//
+// Keep every Geek Squad claim factual and sourced (see the note under the table).
+// Re-check their prices and policies from time to time and update `rows` below.
+import InnerPage from '../layouts/InnerPage.astro';
+import Wave from '../components/Wave.astro';
+import Icon from '../components/Icon.astro';
+import Testimonials from '../components/Testimonials.astro';
+import { site, plans } from '../data/site';
+
+const { home, remote } = plans;
+
+type Side = { main: string; sub: string };
+type Row = { label: string; us: Side; them: Side; plan?: 'home' | 'remote' };
+
+const rows: Row[] = [
+  {
+    plan: 'home',
+    label: 'What a visit costs',
+    us: { main: `$${home.first} first hour, then $${home.extra} an hour`, sub: 'No trip charge anywhere in The Villages' },
+    them: { main: 'Priced job by job', sub: 'In-home services listed from $99.99 to $249.99 each, plus parts' }
+  },
+  {
+    plan: 'remote',
+    label: 'What remote help costs',
+    us: { main: `$${remote.first} first hour, then $${remote.extra} an hour`, sub: 'Pay only for the time you use' },
+    them: { main: 'Priced job by job', sub: 'Or bundled into a $199.99-a-year membership' }
+  },
+  {
+    label: 'Yearly membership',
+    us: { main: 'Never', sub: 'No subscription, no auto-renewal' },
+    them: { main: '$199.99 a year', sub: 'My Best Buy Total, renews automatically' }
+  },
+  {
+    label: 'Who comes to your home',
+    us: { main: `${site.ownerName}, the owner, every time`, sub: 'You will know his face before he knocks' },
+    them: { main: 'Whoever is scheduled', sub: 'A different agent can show up each visit' }
+  },
+  {
+    label: 'Booking a visit',
+    us: { main: `One local number, answered by ${site.ownerName}`, sub: 'Same-day response to your call' },
+    them: { main: 'A national 1-800 line', sub: 'Customers report long holds and repeat calls to get booked' }
+  },
+  {
+    label: 'Calling back later',
+    us: { main: `Existing customers can call ${site.ownerName} any time`, sub: 'He already knows your setup' },
+    them: { main: 'Start over with the support line', sub: 'Explain your setup again to a new agent' }
+  },
+  {
+    label: 'Parts',
+    us: { main: 'You see the price before anything is ordered', sub: 'You approve it first' },
+    them: { main: 'Parts charged in full', sub: 'Even the member discount covers labor only' }
+  },
+  {
+    label: 'Sales pressure',
+    us: { main: 'Nothing to sell you', sub: 'No quotas, no add-ons, just the fix' },
+    them: { main: 'Part of a big-box store', sub: 'Selling devices, plans and memberships' }
+  },
+  {
+    label: 'AppleCare+ and warranties',
+    us: { main: 'Help using the coverage you already have', sub: 'No extra plan to buy' },
+    them: { main: 'Coverage sold as add-on plans', sub: 'Protection plans and AppleCare+ through Best Buy' }
+  },
+  {
+    label: 'Scam safety',
+    us: { main: 'One local number and a face you have met', sub: 'Easy to tell the real call from a fake one' },
+    them: { main: 'The most impersonated brand', sub: 'About 52,000 fake Best Buy/Geek Squad scam reports to the FTC in 2023' }
+  }
+];
+---
+
+<InnerPage
+  title="Easy Does IT vs. Geek Squad | Computer Help in The Villages, FL"
+  description={`Compare Easy Does IT with Geek Squad: $${home.first} first hour in your home with no trip charge, no membership, and the same local technician every time. Serving The Villages, FL.`}
+  name="Easy Does IT vs. Geek Squad"
+  heading="Skip the service counter. Get a neighbor who knows your setup."
+  intro="Same computer, Wi-Fi and printer help, without the store trip, the membership or a different agent every time."
+  below="var(--teal)"
+>
+  <Fragment slot="hero">
+    <div class="hero-actions">
+      <button type="button" class="btn btn--ink" data-open-booking aria-haspopup="dialog">
+        <Icon name="calendar" size={20} strokeWidth={2} />
+        Book appointment
+      </button>
+      {
+        site.phone && site.phoneE164 ? (
+          <a class="btn btn--outline" href={`tel:${site.phoneE164}`}>Call {site.phone}</a>
+        ) : (
+          <a class="btn btn--outline" href={`mailto:${site.email}`}>Email us</a>
+        )
+      }
+    </div>
+  </Fragment>
+
+  <section class="compare section" aria-labelledby="compare-title" data-compare>
+    <div class="wrap inner">
+      <h2 id="compare-title">See how we stack up</h2>
+
+      <div class="switch" role="group" aria-label="Choose a service">
+        <button type="button" aria-pressed="true" data-plan="home">{home.toggleLabel}</button>
+        <button type="button" aria-pressed="false" data-plan="remote">{remote.toggleLabel}</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Easy Does IT compared with Geek Squad</caption>
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col" class="us-head">{site.name}</th>
+              <th scope="col">Geek Squad</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rows.map((r) => (
+                <tr data-row-plan={r.plan} hidden={r.plan === 'remote'}>
+                  <th scope="row">{r.label}</th>
+                  <td class="us">
+                    <span class="mark mark--yes" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="24" height="24">
+                        <circle cx="12" cy="12" r="11" fill="var(--ink)" />
+                        <path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="var(--cyan)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <span class="text">
+                      <strong>{r.us.main}</strong>
+                      <span class="sub">{r.us.sub}</span>
+                    </span>
+                  </td>
+                  <td class="them">
+                    <span class="mark" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="24" height="24">
+                        <circle cx="12" cy="12" r="10" fill="none" stroke="#8d9aa1" stroke-width="2" />
+                        <path d="M8 12h8" stroke="#8d9aa1" stroke-width="2.4" stroke-linecap="round" />
+                      </svg>
+                    </span>
+                    <span class="text">
+                      <span class="them-main">{r.them.main}</span>
+                      <span class="sub">{r.them.sub}</span>
+                    </span>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <p class="source">
+        Geek Squad details from bestbuy.com, HomeGuide price research, FTC impersonation reports and published customer reviews, December
+        2026. Their prices and policies can change. Geek Squad® and Best Buy® are registered trademarks of Best Buy. {site.name} is an
+        independent business and is not affiliated with, or endorsed by, Best Buy or Geek Squad.
+      </p>
+    </div>
+    <Wave position="bottom" fill="var(--ink)" />
+  </section>
+
+  <Testimonials />
+</InnerPage>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-compare]');
+  if (root) {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-plan]');
+    const rows = root.querySelectorAll<HTMLTableRowElement>('[data-row-plan]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const plan = btn.dataset.plan;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        rows.forEach((r) => (r.hidden = r.dataset.rowPlan !== plan));
+      });
+    });
+  }
+</script>
+
+<style>
+  h2 {
+    font-size: var(--fs-h2);
+    text-align: center;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .compare {
+    background: var(--teal);
+    padding: 40px 0 calc(var(--wave-h) + 72px);
+  }
+
+  .inner {
+    max-width: 1040px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+  }
+
+  /* Same switch as the home page price card */
+  .switch {
+    display: flex;
+    gap: 6px;
+    padding: 6px;
+    background: var(--aqua-pale);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+  }
+
+  .switch button {
+    min-height: 48px;
+    padding: 8px 20px;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--ink);
+    font: 700 1.0625rem/1.2 var(--font-body);
+    cursor: pointer;
+  }
+
+  .switch button[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
+  }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-lg);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+  }
+
+  th,
+  td {
+    padding: 16px 20px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  tbody tr + tr > * {
+    border-top: 2px solid var(--aqua-pale);
+  }
+
+  thead th,
+  thead td {
+    background: var(--ink-2);
+    color: var(--white);
+    font: 800 1.25rem/1.3 var(--font-head);
+  }
+
+  thead .us-head {
+    background: var(--ink);
+  }
+
+  tbody th {
+    width: 24%;
+    font-weight: 700;
+  }
+
+  td {
+    width: 38%;
+  }
+
+  td.us {
+    background: var(--aqua-pale);
+  }
+
+  .mark {
+    float: left;
+    margin: 1px 10px 0 0;
+    line-height: 0;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .them-main {
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+
+  .sub {
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
+  td.us .sub {
+    color: var(--ink-soft);
+  }
+
+  .source {
+    max-width: 780px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  @media (max-width: 560px) {
+    th,
+    td {
+      padding: 12px 10px;
+    }
+
+    table {
+      font-size: 1rem;
+    }
+
+    .switch button {
+      padding: 8px 12px;
+    }
+  }
+</style>
