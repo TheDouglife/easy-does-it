@@ -4,6 +4,7 @@
 // previews it; clicking it (or a legend button) selects it and updates the panel.
 // Without JavaScript the "All of The Villages" panel shows.
 import Icon from './Icon.astro';
+import Wave from './Wave.astro';
 import {
   areaInfo,
   counties,
@@ -19,8 +20,10 @@ import {
 
 interface Props {
   background?: string;
+  /** Draw a curve at the bottom into the next section's colour. */
+  waveBelow?: string;
 }
-const { background = 'var(--paper)' } = Astro.props;
+const { background = 'var(--paper)', waveBelow } = Astro.props;
 
 const m = makeProjection(1000);
 const countyKeys = Object.keys(counties) as CountyKey[];
@@ -29,7 +32,7 @@ const label = m.project([-82.2, 28.925]);
 const villagesEdge = m.project([-82.07, 28.925]);
 ---
 
-<section class="area section" id="service-area" aria-labelledby="area-title" style={`background:${background}`}>
+<section class="area section" id="service-area" aria-labelledby="area-title" style={`background:${background}${waveBelow ? ';padding-bottom:calc(var(--wave-h) + 72px)' : ''}`}>
   <div class="wrap">
     <header class="head">
       <p class="eyebrow">Proudly serving The Villages</p>
@@ -140,6 +143,7 @@ const villagesEdge = m.project([-82.07, 28.925]);
       }
     </div>
   </div>
+  {waveBelow && <Wave position="bottom" fill={waveBelow} />}
 </section>
 
 <script>
