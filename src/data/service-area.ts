@@ -30,7 +30,7 @@ export const footerAreas = ['Spanish Springs', 'Lake Sumter Landing', 'Brownwood
 export const areaInfo: Record<AreaKey, { title: string; text: string; places: string[]; zips: string[]; color: string }> = {
   villages: {
     title: 'All of The Villages',
-    text: 'In-home visits with no trip charge anywhere in The Villages, in all three counties. Phone & internet help works from any home in the community.',
+    text: 'In-home visits with no trip charge anywhere in The Villages, in all three counties. Phone & internet help is available too, with no visit needed.',
     places: ['Every village and neighborhood'],
     zips: [...villagesZips],
     color: 'var(--ink)'
