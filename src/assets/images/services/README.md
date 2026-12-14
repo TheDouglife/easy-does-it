@@ -1,8 +1,9 @@
 # Service page header art
 
-Each service page (`/services/<id>/`) shows a framed illustration in its header.
-Drop a JPG named after the service id in this folder and the page uses it automatically,
-for the header and as the page's social sharing image. No code changes needed.
+Service page headers are a drawn, animated desk scene (src/components/ServiceHero.astro),
+so they need no image. An illustration here is used as the page's **social sharing image**
+(what shows when the page is shared on Facebook, Nextdoor or in a text). Drop a JPG named
+after the service id in this folder and the page uses it automatically.
 
 | File | Page | Now showing |
 | --- | --- | --- |
@@ -17,8 +18,7 @@ for the header and as the page's social sharing image. No code changes needed.
 | `phones-tablets.jpg` | Phones and tablets | icon placeholder |
 | `smart-devices.jpg` | Smart device installation | icon placeholder |
 
-**Size:** 4:3, about 1600 × 1200. The frame crops to 4:3, and the problem pop-ups sit over
-the corners and edges, so keep the people and the main device in the middle 70%.
+**Size:** 1200 × 630 or larger at that shape (1.91:1), people and device in the middle.
 
 ## Gemini prompts
 
@@ -35,8 +35,8 @@ style block, then add the scene.
 > and cheerful, never frail or confused. Setting: a bright, tidy, fictional Central Florida home:
 > tile floors, ceiling fan, sliding glass doors to a lanai, golf course or pond visible outside,
 > perhaps a golf cart or pickleball paddles. No beaches. No text, signs, logos or brand names
-> anywhere, and no recognizable real buildings, town squares or landmarks. 4:3 landscape,
-> 1600 × 1200, main subjects in the centre, plain areas near the corners.
+> anywhere, and no recognizable real buildings, town squares or landmarks. wide landscape,
+> 1200 × 630, main subjects in the centre.
 
 **computer-repair.jpg**
 > The technician sits at a home-office desk beside a resident, pointing at a desktop computer
