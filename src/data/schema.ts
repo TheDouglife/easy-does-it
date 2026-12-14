@@ -35,7 +35,7 @@ export function businessSchema(siteUrl: URL, logoUrl: string, imageUrl: string) 
     priceRange: '$$',
     paymentAccepted: 'Cash, Credit Card, Debit Card, Contactless',
     areaServed: areaServedNodes(),
-    founder: { '@type': 'Person', name: site.ownerName },
+    founder: personRef(siteUrl),
     knowsAbout: services.map((s) => s.title),
     parentOrganization: { '@type': 'Organization', name: site.parent },
     openingHoursSpecification: [
@@ -94,7 +94,7 @@ export function breadcrumbSchema(siteUrl: URL, pageName: string, pageUrl: string
 /** BlogPosting for a single article. */
 export function blogPostingSchema(
   siteUrl: URL,
-  post: { title: string; description: string; url: string; published: Date; updated?: Date; image?: string; category: string }
+  post: { title: string; description: string; url: string; published: Date; updated?: Date; image?: string; category: string; about?: string[] }
 ) {
   return {
     '@context': 'https://schema.org',
@@ -108,7 +108,8 @@ export function blogPostingSchema(
     ...(post.image ? { image: post.image } : {}),
     articleSection: post.category,
     inLanguage: 'en-US',
-    author: { '@type': 'Person', name: site.ownerName, url: new URL('/about/', siteUrl).href },
+    author: personRef(siteUrl),
+    ...(post.about?.length ? { about: post.about.map((u) => ({ '@type': 'Service', url: u, '@id': `${u}#service` })) } : {}),
     publisher: { '@id': `${siteUrl.href}#business` },
     isPartOf: { '@id': `${siteUrl.href}#website` }
   };
@@ -140,7 +141,7 @@ export function webSiteSchema(siteUrl: URL) {
 }
 
 /** WebPage (or AboutPage, ContactPage…) tied to the site and the business. */
-export function webPageSchema(siteUrl: URL, pageUrl: string, type: string, name: string, description: string) {
+export function webPageSchema(siteUrl: URL, pageUrl: string, type: string, name: string, description: string, mainEntityId?: string) {
   return {
     '@context': 'https://schema.org',
     '@type': type,
@@ -150,7 +151,21 @@ export function webPageSchema(siteUrl: URL, pageUrl: string, type: string, name:
     description,
     inLanguage: 'en-US',
     isPartOf: { '@id': `${siteUrl.href}#website` },
-    about: { '@id': `${siteUrl.href}#business` }
+    about: { '@id': `${siteUrl.href}#business` },
+    ...(mainEntityId ? { mainEntity: { '@id': mainEntityId } } : {})
+  };
+}
+
+/** The owner, as one Person node referenced everywhere (business founder, blog author, About page). */
+export function personRef(siteUrl: URL) {
+  return {
+    '@type': 'Person',
+    '@id': `${siteUrl.href}#owner`,
+    name: site.ownerName,
+    jobTitle: 'Owner and technician',
+    url: new URL('/about/', siteUrl).href,
+    worksFor: { '@id': `${siteUrl.href}#business` },
+    knowsAbout: ['Computer repair', 'Wi-Fi and home networks', 'Virus and scam protection', 'Smart TVs and streaming', 'iPhone, iPad and Android']
   };
 }
 

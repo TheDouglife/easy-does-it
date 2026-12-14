@@ -9,6 +9,8 @@ import Icon from '../../components/Icon.astro';
 import { site } from '../../data/site';
 import { getPosts, postUrl, readingMinutes, formatDate, type Post } from '../../data/blog';
 import { blogPostingSchema } from '../../data/schema';
+import { services as allServices } from '../../data/services';
+import { servicePath } from '../../data/service-pages';
 import authorImg from '../../assets/images/owner-full-body.png';
 
 export async function getStaticPaths() {
@@ -22,7 +24,8 @@ interface Props {
 }
 
 const { post, all } = Astro.props;
-const { title, description, date, updated, category, image, imageAlt, seoTitle } = post.data;
+const { title, description, date, updated, category, image, imageAlt, seoTitle, services: serviceIds } = post.data;
+const relatedServices = serviceIds.map((id) => allServices.find((s) => s.id === id)).filter((s) => s !== undefined);
 const { Content, headings } = await render(post);
 
 const siteUrl = Astro.site ?? new URL('https://easydoesitfast.com');
@@ -58,7 +61,8 @@ const fullTitle = seoTitle ?? `${title} | ${site.name}`;
       published: date,
       updated,
       image: cover ? new URL(cover.src, siteUrl).href : undefined,
-      category
+      category,
+      about: relatedServices.map((s) => new URL(servicePath(s.id), Astro.site ?? 'https://easydoesitfast.com').href)
     })
   ]}
 >
@@ -111,6 +115,19 @@ const fullTitle = seoTitle ?? `${title} | ${site.name}`;
         <aside class="help" aria-labelledby="help-title">
           <h2 id="help-title">Need a hand with this?</h2>
           <p>We can sort it out in your home in {site.area}, or by phone and internet while you watch.</p>
+          {
+            relatedServices.length > 0 && (
+              <ul class="help-services" role="list">
+                {relatedServices.map((s) => (
+                  <li>
+                    <a href={servicePath(s.id)}>
+                      <Icon name={s.icon} size={20} /> {s.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
           <div class="help-actions">
             <button type="button" class="btn btn--ink" data-open-booking aria-haspopup="dialog">
               <Icon name="calendar" size={20} strokeWidth={2} />
@@ -352,6 +369,29 @@ const fullTitle = seoTitle ?? `${title} | ${site.name}`;
 
   .help h2 {
     font-size: 1.5rem;
+  }
+
+  .help-services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .help-services a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 14px;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
   }
 
   .help-actions {

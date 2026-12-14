@@ -5,6 +5,7 @@ date: 2026-12-06
 category: "Safety & scams"
 image: "../../assets/images/safe-online-night-deck.jpg"
 imageAlt: "A couple relax on their deck at night inside a digital shield as a scam email bounces off it"
+services: ['virus-removal', 'email-accounts']
 draft: false
 ---
 

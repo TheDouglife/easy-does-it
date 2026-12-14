@@ -2,6 +2,31 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { plans, helpWithLine } from '../data/site';
+import { servicePath } from '../data/service-pages';
+
+// The "We help with…" line, with each service linked to its page.
+const helpLinks: [string, string][] = [
+  ['computer and laptop repair', servicePath('computer-repair')],
+  ['virus and malware removal', servicePath('virus-removal')],
+  ['new computer setup', servicePath('new-computer')],
+  ['printer setup', servicePath('printers')],
+  ['Wi-Fi and router problems', servicePath('wifi')],
+  ['smart TV and streaming setup', servicePath('tv-streaming')],
+  ['email and accounts', servicePath('email-accounts')],
+  ['phones and tablets', servicePath('phones-tablets')],
+  ['The Villages, Florida', '/service-area/']
+];
+const helpParts: { text: string; href?: string }[] = [];
+{
+  let rest = helpWithLine;
+  for (const [phrase, href] of helpLinks) {
+    const i = rest.indexOf(phrase);
+    if (i < 0) continue;
+    helpParts.push({ text: rest.slice(0, i) }, { text: phrase, href });
+    rest = rest.slice(i + phrase.length);
+  }
+  helpParts.push({ text: rest });
+}
 import inHomeImg from '../assets/images/service-in-home-help.png';
 import remoteImg from '../assets/images/service-phone-internet-help.png';
 
@@ -59,11 +84,17 @@ const cards = [
       }
     </div>
 
-    <p class="help-with">{helpWithLine}</p>
+    <p class="help-with">{helpParts.map((p) => (p.href ? <a href={p.href}>{p.text}</a> : p.text))}</p>
   </div>
 </section>
 
 <style>
+  .help-with a {
+    color: inherit;
+    font-weight: 700;
+    text-underline-offset: 3px;
+  }
+
   .services {
     background: var(--sand);
     padding: 72px 0 32px;

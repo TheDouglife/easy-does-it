@@ -82,9 +82,17 @@ const steps = [
   }
 ] as const;
 
+// Turn [label](/path/) in content strings into links.
+const linkParts = (t: string) =>
+  t.split(/(\[[^\]]+\]\([^)]+\))/).map((part) => {
+    const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    return m ? { label: m[1], href: m[2] } : { text: part };
+  });
+const plain = (t: string) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+
 const ld = [
   serviceSchema(siteUrl, pageUrl, s, { ...page, image: ogImage?.url }, relatedLinks),
-  faqListSchema(pageUrl, page.faqs)
+  faqListSchema(pageUrl, page.faqs.map((f) => ({ q: f.q, a: plain(f.a) })))
 ];
 ---
 
@@ -97,6 +105,7 @@ const ld = [
   parent={{ name: 'Services', href: '/services/' }}
   jsonLd={ld}
   ogImage={ogImage}
+  mainEntityId={`${pageUrl}#service`}
 >
   <ServiceHero
     slot="top"
@@ -127,7 +136,9 @@ const ld = [
                     </span>
                     {c.problem}
                   </h3>
-                  <p>{c.text}</p>
+                  <p>
+                    {linkParts(c.text).map((p) => ('href' in p ? <a href={p.href}>{p.label}</a> : p.text))}
+                  </p>
                 </li>
               ))}
             </ul>
@@ -352,7 +363,7 @@ const ld = [
           page.faqs.map((f) => (
             <details>
               <summary>{f.q}</summary>
-              <p>{f.a}</p>
+              <p>{linkParts(f.a).map((p) => ('href' in p ? <a href={p.href}>{p.label}</a> : p.text))}</p>
             </details>
           ))
         }
@@ -500,6 +511,12 @@ const ld = [
   .cause p {
     color: var(--ink-soft);
     line-height: 1.6;
+  }
+
+  .cause a,
+  details p a {
+    color: var(--ink);
+    font-weight: 700;
   }
 
   /* Repair or replace / before your visit */

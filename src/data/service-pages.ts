@@ -200,11 +200,11 @@ export const servicePages: Record<string, ServicePage> = {
     causes: [
       {
         problem: "Takes forever to start",
-        text: "Usually too many programs launching when the computer starts, a nearly full drive, or an older hard drive. We check what starts with the computer and how healthy the drive is.",
+        text: "Usually too many programs launching when the computer starts, a nearly full drive, or an older hard drive that may need [repair or replacing](/services/computer-repair/). We check what starts with the computer and how healthy the drive is.",
       },
       {
         problem: "Programs slow to open",
-        text: "Often not enough memory for everything that is running, or something working away in the background, sometimes unwanted software. We look at what is using the computer’s memory and processor.",
+        text: "Often not enough memory for everything that is running, or something working away in the background, sometimes [unwanted software](/services/virus-removal/). We look at what is using the computer’s memory and processor.",
       },
       {
         problem: "Storage almost full",
@@ -309,7 +309,7 @@ export const servicePages: Record<string, ServicePage> = {
       },
       {
         problem: "“Call this number now”",
-        text: "This is a tech-support scam. If you called, or let someone connect to your computer, tell us. We check what they installed, remove it, and help you secure your accounts.",
+        text: "This is a tech-support scam. If you called, or let someone connect to your computer, tell us. We check what they installed, remove it, and help you [secure your accounts](/services/email-accounts/).",
       },
     ],
     decide: {
@@ -402,7 +402,7 @@ export const servicePages: Record<string, ServicePage> = {
       },
       {
         problem: "Photos on the old one",
-        text: "Photos and documents can be copied across directly, or from a backup or cloud account. We work out the best way for your two computers and check everything arrived.",
+        text: "Photos and documents can be copied across directly, or from a backup or cloud account. Moving to a new phone too? We [do phones as well](/services/phones-tablets/). We work out the best way for your two computers and check everything arrived.",
       },
       {
         problem: "Which programs do I need?",
@@ -410,7 +410,7 @@ export const servicePages: Record<string, ServicePage> = {
       },
       {
         problem: "Printer won’t connect",
-        text: "New computers often need the printer’s own software or settings to print and scan. We connect it and print a test page.",
+        text: "New computers often need the printer’s own software or settings to print and scan. We [connect it](/services/printers/) and print a test page.",
       },
     ],
     decide: {
@@ -585,7 +585,7 @@ export const servicePages: Record<string, ServicePage> = {
     causes: [
       {
         problem: "Printer says “offline”",
-        text: "Usually the printer has lost its Wi-Fi connection, often after a new router or a power cut, or the computer is sending to an old copy of the printer. We reconnect it and tidy up the duplicates.",
+        text: "Usually the printer has lost its [Wi-Fi connection](/services/wifi/), often after a new router or a power cut, or the computer is sending to an old copy of the printer. We reconnect it and tidy up the duplicates.",
       },
       {
         problem: "Won’t print from my iPad",
@@ -776,7 +776,7 @@ export const servicePages: Record<string, ServicePage> = {
       },
       {
         problem: "What’s this code for?",
-        text: "A code sent by text is usually two-step sign-in doing its job. If you didn’t ask for it, someone may have your password: never share the code with anyone, and change that password.",
+        text: "A code sent by text is usually two-step sign-in doing its job. If you didn’t ask for it, someone may have your password: never share the code with anyone, change that password, and read [how to spot a scam](/blog/how-to-spot-a-tech-support-scam/).",
       },
     ],
     decide: {
@@ -862,7 +862,7 @@ export const servicePages: Record<string, ServicePage> = {
       },
       {
         problem: "Email not on my phone",
-        text: "We add your email account to the phone’s mail app and check that sending and receiving both work.",
+        text: "We add your [email account](/services/email-accounts/) to the phone’s mail app and check that sending and receiving both work.",
       },
       {
         problem: "Photos not backed up",
@@ -945,7 +945,7 @@ export const servicePages: Record<string, ServicePage> = {
       },
       {
         problem: "Camera keeps going offline",
-        text: "Usually weak Wi-Fi where the camera is, or a battery that needs charging. We test the signal and fix it, sometimes with a mesh Wi-Fi unit.",
+        text: "Usually weak Wi-Fi where the camera is, or a battery that needs charging. We test the signal and fix it, sometimes with a [mesh Wi-Fi unit](/services/wifi/).",
       },
       {
         problem: "App won’t connect",

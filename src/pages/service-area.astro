@@ -13,6 +13,8 @@ import { site, plans } from '../data/site';
 import { villagesZips } from '../data/service-area';
 import { faqs } from '../data/faqs';
 import { faqListSchema } from '../data/schema';
+import { services } from '../data/services';
+import { servicePath } from '../data/service-pages';
 
 const siteUrl = Astro.site ?? new URL('https://easydoesitfast.com');
 const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
@@ -103,8 +105,14 @@ const localFaqs = [
           ))
         }
       </ol>
+      <h3 class="svc-head">What we help with on a house call</h3>
+      <ul class="svc-links" role="list">
+        {services.map((s) => (
+          <li><a href={servicePath(s.id)}>{s.title}</a></li>
+        ))}
+      </ul>
       <p class="more">
-        See <a href="/services/">everything we help with</a>, or read our <a href="/terms/">terms of service</a>.
+        See <a href="/services/">all services and prices</a>, or read our <a href="/terms/">terms of service</a>.
       </p>
     </div>
     <Wave position="bottom" fill="var(--aqua-pale)" />
@@ -144,6 +152,37 @@ const localFaqs = [
   .more a {
     color: var(--ink);
     font-weight: 700;
+  }
+
+  .svc-head {
+    margin-top: 8px;
+    font-size: 1.3rem;
+  }
+
+  .svc-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0 18px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .svc-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 14px;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .svc-links a:hover {
+    background: var(--yellow);
   }
 
   .visit {

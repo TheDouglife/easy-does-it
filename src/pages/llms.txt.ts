@@ -50,6 +50,7 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     '',
     `- [Home](${url('/')}): overview, prices and how it works`,
     `- [Services and prices](${url('/services/')}): every service in detail, price comparison and how a visit works`,
+    `- [Full text for AI assistants](${url('/llms-full.txt')}): every service page in detail: common problems and causes, what we check, checklists and questions`,
     `- [Service area](${url('/service-area/')}): every village across Sumter, Lake and Marion counties, ZIP codes, how a house call works`,
     `- [About](${url('/about/')}): who ${site.ownerName} is and what to expect`,
     `- [FAQs](${url('/faq/')}): common questions about prices, visits, remote help and safety`,

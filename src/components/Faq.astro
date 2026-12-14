@@ -21,7 +21,15 @@ const { title = 'Ask us anything', waveBelow } = Astro.props;
         faqs.map((f, i) => (
           <details open={i === 0}>
             <summary>{f.q}</summary>
-            <p>{f.a}</p>
+            <p>
+              {f.a}
+              {f.more && (
+                <>
+                  {' '}
+                  <a class="more-link" href={f.more.href}>{f.more.label} →</a>
+                </>
+              )}
+            </p>
           </details>
         ))
       }
@@ -32,6 +40,12 @@ const { title = 'Ask us anything', waveBelow } = Astro.props;
 </section>
 
 <style>
+  .more-link {
+    color: var(--ink);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
   .faq {
     background: var(--faq-bg);
     padding: 88px 0 72px;

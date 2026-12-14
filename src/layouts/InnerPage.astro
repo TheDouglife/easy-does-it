@@ -38,6 +38,8 @@ interface Props {
   article?: { published: Date; updated?: Date; section?: string };
   /** schema.org page type, e.g. 'AboutPage', 'ContactPage'. false to leave it out. */
   pageType?: string | false;
+  /** @id of the page's main thing (e.g. a Service), linked from the WebPage node. */
+  mainEntityId?: string;
   /** Extra structured data; the breadcrumb is added automatically. */
   jsonLd?: object[];
   /** Show the navy "Book appointment" band at the end. Default true. */
@@ -56,6 +58,7 @@ const {
   intro,
   below = 'var(--sand)',
   pageType = 'WebPage',
+  mainEntityId,
   parent,
   article,
   jsonLd = [],
@@ -66,7 +69,7 @@ const customHero = Astro.slots.has('top');
 const siteUrl = Astro.site ?? new URL('https://easydoesitfast.com');
 const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
 const ld = [
-  ...(pageType ? [webPageSchema(siteUrl, pageUrl, pageType, title, description)] : []),
+  ...(pageType ? [webPageSchema(siteUrl, pageUrl, pageType, title, description, mainEntityId)] : []),
   breadcrumbSchema(siteUrl, name, pageUrl, parent ? { name: parent.name, url: new URL(parent.href, siteUrl).href } : undefined),
   ...jsonLd
 ];

@@ -24,6 +24,8 @@ const blog = defineCollection({
       imageAlt: z.string().optional(),
       /** Optional browser-tab/Google title if it should differ from the headline. */
       seoTitle: z.string().optional(),
+      /** Service pages this post is about, by id (e.g. ['virus-removal', 'email-accounts']). Linked at the end of the post. */
+      services: z.array(z.string()).default([]),
       /** Drafts are only visible while running `npm run dev`. */
       draft: z.boolean().default(false)
     })

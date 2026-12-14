@@ -14,6 +14,7 @@ date: 2027-01-05
 category: "Tips"            # one of: Safety & scams, Computers, Wi-Fi & internet, Phones & tablets, TV & streaming, Tips
 # image: "../../assets/images/in-home-wifi-setup.jpg"   # optional picture at the top
 # imageAlt: "Describe the picture for someone who can't see it"
+# services: ['wifi']   # optional: service pages this post is about (ids from src/data/services.ts)
 # seoTitle: "Optional different title for the browser tab and Google"
 draft: true
 ---
