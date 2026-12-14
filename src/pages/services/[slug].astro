@@ -204,11 +204,11 @@ const ld = [
 
   {
     (page.decide || page.prepare) && (
-      <section class="decide section" aria-label="Repair or replace, and getting ready">
+      <section class="decide section" aria-label={page.decide?.title ?? 'Before your visit'}>
         <div class="wrap decide-grid">
           {page.decide && (
             <div class="decide-card">
-              <h2 id="decide-title">Repair or replace?</h2>
+              <h2 id="decide-title">{page.decide.title ?? 'Repair or replace?'}</h2>
               <p>{page.decide.intro}</p>
               <ol class="decide-list">
                 {page.decide.questions.map((q) => (
@@ -216,7 +216,7 @@ const ld = [
                 ))}
               </ol>
               <p>
-                {page.decide.outro} <a href={servicePath('new-computer')}>About new computer setup</a>
+                {page.decide.outro} {page.decide.link && <a href={page.decide.link.href}>{page.decide.link.label}</a>}
               </p>
             </div>
           )}
