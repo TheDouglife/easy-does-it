@@ -34,11 +34,7 @@ export function businessSchema(siteUrl: URL, logoUrl: string, imageUrl: string) 
     ...(site.phoneE164 ? { telephone: site.phoneE164 } : {}),
     priceRange: '$$',
     paymentAccepted: 'Cash, Credit Card, Debit Card, Contactless',
-    areaServed: {
-      '@type': 'City',
-      name: 'The Villages',
-      containedInPlace: { '@type': 'State', name: 'Florida' }
-    },
+    areaServed: areaServedNodes(),
     founder: { '@type': 'Person', name: site.ownerName },
     knowsAbout: services.map((s) => s.title),
     parentOrganization: { '@type': 'Organization', name: site.parent },
@@ -76,7 +72,7 @@ export function servicesSchema(siteUrl: URL, pageUrl: string) {
             '@type': 'Service',
             name: s.title,
             description: s.summary,
-            url: `${pageUrl}#${s.id}`,
+            url: new URL(`/services/${s.id}/`, siteUrl).href,
             areaServed: site.area
           }
         }))
@@ -155,5 +151,129 @@ export function webPageSchema(siteUrl: URL, pageUrl: string, type: string, name:
     inLanguage: 'en-US',
     isPartOf: { '@id': `${siteUrl.href}#website` },
     about: { '@id': `${siteUrl.href}#business` }
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Service pages and the location page.
+
+/** Where the business works, in schema.org terms: The Villages and the three counties it spans. */
+export function areaServedNodes() {
+  return [
+    {
+      '@type': 'City',
+      name: 'The Villages',
+      containedInPlace: { '@type': 'State', name: 'Florida' },
+      geo: { '@type': 'GeoCoordinates', latitude: 28.93, longitude: -81.99 }
+    },
+    { '@type': 'AdministrativeArea', name: 'Sumter County, Florida' },
+    { '@type': 'AdministrativeArea', name: 'Lake County, Florida' },
+    { '@type': 'AdministrativeArea', name: 'Marion County, Florida' }
+  ];
+}
+
+/** Short reference to the business (full node lives on the home and location pages). */
+export function providerRef(siteUrl: URL) {
+  return {
+    '@type': 'ProfessionalService',
+    '@id': `${siteUrl.href}#business`,
+    name: site.name,
+    url: siteUrl.href,
+    ...(site.phoneE164 ? { telephone: site.phoneE164 } : {}),
+    email: site.email,
+    priceRange: '$$'
+  };
+}
+
+type PlanLike = { title: string; blurb: string; first: number; extra: number };
+
+/** Service node for one service page. */
+export function serviceSchema(
+  siteUrl: URL,
+  pageUrl: string,
+  s: { id: string; title: string; summary: string; jobs: string[]; where: ('home' | 'remote')[] },
+  page: { serviceType: string; heading: string; related: string[]; image?: string },
+  relatedUrls: { name: string; url: string }[]
+) {
+  const chosen: { plan: PlanLike; channel: object }[] = [];
+  if (s.where.includes('home'))
+    chosen.push({
+      plan: plans.home,
+      channel: {
+        '@type': 'ServiceChannel',
+        name: 'In-home visit',
+        description: 'We come to your home. No trip charge anywhere in The Villages.',
+        ...(site.phoneE164 ? { servicePhone: { '@type': 'ContactPoint', telephone: site.phoneE164, contactType: 'customer service' } } : {})
+      }
+    });
+  if (s.where.includes('remote'))
+    chosen.push({
+      plan: plans.remote,
+      channel: {
+        '@type': 'ServiceChannel',
+        name: 'Phone and internet (remote) help',
+        description: 'We connect securely to your computer while you watch.',
+        ...(site.phoneE164 ? { servicePhone: { '@type': 'ContactPoint', telephone: site.phoneE164, contactType: 'customer service' } } : {}),
+        serviceUrl: pageUrl
+      }
+    });
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    name: s.title,
+    serviceType: page.serviceType,
+    category: 'Computer repair and IT support',
+    description: s.summary,
+    url: pageUrl,
+    ...(page.image ? { image: page.image } : {}),
+    provider: providerRef(siteUrl),
+    areaServed: areaServedNodes(),
+    audience: { '@type': 'Audience', audienceType: 'Residents of The Villages, Florida', geographicArea: { '@type': 'City', name: 'The Villages' } },
+    availableChannel: chosen.map((c) => c.channel),
+    termsOfService: new URL('/terms/', siteUrl).href,
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `${s.title}: common jobs`,
+      itemListElement: s.jobs.map((j) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: j } }))
+    },
+    offers: chosen.map(({ plan }) => ({
+      '@type': 'Offer',
+      name: `${s.title}: ${plan.title}`,
+      description: plan.blurb,
+      url: pageUrl,
+      priceCurrency: 'USD',
+      price: plan.first,
+      availability: 'https://schema.org/InStock',
+      areaServed: { '@type': 'City', name: 'The Villages' },
+      priceSpecification: [
+        { '@type': 'UnitPriceSpecification', price: plan.first, priceCurrency: 'USD', unitCode: 'HUR', name: 'First hour (minimum)' },
+        { '@type': 'UnitPriceSpecification', price: plan.extra, priceCurrency: 'USD', unitCode: 'HUR', name: 'Each additional hour' }
+      ],
+      seller: { '@id': `${siteUrl.href}#business` }
+    })),
+    isRelatedTo: relatedUrls.map((r) => ({ '@type': 'Service', name: r.name, url: r.url }))
+  };
+}
+
+/** FAQPage from any question list (must match what is visible on the page). */
+export function faqListSchema(pageUrl: string, list: { q: string; a: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${pageUrl}#faq`,
+    mainEntity: list.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+  };
+}
+
+/** ItemList of links (e.g. every service page from the location page). */
+export function itemListSchema(pageUrl: string, name: string, items: { name: string; url: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${pageUrl}#services`,
+    name,
+    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: it.url }))
   };
 }

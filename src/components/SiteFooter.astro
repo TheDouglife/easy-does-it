@@ -6,6 +6,7 @@ import AskAi from './AskAi.astro';
 import Icon from './Icon.astro';
 import { site } from '../data/site';
 import { services } from '../data/services';
+import { servicePath } from '../data/service-pages';
 import { mainNav, legalNav, isCurrent } from '../data/nav';
 import { footerAreas } from '../data/service-area';
 
@@ -68,7 +69,7 @@ const payments = ['Cash', 'All major cards', 'Tap to pay'];
           {
             services.map((s) => (
               <li>
-                <a href={`/services/#${s.id}`}>{s.title}</a>
+                <a href={servicePath(s.id)}>{s.title}</a>
               </li>
             ))
           }
@@ -111,7 +112,7 @@ const payments = ['Cash', 'All major cards', 'Tap to pay'];
             ))
           }
           <li>
-            <a href="/#service-area">Service area map <span aria-hidden="true">→</span></a>
+            <a href="/service-area/">Service area <span aria-hidden="true">→</span></a>
           </li>
         </ul>
       </nav>

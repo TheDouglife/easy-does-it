@@ -14,10 +14,5 @@ export type Testimonial = {
   photo?: ImageMetadata;
 };
 
-export const testimonials: Testimonial[] = [1, 2, 3].map((n) => ({
-  first: `[Customer ${n}]`,
-  who: '[Customer name, their Village]',
-  before: '[Opening of a real customer quote, in their words.]',
-  highlight: '[the key phrase to highlight]',
-  after: ' [The rest of the quote.]'
-}));
+// Empty until the first real testimonial: the section stays hidden on every page.
+export const testimonials: Testimonial[] = [];

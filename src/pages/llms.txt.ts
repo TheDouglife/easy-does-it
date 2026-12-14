@@ -3,6 +3,7 @@
 import type { APIRoute } from 'astro';
 import { site, plans } from '../data/site';
 import { services, whereLabel } from '../data/services';
+import { servicePath } from '../data/service-pages';
 import { faqs } from '../data/faqs';
 import { getPosts, postUrl } from '../data/blog';
 
@@ -43,12 +44,13 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     '',
     '## Services',
     '',
-    ...services.map((s) => `- [${s.title}](${url(`/services/#${s.id}`)}): ${s.summary} (${[...s.where].sort((a, b) => (a === 'home' ? -1 : b === 'home' ? 1 : 0)).map((w) => whereLabel[w]).join('; ')})`),
+    ...services.map((s) => `- [${s.title}](${url(servicePath(s.id))}): ${s.summary} (${[...s.where].sort((a, b) => (a === 'home' ? -1 : b === 'home' ? 1 : 0)).map((w) => whereLabel[w]).join('; ')})`),
     '',
     '## Pages',
     '',
     `- [Home](${url('/')}): overview, prices and how it works`,
     `- [Services and prices](${url('/services/')}): every service in detail, price comparison and how a visit works`,
+    `- [Service area](${url('/service-area/')}): every village across Sumter, Lake and Marion counties, ZIP codes, how a house call works`,
     `- [About](${url('/about/')}): who ${site.ownerName} is and what to expect`,
     `- [FAQs](${url('/faq/')}): common questions about prices, visits, remote help and safety`,
     `- [Contact](${url('/contact/')}): booking form, phone, email and hours`,

@@ -1,0 +1,482 @@
+---
+// Header for the location page: copy on the left, a tilted "postcard from
+// The Villages" on the right. The postcard's map is drawn at build time from
+// src/data/service-area.ts; a dashed route draws in from our base to the
+// town squares, then a "No trip charge" stamp lands. Pure CSS; with reduced
+// motion everything shows in its final state. The postcard is decorative.
+import Icon from './Icon.astro';
+import Wave from './Wave.astro';
+import { site, plans } from '../data/site';
+import { villagesOutline, lakes, squares, villagesZips } from '../data/service-area';
+import '@fontsource/caveat/600.css';
+
+interface Props {
+  heading: string;
+  intro: string;
+  crumb: string;
+  below: string;
+}
+const { heading, intro, crumb, below } = Astro.props;
+
+// Local projection, cropped to The Villages and Leesburg.
+const view = { lonMin: -82.19, lonMax: -81.81, latMin: 28.71, latMax: 29.06 };
+const k = Math.cos((28.88 * Math.PI) / 180);
+const S = 1400;
+const W = Math.round((view.lonMax - view.lonMin) * k * S);
+const H = Math.round((view.latMax - view.latMin) * S);
+type Pt = readonly [number, number];
+const pr = ([lon, lat]: Pt): [number, number] => [+((lon - view.lonMin) * k * S).toFixed(1), +((view.latMax - lat) * S).toFixed(1)];
+const path = (pts: readonly Pt[]) => pts.map((p, i) => `${i ? 'L' : 'M'}${pr(p).join(' ')}`).join('') + 'Z';
+
+const base: Pt = [-81.878, 28.81]; // Leesburg (our base town)
+const [bx, by] = pr(base);
+// Route: base → each town square in turn, as a smooth dashed line.
+const stops = [...squares].sort((a, b) => a.at[1] - b.at[1]).map((s) => pr(s.at));
+const routePts = [[bx, by] as [number, number], ...stops];
+const route = routePts
+  .map(([x, y], i) => {
+    if (!i) return `M${x} ${y}`;
+    const [px, py] = routePts[i - 1];
+    const cx = (px + x) / 2 + (i % 2 ? 18 : -18);
+    const cy = (py + y) / 2;
+    return `Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x} ${y}`;
+  })
+  .join(' ');
+const lakesInView = lakes.filter((l) => l.at[0] > view.lonMin && l.at[0] < view.lonMax && l.at[1] > view.latMin && l.at[1] < view.latMax);
+---
+
+<section class="loc-hero section" id="top" aria-labelledby="page-title">
+  <div class="wrap grid">
+    <div class="copy">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol role="list">
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">{crumb}</li>
+        </ol>
+      </nav>
+      <p class="eyebrow"><Icon name="pin" size={20} strokeWidth={2} /> Sumter, Lake &amp; Marion counties</p>
+      <h1 id="page-title">{heading}</h1>
+      <p class="lede">{intro}</p>
+
+      <ul class="facts" role="list">
+        <li><Icon name="house" size={22} /> <span><strong>${plans.home.first}</strong> first hour at your home</span></li>
+        <li><Icon name="check" size={22} /> <span><strong>No trip charge</strong> anywhere in The Villages</span></li>
+        <li><Icon name="clock" size={22} /> <span><strong>Same-day response</strong> when you call</span></li>
+      </ul>
+
+      <div class="ctas">
+        <button type="button" class="btn btn--ink" data-open-booking aria-haspopup="dialog">
+          <Icon name="calendar" size={20} strokeWidth={2} />
+          Book appointment
+        </button>
+        {
+          site.phone && site.phoneE164 && (
+            <a class="btn btn--outline" href={`tel:${site.phoneE164}`}>
+              <Icon name="phone" size={20} strokeWidth={2} />
+              Call {site.phone}
+            </a>
+          )
+        }
+      </div>
+    </div>
+
+    <div class="postcard-wrap" aria-hidden="true">
+      <div class="postcard">
+        <div class="pc-map">
+          <svg viewBox={`0 0 ${W} ${H}`} focusable="false">
+            <defs>
+              <pattern id="pc-grass" width="14" height="14" patternUnits="userSpaceOnUse">
+                <rect width="14" height="14" fill="#cfe7c3" />
+                <circle cx="3" cy="3" r="1.2" fill="#b7d8a8" />
+              </pattern>
+              <mask id="pc-route-mask" maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
+                <path class="route-draw" d={route} pathLength="1" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" />
+              </mask>
+            </defs>
+            <rect width={W} height={H} fill="#e9f5ef" />
+            <path d={path(villagesOutline)} fill="url(#pc-grass)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" />
+            {
+              lakesInView.map((l) => {
+                const [cx, cy] = pr(l.at);
+                return (
+                  <ellipse
+                    cx={cx}
+                    cy={cy}
+                    rx={(l.rx * k * S).toFixed(1)}
+                    ry={(l.ry * S).toFixed(1)}
+                    transform={`rotate(${l.rot} ${cx} ${cy})`}
+                    fill="var(--sky)"
+                    stroke="var(--ink)"
+                    stroke-width="2"
+                  />
+                );
+              })
+            }
+            <path class="route" d={route} fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12" mask="url(#pc-route-mask)" />
+            <g class="base">
+              <circle cx={bx} cy={by} r="12" fill="var(--yellow)" stroke="var(--ink)" stroke-width="3" />
+              <text x={bx} y={by + 40} text-anchor="middle" class="pc-label">{site.baseTown}</text>
+            </g>
+            {
+              squares.map((s, i) => {
+                const [x, y] = pr(s.at);
+                const left = false; // labels sit to the left of every pin
+                return (
+                  <g class="pin" style={`--i:${i}`}>
+                    <path
+                      d={`M${x} ${y} c-9 -12 -14 -18 -14 -25 a14 14 0 1 1 28 0 c0 7 -5 13 -14 25z`}
+                      fill="var(--coral)"
+                      stroke="var(--ink)"
+                      stroke-width="2.5"
+                    />
+                    <circle cx={x} cy={y - 25} r="5" fill="var(--white)" stroke="var(--ink)" stroke-width="2" />
+                    <text x={left ? x + 20 : x - 20} y={y - 18} text-anchor={left ? 'start' : 'end'} class="pc-label pc-label--sm">
+                      {s.name}
+                    </text>
+                  </g>
+                );
+              })
+            }
+          </svg>
+          <p class="pc-caption">From {site.baseTown} to every town square</p>
+        </div>
+        <div class="pc-side">
+          <p class="greeting">We come<br />to you!</p>
+          <p class="note">House calls in every village, from Spanish Springs to Eastport.</p>
+          <p class="lines">
+            <span>{site.name}</span>
+            <span>{villagesZips.join(' · ')}</span>
+          </p>
+        </div>
+        <div class="stamp">
+          <span class="stamp-inner">
+            <strong>Easy<br />Does IT</strong>
+            <span>No trip charge</span>
+          </span>
+        </div>
+        <div class="postmark">
+          <span>ON OUR<br />WAY</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <Wave position="bottom" fill={below} />
+</section>
+
+<style>
+  .loc-hero {
+    background:
+      radial-gradient(circle at 92% 8%, rgb(240 207 104 / 0.85) 0 120px, rgb(240 207 104 / 0.3) 121px 200px, transparent 201px),
+      var(--sky);
+    margin-top: -40px;
+    padding: 104px 0 calc(var(--wave-h) + 56px);
+    overflow: hidden;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+  }
+
+  .copy {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: 8px;
+    color: var(--ink-soft);
+  }
+
+  .crumbs a {
+    color: var(--ink);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    padding: 6px 14px 6px 10px;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  h1 {
+    font-size: var(--fs-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+
+  .lede {
+    font-size: 1.25rem;
+    line-height: 1.55;
+    max-width: 600px;
+  }
+
+  .facts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.125rem;
+  }
+
+  .facts li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ---------- Postcard ---------- */
+  .postcard-wrap {
+    padding: 24px 12px 24px 0;
+  }
+
+  .postcard {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 14px 14px 0 var(--ink);
+    transform: rotate(-2deg);
+    animation: card-in 0.7s cubic-bezier(0.2, 1.2, 0.4, 1) 0.1s both;
+  }
+
+  .pc-map {
+    border-right: 2px dashed rgb(29 48 59 / 0.35);
+    padding: 14px;
+  }
+
+  .pc-map svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+  }
+
+  .pc-caption {
+    margin-top: 10px;
+    font: 600 1.4rem/1.1 'Caveat', 'Comic Sans MS', cursive;
+    text-align: center;
+    rotate: -1.5deg;
+  }
+
+  .pc-label {
+    font: 800 24px/1 var(--font-head);
+    fill: var(--ink);
+    paint-order: stroke;
+    stroke: var(--paper);
+    stroke-width: 6px;
+  }
+
+  .pc-label--sm {
+    font-size: 20px;
+  }
+
+  .route-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: draw 2.2s ease-in-out 0.5s both;
+  }
+
+  .pin {
+    animation: drop 0.4s cubic-bezier(0.2, 1.5, 0.4, 1) calc(0.9s + var(--i) * 0.3s) both;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+
+  .pc-side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 120px 18px 18px;
+  }
+
+  .greeting {
+    font: 600 2.1rem/1.05 'Caveat', 'Comic Sans MS', cursive;
+    color: var(--it-blue);
+    rotate: -4deg;
+  }
+
+  .note {
+    font: 600 1.35rem/1.2 'Caveat', 'Comic Sans MS', cursive;
+  }
+
+  .lines {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lines span {
+    padding: 6px 2px;
+    border-bottom: 1.5px solid rgb(29 48 59 / 0.4);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .stamp {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 92px;
+    height: 104px;
+    padding: 6px;
+    background:
+      radial-gradient(circle, transparent 3.5px, var(--yellow) 4px) -6px -6px / 12px 12px;
+    filter: drop-shadow(2px 2px 0 var(--ink));
+    rotate: 6deg;
+    animation: stamp 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) 2.7s both;
+  }
+
+  .stamp-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+    border: 2px solid var(--ink);
+    background: var(--yellow);
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .stamp-inner strong {
+    font: 800 1.05rem/1 var(--font-head);
+  }
+
+  .postmark {
+    position: absolute;
+    top: 62px;
+    right: 92px;
+    display: grid;
+    place-items: center;
+    width: 78px;
+    height: 78px;
+    border: 2px solid rgb(29 48 59 / 0.55);
+    border-radius: 50%;
+    color: rgb(29 48 59 / 0.6);
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-align: center;
+    rotate: -14deg;
+    animation: fade 0.3s ease 2.9s both;
+  }
+
+  @keyframes card-in {
+    from { opacity: 0; transform: rotate(-8deg) translateY(30px); }
+  }
+
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+  }
+
+  @keyframes drop {
+    from { opacity: 0; transform: translateY(-20px) scale(0.6); }
+  }
+
+  @keyframes stamp {
+    from { opacity: 0; transform: scale(1.8); }
+  }
+
+  @keyframes fade {
+    from { opacity: 0; }
+  }
+
+  @media (max-width: 1000px) {
+    .loc-hero {
+      background:
+        radial-gradient(circle at 100% 78%, rgb(240 207 104 / 0.85) 0 110px, rgb(240 207 104 / 0.3) 111px 180px, transparent 181px),
+        var(--sky);
+    }
+
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .postcard-wrap {
+      max-width: 620px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .loc-hero {
+      padding-top: 88px;
+    }
+
+    .postcard {
+      grid-template-columns: 1fr;
+    }
+
+    .pc-map {
+      border-right: 0;
+      border-bottom: 2px dashed rgb(29 48 59 / 0.35);
+    }
+
+    .pc-side {
+      padding: 14px 110px 18px 18px;
+    }
+
+    .stamp {
+      top: auto;
+      bottom: 16px;
+    }
+
+    .stamp-inner {
+      font-size: 0.6rem;
+    }
+
+    .stamp {
+      width: 76px;
+      height: 86px;
+    }
+
+    .postmark {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .postcard,
+    .route-draw,
+    .pin,
+    .stamp,
+    .postmark {
+      animation: none;
+    }
+  }
+</style>

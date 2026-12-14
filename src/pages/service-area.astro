@@ -1,0 +1,260 @@
+---
+// Service area: where we make house calls and how a visit works.
+// Practical page, not aimed at "computer repair" searches (the home page and
+// /services/ cover those). Postcard header → area map → how a house call works →
+// villages and ZIPs → local questions → navy booking band.
+import InnerPage from '../layouts/InnerPage.astro';
+import LocationHero from '../components/LocationHero.astro';
+import ServiceAreaMap from '../components/ServiceAreaMap.astro';
+import ServiceAreaChips from '../components/ServiceAreaChips.astro';
+import Wave from '../components/Wave.astro';
+import Icon from '../components/Icon.astro';
+import { site, plans } from '../data/site';
+import { villagesZips } from '../data/service-area';
+import { faqs } from '../data/faqs';
+import { faqListSchema } from '../data/schema';
+
+const siteUrl = Astro.site ?? new URL('https://easydoesitfast.com');
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+const { home, remote } = plans;
+
+const heading = 'Our service area: every village in The Villages';
+const intro = 'We make house calls across all three counties The Villages spans: Sumter, Lake and Marion. No trip charge, wherever your village is.';
+
+const zipList = `${villagesZips.slice(0, -1).join(', ')} and ${villagesZips.at(-1)}`;
+
+const visit = [
+  {
+    title: 'Call or book',
+    text: `${site.phone ? `Call ${site.phone} or use` : 'Use'} the booking form. ${site.responsePromise} ${site.hoursLong}`,
+    icon: 'calendar',
+    bg: 'var(--yellow)'
+  },
+  {
+    title: 'We come to you',
+    text: 'No trip charge anywhere in The Villages. Someone needs to be home to let us in and show us the problem.',
+    icon: 'house',
+    bg: 'var(--sky-card)'
+  },
+  {
+    title: 'We fix it and explain',
+    text: `In plain English, at your pace. $${home.first} covers the first hour; each additional hour is $${home.extra}. If a part is needed, we tell you the price first.`,
+    icon: 'check',
+    bg: 'var(--coral)'
+  },
+  {
+    title: 'Pay when it’s done',
+    text: `Payment is due when the work is complete, by ${site.payment}. Need to change the time? Let us know at least 24 hours ahead, at no charge.`,
+    icon: 'sun',
+    bg: 'var(--sage)'
+  }
+] as const;
+
+const localFaqs = [
+  {
+    q: 'Which parts of The Villages do you cover?',
+    a: `All of it: every village and neighborhood across Sumter, Lake and Marion counties, including ZIP codes ${zipList}.`
+  },
+  {
+    q: 'Do you charge a trip fee?',
+    a: `No. There is no trip charge anywhere in The Villages. In-home help is $${home.first} for the first hour and $${home.extra} for each additional hour.`
+  },
+  {
+    q: 'How quickly can you get to me?',
+    a: `${site.responsePromise} Visits are ${site.hoursLong.charAt(0).toLowerCase()}${site.hoursLong.slice(1)}`
+  },
+  { q: 'Where are you based?', a: `We are local, based in ${site.baseTown}, right next to The Villages.` },
+  {
+    q: 'Can you help without coming to my home?',
+    a: `Yes. Phone & internet help is $${remote.first} for the first hour and $${remote.extra} for each additional hour. We first check that your problem can be fixed safely this way, then connect securely while you watch.`
+  },
+  faqs.find((f) => f.q.startsWith('Are you part of The Villages'))!
+];
+---
+
+<InnerPage
+  title="Service Area: Every Village in The Villages, FL | Easy Does IT"
+  description={`House calls in every village across Sumter, Lake and Marion counties (ZIPs ${villagesZips.join(', ')}). No trip charge. Here's how a visit works.`}
+  name="Service area"
+  heading={heading}
+  intro={intro}
+  jsonLd={[faqListSchema(pageUrl, localFaqs)]}
+>
+  <LocationHero slot="top" heading={heading} intro={intro} crumb="Service area" below="var(--paper)" />
+
+  <ServiceAreaMap background="var(--paper)" waveBelow="var(--sand)" />
+
+  <!-- How a house call works -->
+  <section class="visit section" aria-labelledby="visit-title">
+    <div class="wrap">
+      <h2 id="visit-title">How a house call works</h2>
+      <ol class="visit-list" role="list">
+        {
+          visit.map((v, i) => (
+            <li class="visit-step">
+              <span class="visit-icon" style={`background:${v.bg}`}>
+                <Icon name={v.icon} size={28} />
+              </span>
+              <h3>
+                <span>{i + 1}.</span> {v.title}
+              </h3>
+              <p>{v.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="more">
+        See <a href="/services/">everything we help with</a>, or read our <a href="/terms/">terms of service</a>.
+      </p>
+    </div>
+    <Wave position="bottom" fill="var(--aqua-pale)" />
+  </section>
+
+  <ServiceAreaChips background="var(--aqua-pale)" waveBelow="var(--faq-bg)" />
+
+  <!-- Local questions -->
+  <section class="qa section" aria-labelledby="qa-title">
+    <div class="wrap qa-inner">
+      <h2 id="qa-title">Questions about our service area</h2>
+      <div class="qa-list">
+        {
+          localFaqs.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+      <p class="more"><a href="/faq/">See all frequently asked questions</a></p>
+    </div>
+    <Wave position="bottom" fill="var(--ink)" />
+  </section>
+</InnerPage>
+
+<style>
+  h2 {
+    font-size: var(--fs-h2);
+  }
+
+  .more {
+    font-size: 1.125rem;
+  }
+
+  .more a {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .visit {
+    background: var(--sand);
+    padding: 56px 0 calc(var(--wave-h) + 64px);
+  }
+
+  .visit-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 24px 0 20px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .visit-step {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px;
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+  }
+
+  .visit-icon {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+  }
+
+  .visit-step h3 {
+    font-size: 1.3rem;
+  }
+
+  .visit-step p {
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  .qa {
+    background: var(--faq-bg);
+    padding: 56px 0 calc(var(--wave-h) + 64px);
+  }
+
+  .qa-inner {
+    max-width: 860px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .qa-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  details {
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  summary {
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    font: 700 1.15rem/1.35 var(--font-head);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '+';
+    flex: none;
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+
+  details[open] summary::after {
+    content: '−';
+  }
+
+  details p {
+    padding: 0 20px 18px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 1000px) {
+    .visit-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .visit-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

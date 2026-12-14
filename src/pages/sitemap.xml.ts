@@ -3,6 +3,8 @@
 // and submitted in Google Search Console.
 import type { APIRoute } from 'astro';
 import { getPosts, postUrl } from '../data/blog';
+import { services } from '../data/services';
+import { servicePath } from '../data/service-pages';
 
 const pageFiles = Object.keys(import.meta.glob('./**/*.astro'));
 
@@ -19,6 +21,7 @@ export const GET: APIRoute = async ({ site }) => {
   const posts = (await getPosts()).filter((p) => !p.data.draft);
   const entries = [
     ...paths.map((p) => ({ path: p, lastmod: today })),
+    ...services.map((s) => ({ path: servicePath(s.id), lastmod: today })),
     ...posts.map((p) => ({ path: postUrl(p), lastmod: (p.data.updated ?? p.data.date).toISOString().slice(0, 10) }))
   ];
   const urls = entries

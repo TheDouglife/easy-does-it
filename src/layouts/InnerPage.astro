@@ -42,7 +42,11 @@ interface Props {
   jsonLd?: object[];
   /** Show the navy "Book appointment" band at the end. Default true. */
   cta?: boolean;
+  /** Page-specific social sharing image. */
+  ogImage?: { url: string; width: number; height: number; alt: string; type?: string };
 }
+// A page can replace the standard sky-blue hero with its own by filling the
+// "top" slot (service and location pages do this).
 
 const {
   title,
@@ -55,8 +59,10 @@ const {
   parent,
   article,
   jsonLd = [],
-  cta = true
+  cta = true,
+  ogImage
 } = Astro.props;
+const customHero = Astro.slots.has('top');
 const siteUrl = Astro.site ?? new URL('https://easydoesitfast.com');
 const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
 const ld = [
@@ -66,12 +72,18 @@ const ld = [
 ];
 ---
 
-<BaseLayout title={title} description={description} jsonLd={ld} article={article}>
+<BaseLayout title={title} description={description} jsonLd={ld} article={article} ogImage={ogImage}>
   <SiteHeader />
   <main id="main">
-    <PageHero title={heading} intro={intro} crumb={name} crumbParent={parent} below={below}>
-      <slot name="hero" />
-    </PageHero>
+    {
+      customHero ? (
+        <slot name="top" />
+      ) : (
+        <PageHero title={heading} intro={intro} crumb={name} crumbParent={parent} below={below}>
+          <slot name="hero" />
+        </PageHero>
+      )
+    }
     <slot />
     {cta && <FinalCta />}
   </main>

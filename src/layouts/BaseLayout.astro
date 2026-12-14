@@ -15,6 +15,8 @@ interface Props {
   noindex?: boolean;
   /** Set on blog posts: shares as an article with its dates. */
   article?: { published: Date; updated?: Date; section?: string };
+  /** Page-specific social sharing image (absolute URL). Defaults to the site-wide image. */
+  ogImage?: { url: string; width: number; height: number; alt: string; type?: string };
 }
 
 const {
@@ -22,16 +24,19 @@ const {
   description,
   jsonLd = [],
   noindex = false,
-  article
+  article,
+  ogImage
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL('https://easydoesitfast.com');
 const canonical = new URL(Astro.url.pathname, siteUrl);
 // Social sharing image for every page: public/easy-does-it-computer-services.jpg (1200 × 630).
-const ogUrl = new URL('/easy-does-it-computer-services.jpg', siteUrl).href;
-const ogWidth = 1200;
-const ogHeight = 630;
-const ogImageAlt = `${site.name} computer repair and tech help in ${site.area}: the technician waves outside a home as a couple waves from their golf cart`;
+const ogUrl = ogImage?.url ?? new URL('/easy-does-it-computer-services.jpg', siteUrl).href;
+const ogWidth = ogImage?.width ?? 1200;
+const ogHeight = ogImage?.height ?? 630;
+const ogType = ogImage?.type ?? 'image/jpeg';
+const ogImageAlt =
+  ogImage?.alt ?? `${site.name} computer repair and tech help in ${site.area}: the technician waves outside a home as a couple waves from their golf cart`;
 ---
 
 <!doctype html>
@@ -46,6 +51,7 @@ const ogImageAlt = `${site.name} computer repair and tech help in ${site.area}: 
     <meta name="author" content={site.name} />
     <meta name="geo.region" content="US-FL" />
     <meta name="geo.placename" content="The Villages, Florida" />
+    <meta name="geo.position" content="28.93;-81.99" />
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
@@ -67,7 +73,7 @@ const ogImageAlt = `${site.name} computer repair and tech help in ${site.area}: 
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:image" content={ogUrl} />
-    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:type" content={ogType} />
     <meta property="og:image:width" content={String(ogWidth)} />
     <meta property="og:image:height" content={String(ogHeight)} />
     <meta property="og:image:alt" content={ogImageAlt} />

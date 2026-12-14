@@ -11,6 +11,7 @@ import { site, plans } from '../data/site';
 import { services, whereLabel } from '../data/services';
 import { faqs } from '../data/faqs';
 import { servicesSchema } from '../data/schema';
+import { servicePath } from '../data/service-pages';
 
 import inHomeVisit from '../assets/images/in-home-wifi-setup.jpg';
 import inHomeImg from '../assets/images/service-in-home-help.png';
@@ -80,7 +81,7 @@ const serviceFaqs = faqs.filter((f) => /cost|phone and internet|safe|need to be 
         {
           services.map((s) => (
             <li>
-              <a class="tile" href={`#${s.id}`}>
+              <a class="tile" href={servicePath(s.id)}>
                 <span class="tile-icon">
                   <Icon name={s.icon} size={26} />
                 </span>
@@ -122,9 +123,14 @@ const serviceFaqs = faqs.filter((f) => /cost|phone and internet|safe|need to be 
                     <li>{j}</li>
                   ))}
                 </ul>
-                <button type="button" class="link-btn" data-open-booking aria-haspopup="dialog">
-                  Book help with {s.title.toLowerCase()} <Icon name="arrowRight" size={20} strokeWidth={2} />
-                </button>
+                <p class="service-links">
+                  <a href={servicePath(s.id)}>
+                    More about {s.title.toLowerCase()} <Icon name="arrowRight" size={20} strokeWidth={2} />
+                  </a>
+                  <button type="button" class="link-btn" data-open-booking aria-haspopup="dialog">
+                    Book this help
+                  </button>
+                </p>
               </div>
             </article>
           ))
@@ -457,6 +463,27 @@ const serviceFaqs = faqs.filter((f) => /cost|phone and internet|safe|need to be 
     text-decoration: underline;
     text-underline-offset: 4px;
     cursor: pointer;
+  }
+
+  .service-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 20px;
+  }
+
+  .service-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 48px;
+    color: var(--ink);
+    font: 700 1.0625rem/1.3 var(--font-body);
+    text-underline-offset: 4px;
+  }
+
+  .service-links .link-btn {
+    margin-top: 0;
   }
 
   .not-offered {
