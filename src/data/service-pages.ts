@@ -912,10 +912,10 @@ export const servicePages: Record<string, ServicePage> = {
   "smart-devices": {
     metaTitle: "Smart Device Installation in The Villages, FL | Easy Does IT",
     metaDescription:
-      "We set up Wi-Fi cameras and other smart devices, connect them to your phone app and show you how to use them. In-home in The Villages, FL.",
+      "We set up Wi-Fi cameras, battery-powered smart lights and similar devices, connect them to your phone and show you how to use them. The Villages, FL.",
     heading: "Smart camera and smart device setup in The Villages, FL",
     intro:
-      "We set up Wi-Fi cameras and other smart devices, connect them to your phone and show you how to use them. We do not install doorbells.",
+      "We set up Wi-Fi cameras, battery-powered smart lights and similar devices, connect them to your phone and show you how to use them. We do not do any wiring, including doorbells.",
     serviceType: "Smart home device installation",
     problems: [
       "Camera still in the box",
@@ -927,7 +927,7 @@ export const servicePages: Record<string, ServicePage> = {
     whatWeDo: [
       {
         title: "Set up the device",
-        text: "Wi-Fi cameras and other smart devices, set up and powered on.",
+        text: "Wi-Fi cameras, battery-powered smart lights and similar devices, set up and switched on.",
       },
       {
         title: "Connect it to your phone",
@@ -978,7 +978,7 @@ export const servicePages: Record<string, ServicePage> = {
     faqs: [
       {
         q: "Do you install video doorbells?",
-        a: "No. We do not install doorbells. We can set up Wi-Fi cameras and other smart devices.",
+        a: "No. We do not install doorbells or do any wiring. We set up Wi-Fi cameras, battery-powered smart lights and similar devices.",
       },
       {
         q: "Do I need a subscription?",

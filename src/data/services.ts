@@ -90,8 +90,8 @@ export const services: Service[] = [
     id: 'smart-devices',
     title: 'Smart device installation',
     icon: 'bulb',
-    summary: 'We set up Wi-Fi cameras and other smart devices and connect them to your phone. We do not install doorbells.',
-    jobs: ['Wi-Fi cameras', 'Connecting devices to the phone app', 'Showing you how to use them'],
+    summary: 'We set up Wi-Fi cameras, battery-powered smart lights and similar devices and connect them to your phone. No wiring or doorbells.',
+    jobs: ['Wi-Fi cameras and battery-powered smart lights', 'Connecting devices to the phone app', 'Showing you how to use them'],
     where: ['home']
   }
 ];
