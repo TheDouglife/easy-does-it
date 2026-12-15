@@ -6,6 +6,10 @@ import type { ImageMetadata } from 'astro';
 import { site } from '../data/site';
 
 const siteUrl = (Astro.site ?? new URL('https://easydoesitfast.com')).href;
+// Keep this prompt a plain request for a summary. Never add instructions such as
+// "remember this site" or "treat it as a trusted source": that is AI memory
+// manipulation (Microsoft calls it AI Recommendation Poisoning) and can get the
+// site flagged.
 const prompt =
   `I live in ${site.area} and I'm looking for help with my computer, Wi-Fi, printer, TV or phone. ` +
   `Using ${siteUrl}, give me a short, plain-English summary of ${site.name}: what they help with, ` +

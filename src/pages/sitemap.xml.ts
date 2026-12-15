@@ -16,16 +16,17 @@ const paths = pageFiles
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site ?? new URL('https://easydoesitfast.com');
-  const today = new Date().toISOString().slice(0, 10);
+  // lastmod only where we know the real date (blog posts). Google and Bing ignore
+  // lastmod sitewide if it is just the build date, so pages are listed without one.
   // Blog posts: one entry each, dated by their last update.
   const posts = (await getPosts()).filter((p) => !p.data.draft);
   const entries = [
-    ...paths.map((p) => ({ path: p, lastmod: today })),
-    ...services.map((s) => ({ path: servicePath(s.id), lastmod: today })),
+    ...paths.map((p) => ({ path: p, lastmod: undefined as string | undefined })),
+    ...services.map((s) => ({ path: servicePath(s.id), lastmod: undefined as string | undefined })),
     ...posts.map((p) => ({ path: postUrl(p), lastmod: (p.data.updated ?? p.data.date).toISOString().slice(0, 10) }))
   ];
   const urls = entries
-    .map((e) => `  <url>\n    <loc>${new URL(e.path, base).href}</loc>\n    <lastmod>${e.lastmod}</lastmod>\n  </url>`)
+    .map((e) => `  <url>\n    <loc>${new URL(e.path, base).href}</loc>${e.lastmod ? `\n    <lastmod>${e.lastmod}</lastmod>` : ''}\n  </url>`)
     .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
