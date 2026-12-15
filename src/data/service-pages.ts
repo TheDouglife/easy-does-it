@@ -912,22 +912,22 @@ export const servicePages: Record<string, ServicePage> = {
   "smart-devices": {
     metaTitle: "Smart Device Installation in The Villages, FL | Easy Does IT",
     metaDescription:
-      "We install video doorbells, cameras and other smart devices, connect them to your phone app and show you how to use them. In-home in The Villages, FL.",
-    heading: "Video doorbell and smart device installation in The Villages, FL",
+      "We set up Wi-Fi cameras and other smart devices, connect them to your phone app and show you how to use them. In-home in The Villages, FL.",
+    heading: "Smart camera and smart device setup in The Villages, FL",
     intro:
-      "We install and set up video doorbells, cameras and other smart devices and connect them to your phone.",
+      "We set up Wi-Fi cameras and other smart devices, connect them to your phone and show you how to use them. We do not install doorbells.",
     serviceType: "Smart home device installation",
     problems: [
-      "Doorbell still in the box",
+      "Camera still in the box",
       "Camera keeps going offline",
       "App won’t connect",
-      "Who’s at the door?",
+      "Alerts not coming through",
     ],
     fixed: "Connected to your phone",
     whatWeDo: [
       {
-        title: "Install the device",
-        text: "Video doorbells, cameras and other smart devices, installed and powered up.",
+        title: "Set up the device",
+        text: "Wi-Fi cameras and other smart devices, set up and powered on.",
       },
       {
         title: "Connect it to your phone",
@@ -935,13 +935,13 @@ export const servicePages: Record<string, ServicePage> = {
       },
       {
         title: "Show you how it works",
-        text: "We show you how to see who is at the door and check your cameras.",
+        text: "We show you how to check your cameras and manage the alerts.",
       },
     ],
     causes: [
       {
-        problem: "Doorbell still in the box",
-        text: "A video doorbell needs power, from your existing doorbell wiring or a rechargeable battery, a good Wi-Fi signal at the front door, and the phone app set up. We handle all three.",
+        problem: "Camera still in the box",
+        text: "A Wi-Fi camera needs power from an outlet or a rechargeable battery, a good Wi-Fi signal where it goes, and the phone app set up. We handle all three.",
       },
       {
         problem: "Camera keeps going offline",
@@ -952,20 +952,20 @@ export const servicePages: Record<string, ServicePage> = {
         text: "Setup usually needs your phone on the same Wi-Fi as the device and Bluetooth switched on. We work through it with you.",
       },
       {
-        problem: "Who’s at the door?",
-        text: "We set up alerts so your phone tells you when someone rings or moves near the door, and show you how to answer.",
+        problem: "Alerts not coming through",
+        text: "Usually the phone’s notification settings or the app’s own alert settings. We set them up so your phone tells you when a camera sees movement, and show you how to adjust them.",
       },
     ],
     decide: {
       title: "Before you buy",
       intro: "We talk these through with you:",
       questions: [
-        "Do you have a working wired doorbell, or would a battery model be simpler?",
-        "Is the Wi-Fi strong at the front door?",
+        "Battery or plug-in: is there an outlet where the camera will go?",
+        "Is the Wi-Fi strong where the camera will be?",
         "Do you want recorded video? Many brands charge a monthly fee for it.",
         "Who else in the house should get the alerts?",
       ],
-      outro: "Then you choose. We install what you buy.",
+      outro: "Then you choose. We set up what you buy.",
       link: { href: "/services/wifi/", label: "About Wi-Fi help" },
     },
     prepare: [
@@ -977,20 +977,24 @@ export const servicePages: Record<string, ServicePage> = {
     priceExample: true,
     faqs: [
       {
-        q: "Do I need a subscription?",
-        a: "Many video doorbells and cameras work without one, but recorded video often needs a monthly plan from the maker. We explain the options before you decide.",
+        q: "Do you install video doorbells?",
+        a: "No. We do not install doorbells. We can set up Wi-Fi cameras and other smart devices.",
       },
       {
-        q: "Which doorbells and cameras do you install?",
-        a: "We work with popular video doorbells and cameras, including Ring and Nest.",
+        q: "Do I need a subscription?",
+        a: "Many Wi-Fi cameras work without one, but recorded video often needs a monthly plan from the maker. We explain the options before you decide.",
+      },
+      {
+        q: "Which cameras do you work with?",
+        a: "We work with popular Wi-Fi cameras, including Ring and Nest.",
       },
       {
         q: "Can you connect it to my phone?",
         a: "Yes. We connect the device to its phone app and show you how to use it.",
       },
       {
-        q: "Is installation done at my home?",
-        a: "Yes. Smart device installation is an in-home service, with no trip charge anywhere in The Villages.",
+        q: "Is setup done at my home?",
+        a: "Yes. Smart device setup is an in-home service, with no trip charge anywhere in The Villages.",
       },
     ],
     related: ["wifi", "tv-streaming", "phones-tablets"],

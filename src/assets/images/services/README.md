@@ -16,7 +16,7 @@ after the service id in this folder and the page uses it automatically.
 | `tv-streaming.jpg` | Smart TV and streaming | existing game-day scene |
 | `email-accounts.jpg` | Email and accounts | icon placeholder |
 | `phones-tablets.jpg` | Phones and tablets | icon placeholder |
-| `smart-devices.jpg` | Smart device installation | icon placeholder |
+| `smart-devices.jpg` | Smart cameras and devices | icon placeholder |
 
 **Size:** 1200 × 630 or larger at that shape (1.91:1), people and device in the middle.
 
@@ -68,9 +68,9 @@ style block, then add the scene.
 > technician gestures at the phones. Golf course visible through the window.
 
 **smart-devices.jpg**
-> Front door of a Florida stucco home with a terracotta tile roof. The technician mounts a
-> video doorbell beside the door. The resident stands in the doorway looking at her phone,
-> which shows a camera view of the front path. A golf cart sits in the driveway.
+> Bright Florida living room. The technician sets a small Wi-Fi camera on a shelf while the
+> resident holds her phone, which shows the camera's view of the room. A golf cart is
+> visible through the window. No doorbells.
 
 ## Location page
 

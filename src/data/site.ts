@@ -93,7 +93,7 @@ export const devices = [
   { label: 'iPhone and iPad', icon: 'tablet' },
   { label: 'Android phones and tablets', icon: 'phones' },
   { label: 'Smart TVs', icon: 'tv' },
-  { label: 'Ring and Nest doorbells and cameras', icon: 'bulb' },
+  { label: 'Ring and Nest cameras', icon: 'bulb' },
   { label: 'Printers', icon: 'printer' },
   { label: 'Routers and Wi-Fi', icon: 'wifi' }
 ] as const;
